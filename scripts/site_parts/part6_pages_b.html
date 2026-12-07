@@ -23,7 +23,7 @@ function renderCart(){
   h += '<div class="container">'
     + '<div class="table-wrap"><table class="cart-table"><thead><tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Sous-total</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>"
     + '<div class="cart-coll"><div>'
-    + '<div class="alert info">🚚 Livraison offerte à Dapaong dès ' + fmt(CONFIG.freeShipFrom) + " d’achat — sinon 2 000 CFA (Dapaong), frais confirmés avant expédition pour les autres villes.</div>"
+    + '<div class="alert info">🚚 Livraison offerte à Parakou dès ' + fmt(CONFIG.freeShipFrom) + " d’achat — sinon 2 000 CFA (Parakou), frais confirmés avant expédition pour les autres villes.</div>"
     + '<a class="btn btn-ghost" href="#/boutique">← Continuer mes achats</a> <button class="btn btn-dark" onclick="route();toast(\'🔄 Panier mis à jour\')">Mettre à jour le panier</button></div>'
     + '<div class="totals"><h3 style="margin-bottom:10px">Totaux du panier</h3>'
     + '<div class="row"><span>Sous-total</span><b>' + fmt(sub) + "</b></div>"
@@ -32,7 +32,7 @@ function renderCart(){
     + '<div class="row total"><span>Total</span><span style="color:var(--primary)">' + fmt(sub - disc + ship) + "</span></div>"
     + '<div class="coupon-row"><input id="couponIn" placeholder="Code promo (ex : SED10)" aria-label="Code promo"><button class="btn btn-dark" onclick="applyCoupon()">Appliquer</button></div>'
     + '<a class="btn btn-primary btn-block btn-lg" style="margin-top:14px" href="#/commande">Passer à la caisse →</a>'
-    + '<p class="small muted" style="margin-top:10px">Paiement T-Money, Flooz, carte, virement ou à la livraison à Dapaong.</p></div></div></div>';
+    + '<p class="small muted" style="margin-top:10px">Paiement MTN MoMo, Moov Money, Celtiis Cash, carte, virement ou à la livraison à Parakou.</p></div></div></div>';
   document.getElementById("app").innerHTML = h;
 }
 function applyCoupon(){
@@ -54,17 +54,17 @@ function renderCheckout(){
     + '<div class="container"><div class="checkout-layout"><div>'
     + '<div class="panel"><h3>1. Facturation & livraison</h3><form id="coForm">'
     + '<div class="frow"><div><label>Prénom *</label><input required value="' + esc(u.first || "") + '" id="coFirst"></div><div><label>Nom *</label><input required value="' + esc(u.last || "") + '" id="coLast"></div></div>'
-    + '<div class="frow"><div><label>Téléphone * (ex : +228 ...)</label><input required id="coPhone" placeholder="+228 90 00 00 00"></div><div><label>Email *</label><input type="email" required value="' + esc(u.email || "") + '" id="coEmail"></div></div>'
-    + '<div class="frow"><div><label>Société / ONG (optionnel)</label><input id="coSoc"></div><div><label>Pays</label><select disabled><option>Togo 🇹🇬</option></select></div></div>'
-    + '<div class="frow"><div><label>Ville *</label><input required id="coCity" placeholder="Dapaong, Lomé..."></div><div><label>Quartier / adresse *</label><input required id="coAddr"></div></div>'
+    + '<div class="frow"><div><label>Téléphone * (ex : +229 ...)</label><input required id="coPhone" placeholder="+229 90 00 00 00"></div><div><label>Email *</label><input type="email" required value="' + esc(u.email || "") + '" id="coEmail"></div></div>'
+    + '<div class="frow"><div><label>Société / ONG (optionnel)</label><input id="coSoc"></div><div><label>Pays</label><select disabled><option>Bénin 🇧🇯</option></select></div></div>'
+    + '<div class="frow"><div><label>Ville *</label><input required id="coCity" placeholder="Parakou, Cotonou..."></div><div><label>Quartier / adresse *</label><input required id="coAddr"></div></div>'
     + '<div class="frow one"><label>Notes de commande (optionnel)</label><textarea id="coNotes" rows="2" placeholder="Repère, horaire de livraison souhaité..."></textarea></div>'
     + (user ? "" : '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:4px"><input type="checkbox" id="coCreate" style="width:auto;margin-top:3px"> Créer un compte avec ces informations (recommandé pour le suivi)</label>')
     + "</form></div>"
     + '<div class="panel"><h3>2. Moyen de paiement</h3>'
-    + '<label class="pay-opt"><input type="radio" name="pay" value="Mobile Money (T-Money / Flooz)" checked><span><b>📱 Mobile Money — T-Money / Flooz</b><span>Paiement sécurisé, numéro confirmé après la commande.</span></span></label>'
-    + '<label class="pay-opt"><input type="radio" name="pay" value="Paiement à la livraison"><span><b>💵 Paiement à la livraison</b><span>À Dapaong uniquement, pour les commandes de moins de 500 000 CFA.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Mobile Money (MTN MoMo / Moov Money / Celtiis Cash)" checked><span><b>📱 Mobile Money — MTN MoMo / Moov Money</b><span>Paiement sécurisé, numéro confirmé après la commande.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Paiement à la livraison"><span><b>💵 Paiement à la livraison</b><span>À Parakou uniquement, pour les commandes de moins de 500 000 CFA.</span></span></label>'
     + '<label class="pay-opt"><input type="radio" name="pay" value="Virement bancaire"><span><b>🏦 Virement bancaire</b><span>RIB envoyé avec la confirmation de commande.</span></span></label>'
-    + '<label class="pay-opt"><input type="radio" name="pay" value="Carte bancaire au comptoir"><span><b>💳 Carte bancaire (TPE au comptoir)</b><span>À régler lors du retrait en boutique à Dapaong.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Carte bancaire au comptoir"><span><b>💳 Carte bancaire (TPE au comptoir)</b><span>À régler lors du retrait en boutique à Parakou.</span></span></label>'
     + '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:8px"><input type="checkbox" id="coCgv" required style="width:auto;margin-top:3px"> J’ai lu et j’accepte les <a href="#/page/cgv" style="color:var(--primary)">conditions générales de vente</a> *</label>'
     + '</div></div>'
     + '<div><div class="totals" style="position:sticky;top:130px"><h3>Votre commande</h3>' + lines
@@ -128,7 +128,7 @@ function renderSuivi(qs){
   if(num && email){
     const o = orders.find(x => x.num.toLowerCase() === num.trim().toLowerCase() && x.client.email.toLowerCase() === email.trim().toLowerCase());
     if(o){
-      const steps = [["Commande reçue", dateFr(o.date)], ["Paiement confirmé", o.status !== "En attente de paiement" ? "Validé ✅" : "En attente"], ["Préparation & expédition", o.status === "Livrée" ? "Terminée" : (o.status === "En traitement" ? "En cours" : "À venir")], ["Livraison", o.status === "Livrée" ? "Livrée ✅" : (o.client.city.toLowerCase().includes("dapaong") ? "1-3 h à Dapaong" : "24-48 h vers " + o.client.city)]];
+      const steps = [["Commande reçue", dateFr(o.date)], ["Paiement confirmé", o.status !== "En attente de paiement" ? "Validé ✅" : "En attente"], ["Préparation & expédition", o.status === "Livrée" ? "Terminée" : (o.status === "En traitement" ? "En cours" : "À venir")], ["Livraison", o.status === "Livrée" ? "Livrée ✅" : (o.client.city.toLowerCase().includes("parakou") ? "1-3 h à Parakou" : "24-48 h vers " + o.client.city)]];
       const doneN = o.status === "Livrée" ? 4 : (o.status === "En traitement" ? 2 : 1);
       result = '<div class="panel"><h3>Commande ' + esc(o.num) + ' <span class="status-chip ' + (o.status === "En attente de paiement" ? "st-en-attente" : "st-traitement") + '" style="margin-left:8px">' + esc(o.status) + "</span></h3>"
         + o.items.map(i => '<div class="orderline"><span>' + esc(i.name) + " × " + i.qty + "</span><b>" + fmt(i.price * i.qty) + "</b></div>").join("")
@@ -200,7 +200,7 @@ function renderAccount(qs){
     const ad = store.get("sed_addresses", {});
     body = '<div class="panel"><h3>Adresse de facturation & livraison</h3><form id="addrForm">'
       + '<div class="frow"><div><label>Prénom</label><input value="' + esc(ad.first || user.first || "") + '"></div><div><label>Nom</label><input value="' + esc(ad.last || user.last || "") + '"></div></div>'
-      + '<div class="frow"><div><label>Ville</label><input id="adCity" value="' + esc(ad.city || "") + '" placeholder="Dapaong"></div><div><label>Quartier / adresse</label><input id="adAddr" value="' + esc(ad.addr || "") + '"></div></div>'
+      + '<div class="frow"><div><label>Ville</label><input id="adCity" value="' + esc(ad.city || "") + '" placeholder="Parakou"></div><div><label>Quartier / adresse</label><input id="adAddr" value="' + esc(ad.addr || "") + '"></div></div>'
       + '<div class="frow"><div><label>Téléphone</label><input id="adPhone" value="' + esc(ad.phone || "") + '"></div><div><label>Repère (optionnel)</label><input id="adNote" value="' + esc(ad.note || "") + '"></div></div>'
       + '<button class="btn btn-primary">💾 Enregistrer l’adresse</button></form></div>';
   } else if(tab === "details"){
@@ -284,7 +284,7 @@ function renderContact(){
   clearInterval(flashTimer); clearInterval(slideTimer);
   const h = pageband("Contact & Boutique physique", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Contact", href:""}]))
     + '<div class="container"><div class="checkout-layout"><div class="panel"><h3>📩 Écrivez-nous</h3><form id="ctForm">'
-    + '<div class="frow"><div><label>Nom complet *</label><input required id="ctName"></div><div><label>Téléphone</label><input id="ctPhone" placeholder="+228 ..."></div></div>'
+    + '<div class="frow"><div><label>Nom complet *</label><input required id="ctName"></div><div><label>Téléphone</label><input id="ctPhone" placeholder="+229 ..."></div></div>'
     + '<div class="frow"><div><label>Email *</label><input type="email" required id="ctEmail"></div><div><label>Sujet *</label><select id="ctSubj"><option>Question sur un produit</option><option>Suivi de commande</option><option>Service après-vente / garantie</option><option>Demande de devis professionnel</option><option>Formation SED ONG</option><option>Autre</option></select></div></div>'
     + '<div class="frow one"><label>Message *</label><textarea required id="ctMsg" rows="5" placeholder="Votre message, avec le plus de détails possible..."></textarea></div>'
     + '<button class="btn btn-primary btn-lg">📨 Envoyer le message</button></form></div>'
@@ -293,8 +293,8 @@ function renderContact(){
     + '<li><span class="ic">📞</span><span>' + esc(CONFIG.phone) + " / " + esc(CONFIG.phone2) + " (WhatsApp)</span></li>"
     + '<li><span class="ic">✉️</span><span>' + esc(CONFIG.email) + "</span></li>"
     + '<li><span class="ic">🕗</span><span>' + esc(CONFIG.hours) + "</span></li>"
-    + '<li><span class="ic">🚚</span><span>Livraison Dapaong 1-3 h · Lomé 24-48 h</span></li></ul></div></div>'
-    + '<div class="map-ph" style="margin-top:14px">🗺️<br><b>Boutique SED ONG — Dapaong</b><br><span class="small">Quartier Djon, Région des Savanes, Togo<br>(carte interactive à intégrer à la mise en ligne)</span></div>'
+    + '<li><span class="ic">🚚</span><span>Livraison Parakou 1-3 h · Cotonou 24-48 h</span></li></ul></div></div>'
+    + '<div class="map-ph" style="margin-top:14px">🗺️<br><b>Boutique SED ONG — Parakou</b><br><span class="small">Quartier Albarika, département du Borgou, Bénin<br>(carte interactive à intégrer à la mise en ligne)</span></div>'
     + '<div class="side-banner b2" style="margin-top:14px"><b>🟢 Réponse WhatsApp</b><span>Le canal le plus rapide : nous répondons en journée sous quelques minutes.</span><a class="btn btn-sm btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div></div></div></div>';
   document.getElementById("app").innerHTML = h;
   document.getElementById("ctForm").addEventListener("submit", e => { e.preventDefault(); toast("📨 Message envoyé ! Nous répondons sous 24 h ouvrées."); e.target.reset(); });
@@ -306,17 +306,17 @@ function renderAbout(){
   const team = [["M.", "Direction & partenariats"], ["A.", "Responsable boutique"], ["K.", "Chef d’atelier technique"], ["D.", "Formations & suivi client"]];
   const h = pageband("À propos de la Boutique SED ONG", crumbHtml([{t:"Accueil", href:"#/"}, {t:"À propos", href:""}]))
     + '<div class="container"><div class="panel"><h2 style="margin-bottom:10px">Notre mission</h2>'
-    + "<p>La Boutique SED ONG est la branche commerciale de la SED ONG, organisation de solidarité active dans la Région des Savanes. Son objectif est double : rendre le matériel informatique neuf, fiable et abordable accessible aux familles, écoles et petites entreprises du nord Togo ; et générer les ressources qui financent les actions sociales et les formations professionnelles de l’ONG.</p>"
+    + "<p>La Boutique SED ONG est la branche commerciale de la SED ONG, organisation de solidarité active dans le département du Borgou. Son objectif est double : rendre le matériel informatique neuf, fiable et abordable accessible aux familles, écoles et petites entreprises du nord du Bénin ; et générer les ressources qui financent les actions sociales et les formations professionnelles de l’ONG.</p>"
     + "<p>Chaque achat soutient donc directement notre mission : les revenus de la boutique alimentent le centre de formation, l’accompagnement des groupes vulnérables et les projets communautaires. Acheter ici, c’est faire travailler une équipe locale et donner du sens à votre équipement.</p></div>"
     + '<div class="stat-grid"><div class="stat"><b>6+</b><span>années au service du développement</span></div><div class="stat"><b>75+</b><span>références en catalogue</span></div><div class="stat"><b>48 h</b><span>pour un devis professionnel</span></div><div class="stat"><b>100 %</b><span>garanties gérées localement</span></div></div>'
     + '<div class="val-grid">'
     + '<div class="panel"><h3 style="margin-bottom:6px">🤝 Solidarité</h3><p class="small muted">Des prix honnêtes, des facilités pour les écoles et ONG partenaires, et un accompagnement gratuit après l’achat.</p></div>'
-    + '<div class="panel"><h3 style="margin-bottom:6px">🛡️ Confiance</h3><p class="small muted">Matériel neuf certifié original, garanties réellement honorées par notre atelier de Dapaong, conseils sans survente.</p></div>'
+    + '<div class="panel"><h3 style="margin-bottom:6px">🛡️ Confiance</h3><p class="small muted">Matériel neuf certifié original, garanties réellement honorées par notre atelier de Parakou, conseils sans survente.</p></div>'
     + '<div class="panel"><h3 style="margin-bottom:6px">🎓 Transmission</h3><p class="small muted">Formations bureautique et maintenance, sensibilisation des clients à l’entretien et à la sécurité numérique.</p></div></div>'
     + '<div class="panel"><h2 style="margin-bottom:14px">Notre équipe</h2><div class="grid-products g3">'
     + team.map(t => '<div style="text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px"><div style="width:64px;height:64px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;margin:0 auto 10px">' + t[0] + "</div><b>" + esc(t[1]) + "</b><div class=\"small muted\">Équipe SED ONG</div></div>").join("")
     + "</div><p class=\"small muted\" style=\"margin-top:10px\">(Présentation d’équipe : remplaçez ces cartes par les noms et photos réels de vos collaborateurs.)</p></div>"
-    + '<div class="banner-promo"><div class="bpromo" style="background:linear-gradient(135deg,#12233d,#2f79c4)"><h3>Rencontrer l’équipe ?</h3><p class="small">Passez à la boutique de Dapaong : testez le matériel avant d’acheter.</p><a class="btn btn-sm" style="background:#fff;color:var(--dark)" href="#/contact">Nous trouver</a></div>'
+    + '<div class="banner-promo"><div class="bpromo" style="background:linear-gradient(135deg,#12233d,#2f79c4)"><h3>Rencontrer l’équipe ?</h3><p class="small">Passez à la boutique de Parakou : testez le matériel avant d’acheter.</p><a class="btn btn-sm" style="background:#fff;color:var(--dark)" href="#/contact">Nous trouver</a></div>'
     + '<div class="bpromo" style="background:linear-gradient(135deg,#5e1a12,#b4391f)"><h3>Rejoindre une formation</h3><p class="small">Bureautique en 10 jours ou maintenance en 1 mois — inscriptions ouvertes.</p><a class="btn btn-sm" style="background:#fff;color:var(--primary)" href="#/categorie/logiciels-accessoires?sous=formations">Voir les formations</a></div></div></div>';
   document.getElementById("app").innerHTML = h;
 }

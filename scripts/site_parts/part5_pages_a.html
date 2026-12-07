@@ -37,7 +37,7 @@ function newsletterBand(){
 /* ================= ACCUEIL ================= */
 function renderHome(){
   const slides = [
-    {cls:"s1", t:"Équipez-vous avec la Boutique SED ONG", p:"Ordinateurs, imprimantes, réseau et consommables — matériel neuf certifié, prix CFA honnêtes, service après-vente local à Dapaong.", cta:'<a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/espace-pro">Espace Pro</a>'},
+    {cls:"s1", t:"Équipez-vous avec la Boutique SED ONG", p:"Ordinateurs, imprimantes, réseau et consommables — matériel neuf certifié, prix CFA honnêtes, service après-vente local à Parakou.", cta:'<a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/espace-pro">Espace Pro</a>'},
     {cls:"s2", t:"Promotions de décembre : imprimantes EcoTank", p:"Le coût par page le plus bas du marché. Encres offertes pour tout achat d’imprimante + pack de bouteilles, jusqu’à la fin du mois.", cta:'<a class="btn btn-primary" href="#/categorie/imprimantes">Voir les imprimantes</a><a class="btn btn-ghost" href="#/blog/b1">En savoir plus</a>'},
     {cls:"s3", t:"Formations SED ONG : bureautique & maintenance", p:"Devenez autonome sur ordinateur en 10 jours, ou apprenez un métier en 1 mois. Effectifs réduits, attestation délivrée.", cta:'<a class="btn btn-green" href="#/categorie/logiciels-accessoires?sous=formations">Voir les formations</a><a class="btn btn-ghost" href="#/blog/b3">Le programme</a>'}
   ];
@@ -53,8 +53,8 @@ function renderHome(){
     + '<div class="hero-dots">' + slides.map((_, i) => '<button onclick="slideSet(' + i + ')" class="' + (i === 0 ? "on" : "") + '" aria-label="Diapositive ' + (i + 1) + '"></button>').join("") + "</div></section>"
     + '<div class="services">'
     + '<div class="svc"><span class="ic">🚚</span><div><b>Livraison rapide</b><span>' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></div></div>"
-    + '<div class="svc"><span class="ic">🛡️</span><div><b>Garantie 6 – 12 mois</b><span>Atelier de réparation local à Dapaong</span></div></div>'
-    + '<div class="svc"><span class="ic">💳</span><div><b>Paiement flexible</b><span>T-Money · Flooz · carte · à la livraison</span></div></div>'
+    + '<div class="svc"><span class="ic">🛡️</span><div><b>Garantie 6 – 12 mois</b><span>Atelier de réparation local à Parakou</span></div></div>'
+    + '<div class="svc"><span class="ic">💳</span><div><b>Paiement flexible</b><span>MTN MoMo · Moov Money · Celtiis Cash · à la livraison</span></div></div>'
     + '<div class="svc"><span class="ic">☎️</span><div><b>Support 24/7</b><span>' + esc(CONFIG.phone) + " · WhatsApp</span></div></div></div>"
     + '<h2 class="section-title">Nos catégories phares</h2>'
     + '<div class="cat-grid">' + CATS.slice(0, 10).map(c => '<a class="cat-tile" href="#/categorie/' + c.slug + '"><span class="ci">' + (ICONS[c.icon] || ICONS.accessory) + "</span><b>" + esc(c.name) + "</b><span>" + PRODUCTS.filter(p => p.cat === c.slug).length + " articles</span></a>").join("") + "</div>"
@@ -216,7 +216,7 @@ function renderBoutique(q){
   if(o.filtre === "nouveau") title = "✨ Nouveautés";
   const crumb = crumbHtml([{t:"Accueil", href:"#/"}, {t:"Boutique", href:"#/" === "#/boutique" ? "#/boutique" : "#/boutique"}, {t:o.q ? "Recherche : " + o.q : (o.filtre ? "Filtre : " + o.filtre : "Catalogue", "")}]);
   const landing = '<div class="container"><h1 class="section-title" style="margin-top:16px">Bienvenue à la Boutique SED ONG</h1>'
-    + '<p class="muted" style="max-width:900px">Matériel informatique neuf et certifié, consommables, réseau, onduleurs et formations. Livraison à Dapaong en 1-3 h, expédition vers Lomé en 24-48 h, garantie gérée localement. Filtrez le catalogue complet ci-dessous ou passez par les catégories.</p>'
+    + '<p class="muted" style="max-width:900px">Matériel informatique neuf et certifié, consommables, réseau, onduleurs et formations. Livraison à Parakou en 1-3 h, expédition vers Cotonou en 24-48 h, garantie gérée localement. Filtrez le catalogue complet ci-dessous ou passez par les catégories.</p>'
     + '<div class="affine" style="margin-top:12px"><b>Accès directs :</b> <a href="#/boutique?filtre=promo">🔥 En promo</a><a href="#/boutique?filtre=nouveau">✨ Nouveautés</a><a href="#/boutique?filtre=sur-commande">🛒 Sur commande</a><a href="#/espace-pro">💼 Espace Pro / devis</a><a href="#/suivi">📦 Suivre une commande</a></div>'
     + widgetsRow() + "</div>";
   document.getElementById("app").innerHTML = landing + gridEngine(o, title, crumb, "#/boutique");
@@ -249,7 +249,7 @@ function renderProduit(ref){
     ? '<div class="stock-line in">✔ En stock en boutique — ' + esc(CONFIG.shipDelayNear) + ", " + esc(CONFIG.shipDelayFar) + "</div>"
     : '<div class="stock-line cmd">⏳ Disponible sur commande — livré en 7 à 10 jours ouvrés</div>';
   let h = '<div class="container"><div class="crumb">' + crumbHtml([{t:"Accueil", href:"#/"}, {t:"Boutique", href:"#/boutique"}, {t:cat.name, href:"#/categorie/" + p.cat}].concat(sub ? [{t:sub, href:"#/categorie/" + p.cat + "?sous=" + p.sub}] : []).concat([{t:p.name.slice(0, 42) + "…", href:""}])) + "</div>"
-    + '<div class="prod-layout"><div><div class="side-banner"><b>🎁 Garantie locale</b><span>Réparation et suivi dans notre atelier de Dapaong.</span></div>'
+    + '<div class="prod-layout"><div><div class="side-banner"><b>🎁 Garantie locale</b><span>Réparation et suivi dans notre atelier de Parakou.</span></div>'
     + '<div class="side-box" style="margin-top:14px"><h4>Articles remisés</h4><div class="in">' + PRODUCTS.filter(x => x.old && x.id !== p.id).slice(0, 4).map(x => '<a href="#/produit/' + x.slug + '" style="display:flex;gap:9px;align-items:center">' + thumbMini(x, 40)
       + '<span style="flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name) + "</span><b style=\"color:var(--primary);font-size:12px\">" + fmt(x.price) + "</b></a>").join("") + "</div></div></div>"
     + '<div><div class="prod-main">'
@@ -258,10 +258,10 @@ function renderProduit(ref){
     + '<div><div class="p-cats"><a href="#/categorie/' + p.cat + '">' + esc(cat.name) + "</a>" + (sub ? " › " + esc(sub) : "") + " · Marque : <a href=\"#/boutique?brand=" + encodeURIComponent(p.brand) + '">' + esc(p.brand) + "</a></div>"
     + '<h1 class="p-title">' + esc(p.name) + "</h1>"
     + '<div class="infobox"><b style="color:#ffd76e">📦 État : équipement neuf, certifié 100 % original</b><ul style="margin-top:6px">'
-    + "<li>🚚 Livraison offerte à Dapaong dès " + fmt(CONFIG.freeShipFrom) + " d’achat</li>"
+    + "<li>🚚 Livraison offerte à Parakou dès " + fmt(CONFIG.freeShipFrom) + " d’achat</li>"
     + "<li>⏱️ Délai : " + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</li>"
     + "<li>🛡️ " + esc(CONFIG.warranty) + " (atelier local)</li>"
-    + '<li class="pay"><b>Nos moyens de paiement :</b> <span class="pay-chip">T-Money</span><span class="pay-chip">Flooz</span><span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">À la livraison</span></li></ul></div>'
+    + '<li class="pay"><b>Nos moyens de paiement :</b> <span class="pay-chip">MTN MoMo</span><span class="pay-chip">Moov Money</span><span class="pay-chip">Celtiis Cash</span><span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">À la livraison</span></li></ul></div>'
     + stockLine
     + '<div class="p-price">' + fmt(p.price) + (d ? '<span class="old-price" style="font-size:16px">' + fmt(p.old) + "</span><span class=\"badge disc\">-" + d + "%</span>" : "") + '<span class="pro-flag">Tarif pro — devis HT disponible</span></div>'
     + '<div class="buyrow"><span class="qty"><button onclick="qtyStep(-1)" aria-label="Diminuer">−</button><input id="qtyIn" value="1" inputmode="numeric" aria-label="Quantité"><button onclick="qtyStep(1)" aria-label="Augmenter">+</button></span>'
@@ -274,7 +274,7 @@ function renderProduit(ref){
     + '<div class="tabs"><div class="tab-head"><button class="on" onclick="tabGo(this,\'t-desc\')">Description</button><button onclick="tabGo(this,\'t-avis\')">Vos Avis (' + rs.length + ")</button></div>"
     + '<div class="tab-body" id="t-desc"><h3 style="margin-bottom:10px">' + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>"
     + "<p>Tout le matériel vendu par la Boutique SED ONG est neuf, testé à l’atelier avant remise, et accompagné de la garantie constructeur gérée localement. Nos techniciens assurent gratuitement la première installation et vous forment aux gestes essentiels.</p>"
-    + '<p><b>Livraison :</b> ' + esc(CONFIG.shipDelayNear) + ", " + esc(CONFIG.shipDelayFar) + ". <b>Garantie :</b> " + esc(CONFIG.warranty) + ". <b>Paiement :</b> T-Money, Flooz, carte bancaire, virement ou à la livraison à Dapaong.</p></div>"
+    + '<p><b>Livraison :</b> ' + esc(CONFIG.shipDelayNear) + ", " + esc(CONFIG.shipDelayFar) + ". <b>Garantie :</b> " + esc(CONFIG.warranty) + ". <b>Paiement :</b> MTN MoMo, Moov Money, carte bancaire, virement ou à la livraison à Parakou.</p></div>"
     + '<div class="tab-body hide" id="t-avis">'
     + (rs.length ? rs.map(r => '<div class="review"><div class="stars">' + starsHtml(r.stars) + "</div><b>" + esc(r.user) + '</b> <span class="small muted">' + dateFr(r.date) + "</span><p class=\"small\" style=\"margin-top:4px\">" + esc(r.text) + "</p></div>").join("") : '<p class="muted">Aucun avis pour cet article. Soyez le premier à donner votre avis !</p>')
     + (user ? '<h4 style="margin:16px 0 10px">Laisser un avis</h4><form id="revForm"><div class="frow"><div><label>Votre note</label><select id="revStars"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Très bien</option><option value="3">★★★ Correct</option><option value="2">★★ Passable</option><option value="1">★ Insuffisant</option></select></div>'

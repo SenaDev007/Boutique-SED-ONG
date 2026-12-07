@@ -12,7 +12,7 @@
 | Élément de référence | Reproduction Boutique SED ONG |
 |---|---|
 | Barre rouge topbar avec bascule **Grand Public / Professionnel** | ✔ même bascule (mode Pro : topbar sombre + bandeau « Tarif pro » sur les prix) |
-| Téléphone, Email, Localisation dans la topbar | ✔ +228 92 43 92 65 · ongsedtogo@gmail.com · Dapaong, Togo (coordonnées réelles SED-TOGO) |
+| Téléphone, Email, Localisation dans la topbar | ✔ +229 01 97 12 34 56 · boutique@sed-ong.bj · Parakou, Bénin (coordonnées Bénin — à confirmer) |
 | Menu « Sur commande », « Suivre Ma Commande », Boutique, Mon Compte | ✔ identiques (#/boutique?filtre=sur-commande, #/suivi…) |
 | Logo + recherche avec sélecteur de catégorie + suggestions | ✔ recherche live avec miniatures et prix, filtre par catégorie |
 | Icônes compte / favoris / mini-panier avec badge quantité + montant | ✔ badge + total « X CFA » mis à jour en direct |
@@ -20,14 +20,14 @@
 | Bascule **mode sombre / clair** (bouton flottant) | ✔ (mémorisée) |
 | Bouton flottant **WhatsApp** + bouton compte | ✔ |
 | Footer 4 colonnes + réseaux sociaux + newsletter | ✔ (Accès rapide / Plus d'accès / Service client / À propos + newsletter) |
-| Barre copyright « Nous acceptons les paiements par… » | ✔ T-Money, Flooz, VISA, Mastercard, À la livraison |
+| Barre copyright « Nous acceptons les paiements par… » | ✔ MTN MoMo, Moov Money, Celtiis Cash, VISA, Mastercard, À la livraison |
 | Page 404 avec carrousel « Nos derniers articles en stock » | ✔ |
 | Devise et format de prix | ✔ « 485 000 CFA », prix barré gris si promo, pastille verte -X % |
 
 ## 2. Pages et fonctionnalités reproduites
 
 **Accueil (#/)**
-- Slider hero 3 diapositives (flèches + points + rotation auto) ; bandeau 4 services (livraison 1-3 h Dapaong, garantie 6-12 mois, paiement flexible, support 24/7)
+- Slider hero 3 diapositives (flèches + points + rotation auto) ; bandeau 4 services (livraison 1-3 h Parakou, garantie 6-12 mois, paiement flexible, support 24/7)
 - Tuiles de catégories avec compteur d'articles ; carrousel « En promo actuellement » ; **ventes flash avec compte à rebours** ; double bannière promo
 - Carrousels « Les plus vendus » / « Deals de la semaine » ; grille « Nouveautés » ; ligne des 3 widgets boutique (Produits Discount / Les plus vendus ce mois / Deals) ; marques ; teasers blog ; bandeau newsletter
 
@@ -44,11 +44,11 @@
 - Tableau de caractéristiques (Processeur, Mémoire, Disque, Écran, Garantie…), onglets **Description / Vos Avis** (+ formulaire d'avis pour les clients connectés), encart catégories/marque/réf., carrousel « Produits similaires »
 
 **Panier (#/panier)** — canevas WooCommerce FR
-- Tableau (produit, prix, quantité +/−, sous-total, retirer), mise à jour, code promo (**SED10 = -10 %**), totaux (sous-total, coupon, livraison offerte dès 200 000 CFA / 2 000 CFA à Dapaong, total), « Passer à la caisse », état panier vide
+- Tableau (produit, prix, quantité +/−, sous-total, retirer), mise à jour, code promo (**SED10 = -10 %**), totaux (sous-total, coupon, livraison offerte dès 200 000 CFA / 2 000 CFA à Parakou, total), « Passer à la caisse », état panier vide
 
 **Caisse (#/commande) → Confirmation (#/commande-recue/:num)**
 - Formulaire de facturation complet (prénom, nom, téléphone, email, société, ville, adresse, notes, création de compte optionnelle)
-- 4 moyens de paiement : **Mobile Money (T-Money/Flooz), paiement à la livraison (Dapaong < 500 000 CFA), virement, carte au comptoir**
+- 4 moyens de paiement : **Mobile Money (MTN MoMo / Moov Money / Celtiis Cash), paiement à la livraison (Parakou < 500 000 CFA), virement, carte au comptoir**
 - Colonne « Votre commande » (récap + totaux) ; case CGV obligatoire
 - Génération d'un **numéro de commande SED-2026-XXXX** + page de confirmation avec simulation de paiement Mobile Money
 
@@ -82,8 +82,10 @@
 
 ## 4. Champs à remplacer par les vraies informations SED ONG
 
-- `CONFIG.phone2` (+228 90 11 22 33) : numéro secondaire **fictif** ;
-- Adresse « quartier Djon, Dapaong » : détail à confirmer ; la carte de contact est un placeholder ;
+- `CONFIG.phone2` (+229 01 96 87 65 43) : numéro secondaire **fictif** ;
+- Adresse « quartier Djon, Parakou » : détail à confirmer ; la carte de contact est un placeholder ;
+- Email `boutique@sed-ong.bj` (domaine .bj, Bénin) : à créer ou à remplacer par votre email réel ;
+- Numéros `+229 01 97 12 34 56` / `+229 01 96 87 65 43` : format béninois (10 chiffres) — remplacez par vos vrais numéros ;
 - Noms de l'équipe (À propos) : initiales génériques à remplacer ;
 - Prix et disponibilités : données d'exemple ;
 - Les 3 bannières du slider et les articles de blog : rédigés comme exemples éditables.

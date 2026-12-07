@@ -125,7 +125,7 @@ function renderFooter(){
   CATS.slice(0, 7).forEach(c => { catsCol += '<li><a href="#/categorie/' + c.slug + '">' + esc(c.name) + "</a></li>"; });
   const h = '<div class="f-grid">'
     + '<div class="f-about"><h4>Boutique SED ONG</h4>'
-    + '<p>La boutique en ligne de la SED ONG : matériel informatique neuf, imprimantes, consommables, réseau et formations, au service de la solidarité et du développement local au Togo.</p>'
+    + '<p>La boutique en ligne de la SED ONG : matériel informatique neuf, imprimantes, consommables, réseau et formations, au service de la solidarité et du développement local au Bénin.</p>'
     + '<div class="socials"><a href="#" title="Facebook" aria-label="Facebook">f</a><a href="#" title="X" aria-label="X">𝕏</a><a href="https://wa.me/' + CONFIG.whatsapp + '" title="WhatsApp" aria-label="WhatsApp">🟢</a><a href="#" title="LinkedIn" aria-label="LinkedIn">in</a><a href="#/blog" title="Blog" aria-label="Blog">📰</a></div></div>'
     + '<div><h4>Accès rapide</h4><ul>' + catsCol + "</ul></div>"
     + '<div><h4>Plus d’accès</h4><ul>'
@@ -142,7 +142,7 @@ function renderFooter(){
     + "</div>"
     + '<div class="f-bottom"><div class="f-bottom-in"><span>© 2022–2026 Boutique SED ONG — Tous droits réservés.</span>'
     + '<span style="display:flex;gap:14px;flex-wrap:wrap"><a href="#/page/cgv">CGV</a><a href="#/page/confidentialite">Confidentialité</a><a href="#/page/livraison">Livraison & retours</a></span>'
-    + '<div class="paybadges"><b class="small">Nous acceptons :</b> <span>T-Money</span><span>Flooz</span><span>VISA</span><span>Mastercard</span><span>À la livraison</span></div></div></div>';
+    + '<div class="paybadges"><b class="small">Nous acceptons :</b> <span>MTN MoMo</span><span>Moov Money</span><span>Celtiis Cash</span><span>VISA</span><span>Mastercard</span><span>À la livraison</span></div></div></div>';
   document.getElementById("siteFooter").innerHTML = h;
   const nf = document.getElementById("newsForm");
   if(nf) nf.addEventListener("submit", e => { e.preventDefault(); toast("📩 Merci ! Vous êtes abonné(e) aux nouveautés SED."); nf.reset(); });
