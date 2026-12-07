@@ -1,0 +1,32 @@
+🚀 Initializing Z-AI SDK...
+🚀 Invoking function: web_search...
+[
+  {
+    "url": "http://new.onepercentfund.net/wp-content/uploads/2018/04/Projects_2006-2016.Rev_.14a.pdf",
+    "name": "Project: title & CHF amount",
+    "snippet": "... centre de formation en menuiserie le 29 octobre 2007! Le budget total de ... ONG SED afin de permettre la construction de la latrine (voir. Benin 2008 ...",
+    "host_name": "new.onepercentfund.net",
+    "rank": 0,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.emploi.ga/recherche-base-donnees-cv/ntoum?page=1",
+    "name": "Recrutement Gabon : CV ntoum",
+    "snippet": "Ministère de la Santé/ Projet E-Gabon-Sis. 09.2022 - 11.2022. Chargé de Communication; Ong Sed; Depuis 04.2022. Chargé de Communication; Ong Epp ...",
+    "host_name": "www.emploi.ga",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.facebook.com/IdentiteNumeriqueNationale/posts/s%C3%A9minaire-international-sur-la-strat%C3%A9gie-de-communication-au-service-de-lidentit/678735875595537",
+    "name": "Séminaire International sur \" la stratégie de communication au",
+    "snippet": "... ONG SED Santé, Environnement et Développement Intercultural ... ‍ 🛍️ CENTRE DE FORMATION TECHNIQUE ET ...",
+    "host_name": "www.facebook.com",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  }
+]
+🎉 Function invocation completed!

@@ -1,0 +1,75 @@
+<!-- ================= TOPBAR ================= -->
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="profile-switch" id="profileSwitch">
+      <button data-profile="public">Grand Public</button>
+      <button data-profile="pro">Professionnel</button>
+    </div>
+    <div class="top-links">
+      <a href="#/boutique?filtre=sur-commande" title="Produits disponibles sur commande">🛒 Sur commande</a>
+      <a href="#/suivi">📦 Suivre Ma Commande</a>
+      <a href="#/boutique">🏪 Boutique</a>
+    </div>
+    <div class="top-right">
+      <a href="tel:+22892439265" id="topPhone">📞 +228 92 43 92 65</a>
+      <a href="mailto:ongsedtogo@gmail.com">✉️ ongsedtogo@gmail.com</a>
+      <a href="#/contact">📍 Dapaong, Togo</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="header-in">
+    <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+    <a href="#/" class="logo" aria-label="Boutique SED ONG — accueil">
+      <span class="logo-badge">SED</span>
+      <span class="logo-txt"><b>Boutique SED ONG</b><span>Solidarité · Équipements · Développement</span></span>
+    </a>
+    <form class="searchbox" id="searchForm" role="search" autocomplete="off">
+      <select id="searchCat" aria-label="Catégorie de recherche">
+        <option value="">Toutes catégories</option>
+      </select>
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Rechercher un article (ex : HP, imprimante, toner...)" aria-label="Rechercher un article">
+        <div class="suggest hide" id="suggestBox"></div>
+      </div>
+      <button type="submit">🔍 <span class="lbl">OK</span></button>
+    </form>
+    <nav class="hicons" aria-label="Compte client">
+      <a class="hicon" href="#/compte" id="accountIcon"><span class="ico">👤</span><span class="lbl">Mon Compte</span></a>
+      <a class="hicon" href="#/favoris" id="wishIcon"><span class="ico">❤️</span><span class="lbl">Favoris</span><span class="cnt hide" id="wishCount">0</span></a>
+      <a class="hicon" href="#/panier" id="cartIcon" aria-label="Panier"><span class="ico">🛒</span><span class="lbl">Panier</span><span class="cnt" id="cartCount">0</span><span class="cart-total" id="cartTotal">0 CFA</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= NAV + MEGA MENU (généré par JS) ================= -->
+<nav class="nav" id="mainNav" aria-label="Catégories"><div class="nav-in" id="navIn"></div></nav>
+
+<!-- ================= DRAWER MOBILE ================= -->
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-label="Menu mobile">
+  <div class="d-head">
+    <span class="b">Menu Boutique SED ONG</span>
+    <button id="drawerClose" aria-label="Fermer">✕</button>
+  </div>
+  <div id="drawerContent"></div>
+</aside>
+
+<!-- ================= CONTENU DES PAGES ================= -->
+<main id="app"></main>
+
+<!-- ================= FOOTER (généré par JS) ================= -->
+<footer class="footer" id="siteFooter"></footer>
+
+<!-- ================= BOUTONS FLOTTANTS ================= -->
+<div class="floats">
+  <button class="fbtn top" id="toTopBtn" title="Haut de page" style="display:none">⬆</button>
+  <button class="fbtn theme" id="themeBtn" title="Mode sombre / clair">🌙</button>
+  <a class="fbtn acc" href="#/compte" title="Mon compte">👤</a>
+  <a class="fbtn wa" href="https://wa.me/22892439265" target="_blank" rel="noopener" title="Commander via WhatsApp">🟢</a>
+</div>
+
+<div class="toast-zone" id="toastZone" aria-live="polite"></div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>

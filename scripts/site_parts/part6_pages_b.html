@@ -1,0 +1,422 @@
+<script>
+/* =====================================================
+   PAGES B — panier, commande, suivi, compte, pro, contact, à propos, blog, pages, 404
+   ===================================================== */
+const shipCost = sub => sub >= CONFIG.freeShipFrom ? 0 : (sub > 0 ? 2000 : 0);
+
+function renderCart(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  let h = pageband("Mon panier", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Panier", href:""}]));
+  if(!cart.length){
+    h += '<div class="container"><div class="empty-cart" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic">🛒</div><h2>Votre panier est actuellement vide</h2><p class="muted" style="margin:8px 0 16px">Parcourez le catalogue et ajoutez vos articles, ou retrouvez vos favoris.</p>'
+      + '<a class="btn btn-primary" href="#/boutique">Retourner à la boutique</a> <a class="btn btn-ghost" href="#/favoris">Voir mes favoris</a></div></div>';
+    document.getElementById("app").innerHTML = h; return;
+  }
+  const sub = cartSubtotal(), disc = discountAmt(), ship = shipCost(sub);
+  let rows = cart.map(l => { const p = findProd(l.id); if(!p) return "";
+    return '<tr><td><span class="cart-prod">' + thumbMini(p) + '<span><a href="#/produit/' + p.slug + '" class="b">' + esc(p.name) + "</a><br><span class=\"small muted\">" + esc(p.attrs) + (p.stock === "cmd" ? " · sur commande" : "") + "</span></span></span></td>"
+      + '<td class="b">' + fmt(p.price) + "</td>"
+      + '<td><span class="qty" style="transform:scale(.9)"><button onclick="setQty(\'' + p.id + '\', ' + (l.qty - 1) + ')">−</button><input value="' + l.qty + '" onchange="setQty(\'' + p.id + '\', +this.value)" aria-label="Quantité"><button onclick="setQty(\'' + p.id + '\', ' + (l.qty + 1) + ')">+</button></span></td>'
+      + '<td class="b">' + fmt(p.price * l.qty) + "</td>"
+      + '<td><button class="rm" onclick="removeFromCart(\'' + p.id + '\')" title="Retirer">' + ICONS.trash.replace("<svg", '<svg width="18" height="18"') + "</button></td></tr>";
+  }).join("");
+  h += '<div class="container">'
+    + '<div class="table-wrap"><table class="cart-table"><thead><tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Sous-total</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>"
+    + '<div class="cart-coll"><div>'
+    + '<div class="alert info">🚚 Livraison offerte à Dapaong dès ' + fmt(CONFIG.freeShipFrom) + " d’achat — sinon 2 000 CFA (Dapaong), frais confirmés avant expédition pour les autres villes.</div>"
+    + '<a class="btn btn-ghost" href="#/boutique">← Continuer mes achats</a> <button class="btn btn-dark" onclick="route();toast(\'🔄 Panier mis à jour\')">Mettre à jour le panier</button></div>'
+    + '<div class="totals"><h3 style="margin-bottom:10px">Totaux du panier</h3>'
+    + '<div class="row"><span>Sous-total</span><b>' + fmt(sub) + "</b></div>"
+    + (disc ? '<div class="row" style="color:var(--green)"><span>Coupon ' + coupon.code.toUpperCase() + " (-" + Math.round(coupon.rate * 100) + "%)</span><b>- " + fmt(disc) + "</b></div>" : "")
+    + '<div class="row"><span>Livraison</span><b>' + (ship ? fmt(ship) : "Offerte ✅") + "</b></div>"
+    + '<div class="row total"><span>Total</span><span style="color:var(--primary)">' + fmt(sub - disc + ship) + "</span></div>"
+    + '<div class="coupon-row"><input id="couponIn" placeholder="Code promo (ex : SED10)" aria-label="Code promo"><button class="btn btn-dark" onclick="applyCoupon()">Appliquer</button></div>'
+    + '<a class="btn btn-primary btn-block btn-lg" style="margin-top:14px" href="#/commande">Passer à la caisse →</a>'
+    + '<p class="small muted" style="margin-top:10px">Paiement T-Money, Flooz, carte, virement ou à la livraison à Dapaong.</p></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+function applyCoupon(){
+  const v = (document.getElementById("couponIn").value || "").trim().toUpperCase();
+  if(!v){ toast("Entrez un code promo.", true); return; }
+  if(v === CONFIG.coupon.code){ coupon = {code: v, rate: CONFIG.coupon.rate}; store.set("sed_coupon", coupon); toast("✅ Coupon appliqué : -10 % sur le sous-total"); }
+  else { coupon = null; store.del("sed_coupon"); toast("Code promo invalide.", true); }
+  route();
+}
+
+/* ---------- CHECKOUT ---------- */
+function renderCheckout(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  if(!cart.length){ location.hash = "#/panier"; return; }
+  const sub = cartSubtotal(), disc = discountAmt(), ship = shipCost(sub);
+  const u = user || {};
+  const lines = cart.map(l => { const p = findProd(l.id); return '<div class="orderline"><span>' + p.name.slice(0, 34) + " × " + l.qty + "</span><b>" + fmt(p.price * l.qty) + "</b></div>"; }).join("");
+  const h = pageband("Caisse — validation de commande", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Panier", href:"#/panier"}, {t:"Caisse", href:""}]))
+    + '<div class="container"><div class="checkout-layout"><div>'
+    + '<div class="panel"><h3>1. Facturation & livraison</h3><form id="coForm">'
+    + '<div class="frow"><div><label>Prénom *</label><input required value="' + esc(u.first || "") + '" id="coFirst"></div><div><label>Nom *</label><input required value="' + esc(u.last || "") + '" id="coLast"></div></div>'
+    + '<div class="frow"><div><label>Téléphone * (ex : +228 ...)</label><input required id="coPhone" placeholder="+228 90 00 00 00"></div><div><label>Email *</label><input type="email" required value="' + esc(u.email || "") + '" id="coEmail"></div></div>'
+    + '<div class="frow"><div><label>Société / ONG (optionnel)</label><input id="coSoc"></div><div><label>Pays</label><select disabled><option>Togo 🇹🇬</option></select></div></div>'
+    + '<div class="frow"><div><label>Ville *</label><input required id="coCity" placeholder="Dapaong, Lomé..."></div><div><label>Quartier / adresse *</label><input required id="coAddr"></div></div>'
+    + '<div class="frow one"><label>Notes de commande (optionnel)</label><textarea id="coNotes" rows="2" placeholder="Repère, horaire de livraison souhaité..."></textarea></div>'
+    + (user ? "" : '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:4px"><input type="checkbox" id="coCreate" style="width:auto;margin-top:3px"> Créer un compte avec ces informations (recommandé pour le suivi)</label>')
+    + "</form></div>"
+    + '<div class="panel"><h3>2. Moyen de paiement</h3>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Mobile Money (T-Money / Flooz)" checked><span><b>📱 Mobile Money — T-Money / Flooz</b><span>Paiement sécurisé, numéro confirmé après la commande.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Paiement à la livraison"><span><b>💵 Paiement à la livraison</b><span>À Dapaong uniquement, pour les commandes de moins de 500 000 CFA.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Virement bancaire"><span><b>🏦 Virement bancaire</b><span>RIB envoyé avec la confirmation de commande.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Carte bancaire au comptoir"><span><b>💳 Carte bancaire (TPE au comptoir)</b><span>À régler lors du retrait en boutique à Dapaong.</span></span></label>'
+    + '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:8px"><input type="checkbox" id="coCgv" required style="width:auto;margin-top:3px"> J’ai lu et j’accepte les <a href="#/page/cgv" style="color:var(--primary)">conditions générales de vente</a> *</label>'
+    + '</div></div>'
+    + '<div><div class="totals" style="position:sticky;top:130px"><h3>Votre commande</h3>' + lines
+    + '<div class="row" style="margin-top:8px"><span>Sous-total</span><b>' + fmt(sub) + "</b></div>"
+    + (disc ? '<div class="row" style="color:var(--green)"><span>Coupon ' + coupon.code + "</span><b>- " + fmt(disc) + "</b></div>" : "")
+    + '<div class="row"><span>Livraison</span><b>' + (ship ? fmt(ship) : "Offerte ✅") + "</b></div>"
+    + '<div class="row total"><span>Total</span><span style="color:var(--primary)">' + fmt(sub - disc + ship) + "</span></div>"
+    + '<button class="btn btn-primary btn-block btn-lg" style="margin-top:14px" onclick="placeOrder()">✅ Valider la commande</button>'
+    + '<p class="small muted" style="margin-top:10px">Un numéro de commande vous sera attribué (ex. SED-2026-0001) pour le suivi.</p></div></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+function placeOrder(){
+  const g = id => (document.getElementById(id) || {}).value || "";
+  if(!g("coFirst") || !g("coLast") || !g("coPhone") || !g("coEmail") || !g("coCity") || !g("coAddr")){ toast("Veuillez remplir tous les champs obligatoires de la facturation.", true); return; }
+  if(!document.getElementById("coCgv").checked){ toast("Merci d’accepter les conditions générales de vente.", true); return; }
+  const pay = document.querySelector('input[name="pay"]:checked').value;
+  const sub = cartSubtotal(), disc = discountAmt(), ship = shipCost(sub);
+  const num = "SED-" + new Date().getFullYear() + "-" + String(orders.length + 1).padStart(4, "0");
+  const items = cart.map(l => { const p = findProd(l.id); return {id: p.id, name: p.name, price: p.price, qty: l.qty}; });
+  orders.push({num, date: new Date().toISOString(), items, subtotal: sub, discount: disc, couponCode: coupon ? coupon.code : "", ship, total: sub - disc + ship, payment: pay,
+    client: {first: g("coFirst"), last: g("coLast"), phone: g("coPhone"), email: g("coEmail"), soc: g("coSoc"), city: g("coCity"), addr: g("coAddr"), notes: g("coNotes")},
+    status: "En attente de paiement"});
+  store.set("sed_orders", orders);
+  if(!user && document.getElementById("coCreate").checked){ user = {first: g("coFirst"), last: g("coLast"), email: g("coEmail")}; store.set("sed_user", user); }
+  cart = []; store.set("sed_cart", cart); coupon = null; store.del("sed_coupon");
+  updateCartUI();
+  location.hash = "#/commande-recue/" + num;
+}
+
+function renderOrderDone(num){
+  const o = orders.find(x => x.num === num);
+  if(!o){ location.hash = "#/"; return; }
+  const h = '<div class="container" style="max-width:820px"><div class="panel" style="text-align:center;margin-top:26px">'
+    + '<div style="font-size:56px">✅</div><h2 style="margin:8px 0">Merci ! Votre commande est enregistrée</h2>'
+    + '<p class="muted">Conservez précieusement votre numéro de commande pour le suivi :</p>'
+    + '<div class="b" style="font-size:26px;color:var(--primary);margin:10px 0">' + o.num + "</div>"
+    + '<span class="status-chip st-en-attente">' + esc(o.status) + "</span>"
+    + '<div style="text-align:left;margin-top:18px">' + o.items.map(i => '<div class="orderline"><span>' + esc(i.name) + " × " + i.qty + "</span><b>" + fmt(i.price * i.qty) + "</b></div>").join("")
+    + '<div class="orderline"><span>Sous-total</span><b>' + fmt(o.subtotal) + "</b></div>"
+    + (o.discount ? '<div class="orderline" style="color:var(--green)"><span>Coupon ' + esc(o.couponCode) + "</span><b>- " + fmt(o.discount) + "</b></div>" : "")
+    + '<div class="orderline"><span>Livraison</span><b>' + (o.ship ? fmt(o.ship) : "Offerte") + "</b></div>"
+    + '<div class="orderline total"><span><b>Total</b></span><b style="color:var(--primary)">' + fmt(o.total) + "</b></div>"
+    + '<p class="small muted" style="margin-top:10px">Paiement : ' + esc(o.payment) + " · Livraison : " + esc(o.client.city) + ", " + esc(o.client.addr) + "</p></div>"
+    + '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">'
+    + '<button class="btn btn-green" onclick="simulatePay(\'' + o.num + '\')">📱 Simuler le paiement Mobile Money</button>'
+    + '<a class="btn btn-dark" href="#/suivi?num=' + o.num + "&email=" + encodeURIComponent(o.client.email) + '">📦 Suivre ma commande</a>'
+    + '<a class="btn btn-ghost" href="#/boutique">Continuer mes achats</a></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+function simulatePay(num){
+  const o = orders.find(x => x.num === num);
+  if(o){ o.status = "En traitement"; store.set("sed_orders", orders); toast("💳 Paiement confirmé (démo) : commande en traitement."); route(); }
+}
+
+/* ---------- SUIVI ---------- */
+function renderSuivi(qs){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const p = new URLSearchParams(qs || "");
+  const num = p.get("num") || "", email = p.get("email") || "";
+  let result = "";
+  if(num && email){
+    const o = orders.find(x => x.num.toLowerCase() === num.trim().toLowerCase() && x.client.email.toLowerCase() === email.trim().toLowerCase());
+    if(o){
+      const steps = [["Commande reçue", dateFr(o.date)], ["Paiement confirmé", o.status !== "En attente de paiement" ? "Validé ✅" : "En attente"], ["Préparation & expédition", o.status === "Livrée" ? "Terminée" : (o.status === "En traitement" ? "En cours" : "À venir")], ["Livraison", o.status === "Livrée" ? "Livrée ✅" : (o.client.city.toLowerCase().includes("dapaong") ? "1-3 h à Dapaong" : "24-48 h vers " + o.client.city)]];
+      const doneN = o.status === "Livrée" ? 4 : (o.status === "En traitement" ? 2 : 1);
+      result = '<div class="panel"><h3>Commande ' + esc(o.num) + ' <span class="status-chip ' + (o.status === "En attente de paiement" ? "st-en-attente" : "st-traitement") + '" style="margin-left:8px">' + esc(o.status) + "</span></h3>"
+        + o.items.map(i => '<div class="orderline"><span>' + esc(i.name) + " × " + i.qty + "</span><b>" + fmt(i.price * i.qty) + "</b></div>").join("")
+        + '<div class="orderline"><span>Total</span><b style="color:var(--primary)">' + fmt(o.total) + "</b></div>"
+        + '<div class="timeline">' + steps.map((s, i) => '<div class="tl-step ' + (i < doneN ? "done" : "") + '"><span class="dot"></span><b>' + s[0] + '</b><span>' + esc(s[1]) + "</span></div>").join("") + "</div>"
+        + (o.status === "En attente de paiement" ? '<button class="btn btn-green" onclick="simulatePay(\'' + o.num + '\')">📱 Confirmer le paiement (démo)</button>' : "");
+      result += "</div>";
+    } else {
+      result = '<div class="alert err">❌ Aucune commande trouvée avec ce numéro et cet email. Vérifiez la saisie, ou contactez-nous au ' + esc(CONFIG.phone) + ".</div>";
+    }
+  }
+  const h = pageband("Suivre ma commande", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Suivi de commande", href:""}]))
+    + '<div class="container" style="max-width:760px"><div class="panel"><h3>Statut de votre commande</h3>'
+    + '<form id="trackForm"><div class="frow"><div><label>Numéro de commande *</label><input required id="tNum" placeholder="SED-2026-0001" value="' + esc(num) + '"></div>'
+    + '<div><label>Email de facturation *</label><input type="email" required id="tEmail" placeholder="vous@exemple.com" value="' + esc(email) + '"></div></div>'
+    + '<button class="btn btn-primary">📦 Suivre ma commande</button></form></div>' + result + "</div>";
+  document.getElementById("app").innerHTML = h;
+  const f = document.getElementById("trackForm");
+  if(f) f.addEventListener("submit", e => { e.preventDefault(); location.hash = "#/suivi?num=" + encodeURIComponent(document.getElementById("tNum").value) + "&email=" + encodeURIComponent(document.getElementById("tEmail").value); });
+  if(num && email && !result) {}
+  window.scrollTo(0, 0);
+}
+
+/* ---------- MON COMPTE ---------- */
+function renderAccount(qs){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  if(!user){
+    const h = pageband("Mon compte", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Mon compte", href:""}]))
+      + '<div class="container"><div class="auth-grid"><div class="panel"><h3>🔐 Connexion</h3><form id="loginForm">'
+      + '<div class="frow one"><label>Email ou identifiant *</label><input type="email" required id="liEmail" placeholder="vous@exemple.com"></div>'
+      + '<div class="frow one"><label>Mot de passe *</label><input type="password" required id="liPass" minlength="4" placeholder="••••••"></div>'
+      + '<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" checked style="width:auto"> Se souvenir de moi</label>'
+      + '<button class="btn btn-primary btn-block" style="margin-top:10px">Se connecter</button>'
+      + '<p class="small muted" style="margin-top:8px">Compte de démonstration : n’importe quel email + mot de passe (4 caractères min.) fonctionne.</p></form></div>'
+      + '<div class="panel"><h3>🆕 Inscription</h3><form id="regForm">'
+      + '<div class="frow"><div><label>Prénom *</label><input required id="rgFirst"></div><div><label>Nom *</label><input required id="rgLast"></div></div>'
+      + '<div class="frow one"><label>Email *</label><input type="email" required id="rgEmail"></div>'
+      + '<div class="frow one"><label>Mot de passe * (4 caractères min.)</label><input type="password" required minlength="4" id="rgPass"></div>'
+      + '<button class="btn btn-dark btn-block">Créer mon compte</button>'
+      + '<p class="small muted" style="margin-top:8px">Votre compte permet de suivre vos commandes, enregistrer vos adresses et publier des avis.</p></form></div></div></div>';
+    document.getElementById("app").innerHTML = h;
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("liEmail").value.trim();
+      user = {first: email.split("@")[0].replace(/\W/g, " ") || "Client", last: "", email}; store.set("sed_user", user);
+      toast("👋 Bienvenue ! Vous êtes connecté(e)."); route();
+    });
+    document.getElementById("regForm").addEventListener("submit", e => {
+      e.preventDefault();
+      user = {first: document.getElementById("rgFirst").value, last: document.getElementById("rgLast").value, email: document.getElementById("rgEmail").value};
+      store.set("sed_user", user); toast("✅ Compte créé ! Vous êtes connecté(e)."); route();
+    });
+    return;
+  }
+  const p = new URLSearchParams(qs || "");
+  const tab = p.get("tab") || "dashboard";
+  const my = orders.filter(o => o.client.email.toLowerCase() === user.email.toLowerCase());
+  const menu = '<div class="acc-menu"><a href="#/compte" class="' + (tab === "dashboard" ? "on" : "") + '">📊 Tableau de bord</a>'
+    + '<a href="#/compte?tab=commandes" class="' + (tab === "commandes" ? "on" : "") + '">📦 Commandes (' + my.length + ")</a>"
+    + '<a href="#/compte?tab=adresses" class="' + (tab === "adresses" ? "on" : "") + '">🏠 Adresses</a>'
+    + '<a href="#/compte?tab=details" class="' + (tab === "details" ? "on" : "") + '">⚙️ Détails du compte</a>'
+    + '<a href="#" onclick="logout();return false" style="color:var(--primary)">🚪 Déconnexion</a></div>';
+  let body = "";
+  if(tab === "commandes"){
+    body = '<div class="panel"><h3>Mes commandes</h3>' + (my.length ? '<div class="table-wrap"><table class="cart-table"><thead><tr><th>N° commande</th><th>Date</th><th>Total</th><th>Statut</th><th></th></tr></thead><tbody>'
+      + my.map(o => "<tr><td class=\"b\">" + o.num + "</td><td>" + dateFr(o.date) + "</td><td>" + fmt(o.total) + '</td><td><span class="status-chip ' + (o.status === "En attente de paiement" ? "st-en-attente" : "st-traitement") + '">' + esc(o.status) + '</span></td><td><a class="btn btn-sm btn-ghost" href="#/suivi?num=' + o.num + "&email=" + encodeURIComponent(o.client.email) + '">Suivre →</a></td></tr>').join("") + "</tbody></table></div>"
+      : '<p class="muted">Aucune commande pour le moment. <a href="#/boutique" style="color:var(--primary)">Découvrir la boutique →</a></p>') + "</div>";
+  } else if(tab === "adresses"){
+    const ad = store.get("sed_addresses", {});
+    body = '<div class="panel"><h3>Adresse de facturation & livraison</h3><form id="addrForm">'
+      + '<div class="frow"><div><label>Prénom</label><input value="' + esc(ad.first || user.first || "") + '"></div><div><label>Nom</label><input value="' + esc(ad.last || user.last || "") + '"></div></div>'
+      + '<div class="frow"><div><label>Ville</label><input id="adCity" value="' + esc(ad.city || "") + '" placeholder="Dapaong"></div><div><label>Quartier / adresse</label><input id="adAddr" value="' + esc(ad.addr || "") + '"></div></div>'
+      + '<div class="frow"><div><label>Téléphone</label><input id="adPhone" value="' + esc(ad.phone || "") + '"></div><div><label>Repère (optionnel)</label><input id="adNote" value="' + esc(ad.note || "") + '"></div></div>'
+      + '<button class="btn btn-primary">💾 Enregistrer l’adresse</button></form></div>';
+  } else if(tab === "details"){
+    body = '<div class="panel"><h3>Détails du compte</h3><form id="detForm">'
+      + '<div class="frow"><div><label>Prénom</label><input id="dtFirst" value="' + esc(user.first || "") + '"></div><div><label>Nom</label><input id="dtLast" value="' + esc(user.last || "") + '"></div></div>'
+      + '<div class="frow one"><label>Email (identifiant)</label><input value="' + esc(user.email) + '" disabled></div>'
+      + '<div class="frow"><div><label>Nouveau mot de passe</label><input type="password" id="dtPass" minlength="4" placeholder="••••••"></div><div><label>Confirmer</label><input type="password" id="dtPass2" placeholder="••••••"></div></div>'
+      + '<button class="btn btn-primary">💾 Enregistrer les modifications</button></form></div>';
+  } else {
+    const last = my[0];
+    body = '<div class="panel"><h3>📊 Bonjour ' + esc((user.first || "Client") + (user.last ? " " + user.last : "")) + " 👋</h3>"
+      + '<div class="stat-grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>' + my.length + "</b><span>commandes passées</span></div>"
+      + "<div class=\"stat\"><b>" + wishlist.length + "</b><span>articles en favoris</span></div>"
+      + '<div class="stat"><b>' + fmt(my.reduce((a, o) => a + o.total, 0)) + "</b><span>total dépensé</span></div></div>"
+      + (last ? '<p>Dernière commande : <b>' + last.num + "</b> (" + dateFr(last.date) + ") — <a href=\"#/suivi?num=" + last.num + "&email=" + encodeURIComponent(last.client.email) + '" style="color:var(--primary)">suivre →</a></p>' : '<p class="muted">Vous n’avez pas encore commandé. <a href="#/boutique" style="color:var(--primary)">Parcourir le catalogue →</a></p>')
+      + "</div>";
+  }
+  const h = pageband("Mon compte", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Mon compte", href:""}]))
+    + '<div class="container"><div class="acc-layout">' + menu + "<div>" + body + "</div></div></div>";
+  document.getElementById("app").innerHTML = h;
+  const af = document.getElementById("addrForm");
+  if(af) af.addEventListener("submit", e => { e.preventDefault(); store.set("sed_addresses", {first: user.first, last: user.last, city: document.getElementById("adCity").value, addr: document.getElementById("adAddr").value, phone: document.getElementById("adPhone").value, note: document.getElementById("adNote").value}); toast("✅ Adresse enregistrée."); });
+  const df = document.getElementById("detForm");
+  if(df) df.addEventListener("submit", e => { e.preventDefault();
+    const p1 = document.getElementById("dtPass").value, p2 = document.getElementById("dtPass2").value;
+    if(p1 && p1 !== p2){ toast("Les mots de passe ne correspondent pas.", true); return; }
+    user.first = document.getElementById("dtFirst").value; user.last = document.getElementById("dtLast").value; store.set("sed_user", user);
+    toast(p1 ? "✅ Profil et mot de passe mis à jour (démo)." : "✅ Profil mis à jour."); route();
+  });
+}
+function logout(){ user = null; store.del("sed_user"); toast("Vous êtes déconnecté(e)."); location.hash = "#/"; route(); }
+
+/* ---------- FAVORIS ---------- */
+function renderFavoris(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const list = wishlist.map(findProd).filter(Boolean);
+  const h = pageband("Mes favoris", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Favoris", href:""}]))
+    + '<div class="container">' + (list.length ? '<div class="grid-products">' + list.map(p => productCard(p)).join("") + "</div>"
+      : '<div class="empty-cart" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic">🤍</div><h2>Aucun favori pour l’instant</h2><p class="muted" style="margin:8px 0 16px">Cliquez sur le cœur d’un article pour le retrouver ici.</p><a class="btn btn-primary" href="#/boutique">Parcourir la boutique</a></div>') + "</div>";
+  document.getElementById("app").innerHTML = h;
+}
+
+/* ---------- ESPACE PRO ---------- */
+function renderPro(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const h = pageband("Espace Professionnel", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Espace Pro", href:""}]))
+    + '<div class="container"><div class="pro-hero"><h1>Équipez vos écoles, ONG et entreprises avec SED</h1>'
+    + "<p style=\"max-width:760px\">Achats groupés, prix dégressifs, devis officiel en 48 h, factures conformes pour vos bailleurs, livraison et installation sur site par nos techniciens. Basculez le site en <b>mode Professionnel</b> (barre rouge en haut) pour activer l’affichage pro partout.</p>"
+    + '<div style="margin-top:14px"><button class="btn" style="background:#fff;color:var(--green)" onclick="switchPro()">💼 Passer en mode Professionnel</button></div></div>'
+    + '<div class="pro-adv">'
+    + '<div class="panel"><div class="ic">📄</div><h3 style="margin:8px 0">Devis en 48 h</h3><p class="small muted">Documentation complète : description, quantités, prix unitaires, délais — prête pour vos dossiers de financement.</p></div>'
+    + '<div class="panel"><div class="ic">📉</div><h3 style="margin:8px 0">Prix dégressifs</h3><p class="small muted">À partir de 5 unités, les tarifs descendent. Pour les lots de 20+ postes, contactez-nous pour une offre dédiée.</p></div>'
+    + '<div class="panel"><div class="ic">🔧</div><h3 style="margin:8px 0">Suivi & maintenance</h3><p class="small muted">Contrats d’entretien annuels, garantie gérée localement, fourniture planifiée des consommables.</p></div></div>'
+    + '<div class="checkout-layout" style="grid-template-columns:minmax(0,1fr) 340px"><div class="panel"><h3>Demande de devis professionnel</h3><form id="proForm">'
+    + '<div class="frow"><div><label>Société / ONG / Établissement *</label><input required id="prSoc"></div><div><label>NIF / ICE (optionnel)</label><input id="prNif"></div></div>'
+    + '<div class="frow"><div><label>Personne de contact *</label><input required id="prName"></div><div><label>Téléphone *</label><input required id="prPhone"></div></div>'
+    + '<div class="frow"><div><label>Email *</label><input type="email" required id="prEmail"></div><div><label>Ville / localité *</label><input required id="prCity"></div></div>'
+    + '<div class="frow"><div><label>Besoin principal *</label><select id="prNeed" required><option>Ordinateurs portables</option><option>Ordinateurs de bureau</option><option>Imprimantes & consommables</option><option>Réseau & WiFi</option><option>Onduleurs / énergie</option><option>Vidéoprojecteurs</option><option>Formation professionnelle</option><option>Équipement complet (mixte)</option></select></div>'
+    + '<div><label>Quantité estimée</label><input id="prQty" placeholder="ex : 20 postes"></div></div>'
+    + '<div class="frow one"><label>Détails du projet *</label><textarea required id="prMsg" rows="4" placeholder="Décrivez votre besoin : usage, délais souhaités, budget indicatif..."></textarea></div>'
+    + '<button class="btn btn-green btn-lg">📨 Envoyer la demande de devis</button></form></div>'
+    + '<div><div class="side-box"><h4>Nos références</h4><div class="in">'
+    + "<p class=\"small\">🏫 Écoles et collèges : salles informatiques équipées et entretenues.</p><p class=\"small\">🏥 Centres de santé : postes de saisie et imprimantes de reçus.</p>"
+    + "<p class=\"small\">🌾 Projets agricoles : équipements de terrain et formation des agents.</p><p class=\"small\">🏪 PME et boutiques : caisses, WiFi, vidéosurveillance.</p>"
+    + '<p class="small muted" style="margin-top:8px">Réponse : 48 h ouvrées · ' + esc(CONFIG.email) + " · " + esc(CONFIG.phone) + "</p></div></div>"
+    + '<div class="side-banner" style="margin-top:14px"><b>📞 Parler à un chargé de compte</b><span>Directement par WhatsApp, du lundi au samedi.</span><a class="btn btn-sm btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">WhatsApp Pro</a></div></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+  document.getElementById("proForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const reqs = store.get("sed_pro", []);
+    reqs.push({date: new Date().toISOString(), soc: document.getElementById("prSoc").value, name: document.getElementById("prName").value, email: document.getElementById("prEmail").value, need: document.getElementById("prNeed").value});
+    store.set("sed_pro", reqs);
+    openModal('<h3 style="margin-bottom:10px">📨 Demande envoyée !</h3><p>Merci <b>' + esc(document.getElementById("prSoc").value) + "</b>. Notre chargé de compte professionnel vous répond sous <b>48 heures ouvrées</b> avec un devis détaillé. Référence de votre demande : <b>DEV-2026-" + String(reqs.length).padStart(3, "0") + "</b>.</p><button class=\"btn btn-primary\" style=\"margin-top:14px\" onclick=\"closeModal()\">Fermer</button>");
+    e.target.reset();
+  });
+}
+function switchPro(){ profile = "pro"; store.set("sed_profile", profile); applyProfile(); toast("💼 Mode Professionnel activé sur tout le site."); route(); }
+
+/* ---------- CONTACT ---------- */
+function renderContact(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const h = pageband("Contact & Boutique physique", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Contact", href:""}]))
+    + '<div class="container"><div class="checkout-layout"><div class="panel"><h3>📩 Écrivez-nous</h3><form id="ctForm">'
+    + '<div class="frow"><div><label>Nom complet *</label><input required id="ctName"></div><div><label>Téléphone</label><input id="ctPhone" placeholder="+228 ..."></div></div>'
+    + '<div class="frow"><div><label>Email *</label><input type="email" required id="ctEmail"></div><div><label>Sujet *</label><select id="ctSubj"><option>Question sur un produit</option><option>Suivi de commande</option><option>Service après-vente / garantie</option><option>Demande de devis professionnel</option><option>Formation SED ONG</option><option>Autre</option></select></div></div>'
+    + '<div class="frow one"><label>Message *</label><textarea required id="ctMsg" rows="5" placeholder="Votre message, avec le plus de détails possible..."></textarea></div>'
+    + '<button class="btn btn-primary btn-lg">📨 Envoyer le message</button></form></div>'
+    + '<div><div class="side-box"><h4>Coordonnées</h4><div class="in"><ul class="f-contact">'
+    + '<li><span class="ic">📍</span><span>' + esc(CONFIG.address) + "</span></li>"
+    + '<li><span class="ic">📞</span><span>' + esc(CONFIG.phone) + " / " + esc(CONFIG.phone2) + " (WhatsApp)</span></li>"
+    + '<li><span class="ic">✉️</span><span>' + esc(CONFIG.email) + "</span></li>"
+    + '<li><span class="ic">🕗</span><span>' + esc(CONFIG.hours) + "</span></li>"
+    + '<li><span class="ic">🚚</span><span>Livraison Dapaong 1-3 h · Lomé 24-48 h</span></li></ul></div></div>'
+    + '<div class="map-ph" style="margin-top:14px">🗺️<br><b>Boutique SED ONG — Dapaong</b><br><span class="small">Quartier Djon, Région des Savanes, Togo<br>(carte interactive à intégrer à la mise en ligne)</span></div>'
+    + '<div class="side-banner b2" style="margin-top:14px"><b>🟢 Réponse WhatsApp</b><span>Le canal le plus rapide : nous répondons en journée sous quelques minutes.</span><a class="btn btn-sm btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+  document.getElementById("ctForm").addEventListener("submit", e => { e.preventDefault(); toast("📨 Message envoyé ! Nous répondons sous 24 h ouvrées."); e.target.reset(); });
+}
+
+/* ---------- À PROPOS ---------- */
+function renderAbout(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const team = [["M.", "Direction & partenariats"], ["A.", "Responsable boutique"], ["K.", "Chef d’atelier technique"], ["D.", "Formations & suivi client"]];
+  const h = pageband("À propos de la Boutique SED ONG", crumbHtml([{t:"Accueil", href:"#/"}, {t:"À propos", href:""}]))
+    + '<div class="container"><div class="panel"><h2 style="margin-bottom:10px">Notre mission</h2>'
+    + "<p>La Boutique SED ONG est la branche commerciale de la SED ONG, organisation de solidarité active dans la Région des Savanes. Son objectif est double : rendre le matériel informatique neuf, fiable et abordable accessible aux familles, écoles et petites entreprises du nord Togo ; et générer les ressources qui financent les actions sociales et les formations professionnelles de l’ONG.</p>"
+    + "<p>Chaque achat soutient donc directement notre mission : les revenus de la boutique alimentent le centre de formation, l’accompagnement des groupes vulnérables et les projets communautaires. Acheter ici, c’est faire travailler une équipe locale et donner du sens à votre équipement.</p></div>"
+    + '<div class="stat-grid"><div class="stat"><b>6+</b><span>années au service du développement</span></div><div class="stat"><b>75+</b><span>références en catalogue</span></div><div class="stat"><b>48 h</b><span>pour un devis professionnel</span></div><div class="stat"><b>100 %</b><span>garanties gérées localement</span></div></div>'
+    + '<div class="val-grid">'
+    + '<div class="panel"><h3 style="margin-bottom:6px">🤝 Solidarité</h3><p class="small muted">Des prix honnêtes, des facilités pour les écoles et ONG partenaires, et un accompagnement gratuit après l’achat.</p></div>'
+    + '<div class="panel"><h3 style="margin-bottom:6px">🛡️ Confiance</h3><p class="small muted">Matériel neuf certifié original, garanties réellement honorées par notre atelier de Dapaong, conseils sans survente.</p></div>'
+    + '<div class="panel"><h3 style="margin-bottom:6px">🎓 Transmission</h3><p class="small muted">Formations bureautique et maintenance, sensibilisation des clients à l’entretien et à la sécurité numérique.</p></div></div>'
+    + '<div class="panel"><h2 style="margin-bottom:14px">Notre équipe</h2><div class="grid-products g3">'
+    + team.map(t => '<div style="text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px"><div style="width:64px;height:64px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;margin:0 auto 10px">' + t[0] + "</div><b>" + esc(t[1]) + "</b><div class=\"small muted\">Équipe SED ONG</div></div>").join("")
+    + "</div><p class=\"small muted\" style=\"margin-top:10px\">(Présentation d’équipe : remplaçez ces cartes par les noms et photos réels de vos collaborateurs.)</p></div>"
+    + '<div class="banner-promo"><div class="bpromo" style="background:linear-gradient(135deg,#12233d,#2f79c4)"><h3>Rencontrer l’équipe ?</h3><p class="small">Passez à la boutique de Dapaong : testez le matériel avant d’acheter.</p><a class="btn btn-sm" style="background:#fff;color:var(--dark)" href="#/contact">Nous trouver</a></div>'
+    + '<div class="bpromo" style="background:linear-gradient(135deg,#5e1a12,#b4391f)"><h3>Rejoindre une formation</h3><p class="small">Bureautique en 10 jours ou maintenance en 1 mois — inscriptions ouvertes.</p><a class="btn btn-sm" style="background:#fff;color:var(--primary)" href="#/categorie/logiciels-accessoires?sous=formations">Voir les formations</a></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+
+/* ---------- BLOG ---------- */
+function renderBlog(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const h = pageband("Blog & Actualités de la boutique", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Blog", href:""}]))
+    + '<div class="container"><div class="blog-grid">' + BLOG.map(b => blogCard(b)).join("") + "</div>"
+    + '<div class="affine" style="margin-top:22px"><b>Catégories :</b> ' + [...new Set(BLOG.map(b => b.cat))].map(c => '<a href="#/blog">' + esc(c) + "</a>").join("") + "</div></div>";
+  document.getElementById("app").innerHTML = h;
+}
+function renderArticle(id){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const b = BLOG.find(x => x.id === id);
+  if(!b){ render404(); return; }
+  const others = BLOG.filter(x => x.id !== id).slice(0, 3);
+  const h = '<div class="container" style="max-width:860px;margin-top:20px"><div class="crumb">' + crumbHtml([{t:"Accueil", href:"#/"}, {t:"Blog", href:"#/blog"}, {t:b.title.slice(0, 40) + "…", href:""}]) + "</div>"
+    + '<article class="panel"><div class="bimg" style="' + gradOf("logiciels-accessoires") + ';height:170px;border-radius:var(--radius-sm);font-size:64px">' + b.emoji + "</div>"
+    + '<div class="bmeta" style="margin:14px 0 6px"><span class="badge new">' + esc(b.cat) + '</span><span class="muted">' + dateFr(b.date) + "</span></div>"
+    + '<h1 style="font-size:clamp(20px,3vw,30px);margin-bottom:14px">' + esc(b.title) + "</h1>"
+    + b.body.map(p => '<p style="margin-bottom:12px">' + esc(p) + "</p>").join("")
+    + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/blog">← Tous les articles</a></div></article>'
+    + '<h2 class="section-title" style="margin-top:28px">À lire aussi</h2><div class="blog-grid">' + others.map(x => blogCard(x)).join("") + "</div></div>";
+  document.getElementById("app").innerHTML = h;
+}
+
+/* ---------- PAGES STATIQUES ---------- */
+function renderPage(slug){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const pg = PAGES[slug];
+  if(!pg){ render404(); return; }
+  let body;
+  if(pg.faq){
+    body = pg.faq.map(qa => '<details style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:10px;background:var(--card)"><summary style="font-weight:700;cursor:pointer">' + esc(qa[0]) + '</summary><p class="small" style="margin-top:8px">' + esc(qa[1]) + "</p></details>").join("");
+  } else {
+    body = pg.html.map((par, i) => "<p style=\"margin-bottom:12px\">" + (i === 0 ? "<b>" + esc(par) + "</b>" : esc(par)) + "</p>").join("");
+  }
+  const h = pageband(pg.title, crumbHtml([{t:"Accueil", href:"#/"}, {t:pg.title, href:""}]))
+    + '<div class="container" style="max-width:860px"><div class="panel"><h2 style="margin-bottom:14px">' + pg.emoji + " " + esc(pg.title) + "</h2>" + body + "</div></div>";
+  document.getElementById("app").innerHTML = h;
+}
+
+/* ---------- 404 ---------- */
+function render404(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const stock = PRODUCTS.filter(p => p.stock === "in").slice(0, 6);
+  const h = '<div class="notfound"><div class="code">404</div><h2>Page non disponible</h2><p class="muted" style="margin:8px 0 18px">La page demandée n’existe pas ou a été déplacée. Retournez à l’accueil ou parcourez nos derniers articles en stock.</p>'
+    + '<a class="btn btn-primary" href="#/">🏠 Retour à l’accueil</a> <a class="btn btn-ghost" href="#/boutique">Voir la boutique</a></div>'
+    + carousel("car404", "NOS DERNIERS ARTICLES EN STOCK", stock) + newsletterBand();
+  document.getElementById("app").innerHTML = h;
+  bindNews2();
+}
+
+/* =====================================================
+   ROUTEUR
+   ===================================================== */
+function route(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  closeModal();
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("drawerBg").classList.remove("show");
+  const hash = location.hash.replace(/^#\/?/, "");
+  const qi = hash.indexOf("?");
+  const path = qi >= 0 ? hash.slice(0, qi) : hash;
+  const qs = qi >= 0 ? hash.slice(qi + 1) : "";
+  const parts = path.split("/").filter(Boolean);
+  updateCartUI();
+  window.scrollTo(0, 0);
+  if(parts.length === 0){ renderHome(); }
+  else if(parts[0] === "boutique"){ renderBoutique(qs); }
+  else if(parts[0] === "categorie" && parts[1]){ renderCategorie(decodeURIComponent(parts[1]), qs); }
+  else if(parts[0] === "produit" && parts[1]){ renderProduit(decodeURIComponent(parts[1])); }
+  else if(parts[0] === "panier"){ renderCart(); }
+  else if(parts[0] === "commande"){ renderCheckout(); }
+  else if(parts[0] === "commande-recue"){ renderOrderDone(parts[1] || ""); }
+  else if(parts[0] === "suivi"){ renderSuivi(qs); }
+  else if(parts[0] === "compte"){ renderAccount(qs); }
+  else if(parts[0] === "favoris"){ renderFavoris(); }
+  else if(parts[0] === "espace-pro"){ renderPro(); }
+  else if(parts[0] === "contact"){ renderContact(); }
+  else if(parts[0] === "a-propos"){ renderAbout(); }
+  else if(parts[0] === "blog" && parts[1]){ renderArticle(parts[1]); }
+  else if(parts[0] === "blog"){ renderBlog(); }
+  else if(parts[0] === "page" && parts[1]){ renderPage(parts[1]); }
+  else { render404(); }
+  updateCartUI();
+}
+
+/* ---------- initialisation ---------- */
+renderNav();
+renderDrawer();
+renderFooter();
+initSearch();
+initChrome();
+applyTheme();
+applyProfile();
+updateCartUI();
+route();
+window.addEventListener("hashchange", route);
+</script>
+</body>
+</html>

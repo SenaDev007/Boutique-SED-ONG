@@ -1,0 +1,1864 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Boutique SED ONG — Ordinateurs, imprimantes & équipements au Togo</title>
+<meta name="description" content="Boutique en ligne de la SED ONG : ordinateurs portables et de bureau, imprimantes, consommables, équipements réseau, onduleurs, vidéoprojecteurs. Prix en CFA, livraison au Togo, espace professionnel et suivi de commande.">
+<style>
+/* ============ RESET & TOKENS ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --primary:#e02b1f; --primary-dark:#b71f16; --primary-soft:#fdecea;
+  --dark:#12233d; --dark2:#0b1828; --green:#1f9d55; --gold:#f5a623; --blue:#1f6fb2;
+  --bg:#f4f5f9; --card:#ffffff; --text:#1f2733; --muted:#69727f; --border:#e3e6ec;
+  --shadow:0 2px 10px rgba(15,35,61,.08); --shadow-lg:0 12px 34px rgba(15,35,61,.16);
+  --radius:10px; --radius-sm:7px; --maxw:1280px;
+}
+html[data-theme="dark"]{
+  --bg:#0e1521; --card:#161f2e; --text:#e7ecf3; --muted:#9aa6b6; --border:#26313f;
+  --primary-soft:#2a1512; --shadow:0 2px 10px rgba(0,0,0,.4); --shadow-lg:0 12px 34px rgba(0,0,0,.5);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;width:100%;outline:none;transition:border .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--primary)}
+label{font-size:13px;font-weight:600;display:block;margin:0 0 5px}
+.container{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+.hide{display:none!important}
+.b{font-weight:700}
+:root{--header-h:118px}
+main#app{min-height:60vh;padding-bottom:40px}
+h1,h2,h3,h4{line-height:1.25}
+.section-title{font-size:clamp(19px,2.6vw,26px);font-weight:800;position:relative;padding-bottom:10px;margin-bottom:22px}
+.section-title::after{content:"";position:absolute;left:0;bottom:0;width:64px;height:3px;background:var(--primary);border-radius:2px}
+.section-title.center{text-align:center}
+.section-title.center::after{left:50%;transform:translateX(-50%)}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+/* ============ TOPBAR ============ */
+.topbar{background:var(--primary);color:#fff;font-size:13px}
+.topbar-in{max-width:var(--maxw);margin:0 auto;padding:7px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.profile-switch{display:flex;background:rgba(0,0,0,.22);border-radius:20px;padding:3px;gap:3px}
+.profile-switch button{padding:3px 14px;border-radius:16px;color:#fff;font-weight:600;font-size:12.5px;opacity:.75}
+.profile-switch button.active{background:#fff;color:var(--primary);opacity:1}
+.top-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top-links a{display:inline-flex;align-items:center;gap:5px;opacity:.92}
+.top-links a:hover{opacity:1;text-decoration:underline}
+.top-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+/* ============ HEADER ============ */
+.header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:120;box-shadow:var(--shadow)}
+.header-in{max-width:var(--maxw);margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:18px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-badge{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--primary),#8c130d);display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;letter-spacing:.5px;box-shadow:var(--shadow)}
+.logo-txt b{display:block;font-size:19px;color:var(--text);line-height:1.1}
+.logo-txt span{font-size:11px;color:var(--muted);letter-spacing:.4px}
+.searchbox{flex:1;display:flex;max-width:640px}
+.searchbox select{width:170px;border-radius:var(--radius-sm) 0 0 var(--radius-sm);border-right:none}
+.searchbox input{border-radius:0}
+.searchbox button{background:var(--primary);color:#fff;padding:0 20px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-weight:700;display:flex;align-items:center;gap:6px}
+.searchbox button:hover{background:var(--primary-dark)}
+.search-wrap{position:relative;flex:1}
+.suggest{position:absolute;top:105%;left:0;right:0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);z-index:200;max-height:330px;overflow:auto}
+.suggest a{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--border)}
+.suggest a:hover{background:var(--bg)}
+.suggest .thumb-mini{width:38px;height:38px;flex-shrink:0}
+.hicons{display:flex;align-items:center;gap:6px;margin-left:auto}
+.hicon{position:relative;display:flex;flex-direction:column;align-items:center;padding:6px 9px;border-radius:var(--radius-sm);color:var(--text);font-size:11px;min-width:58px}
+.hicon:hover{background:var(--bg)}
+.hicon .ico{font-size:20px;line-height:1}
+.hicon .cnt{position:absolute;top:0;right:4px;background:var(--primary);color:#fff;font-size:10px;font-weight:700;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.hicon .cart-total{font-weight:700;color:var(--primary);font-size:11.5px}
+/* ============ NAV + MEGA MENU ============ */
+.nav{background:var(--dark);color:#fff}
+.nav-in{max-width:var(--maxw);margin:0 auto;padding:0 18px;display:flex;align-items:stretch;gap:0;overflow-x:auto}
+.nav > .nav-in{scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav-link{display:flex;align-items:center;gap:7px;padding:13px 14px;font-weight:600;font-size:13.5px;white-space:nowrap;border-bottom:3px solid transparent}
+.nav-link:hover,.nav-item:hover > .nav-link{background:rgba(255,255,255,.07);border-bottom-color:var(--primary)}
+.nav-item{position:relative;display:flex}
+.mega{position:absolute;top:100%;left:0;background:var(--card);color:var(--text);min-width:560px;box-shadow:var(--shadow-lg);border-radius:0 0 var(--radius) var(--radius);display:none;z-index:150;padding:16px;border-top:3px solid var(--primary)}
+.nav-item:hover .mega,.nav-item:focus-within .mega{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 22px}
+.mega.wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr)}
+.mega a{padding:7px 8px;border-radius:6px;font-size:13.5px;display:flex;align-items:center;gap:8px;color:var(--text)}
+.mega a:hover{background:var(--primary-soft);color:var(--primary)}
+.mega .mhead{grid-column:1/-1;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);border-bottom:1px solid var(--border);padding:2px 8px 8px;margin-bottom:4px}
+.mega-promo{grid-column:1/-1;background:linear-gradient(135deg,var(--dark),#1c3a63);color:#fff;border-radius:var(--radius-sm);padding:12px 14px;margin-top:8px;font-size:13px}
+.mega-promo b{color:var(--gold)}
+.burger{display:none;background:var(--dark);color:#fff;font-size:20px;padding:10px 14px;border-radius:var(--radius-sm)}
+/* drawer mobile */
+.drawer-bg{position:fixed;inset:0;background:rgba(6,12,22,.55);z-index:300;display:none}
+.drawer{position:fixed;top:0;bottom:0;left:-320px;width:300px;background:var(--card);z-index:310;transition:left .25s;overflow-y:auto;padding:14px}
+.drawer.open{left:0}
+.drawer-bg.show{display:block}
+.drawer .d-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.drawer a.dlink{display:block;padding:10px 8px;border-bottom:1px solid var(--border);font-weight:600;font-size:14px}
+.drawer a.dlink:hover{color:var(--primary)}
+.drawer .dsub a{padding:7px 8px 7px 22px;font-weight:500;font-size:13px;display:block;color:var(--muted)}
+/* ============ HERO ============ */
+.hero{position:relative;margin-top:14px}
+.slides{position:relative;border-radius:var(--radius);overflow:hidden;height:clamp(260px,36vw,400px);box-shadow:var(--shadow)}
+.slide{position:absolute;inset:0;display:none;align-items:center;padding:6%;color:#fff}
+.slide.on{display:flex;animation:fadein .5s ease}
+@keyframes fadein{from{opacity:0;transform:scale(1.01)}to{opacity:1;transform:none}}
+.slide .s-txt{max-width:56%}
+.slide h2{font-size:clamp(22px,3.6vw,40px);font-weight:800;margin-bottom:10px}
+.slide p{font-size:clamp(13px,1.6vw,16px);opacity:.92;margin-bottom:18px}
+.slide .btn{margin-right:10px}
+.slide.s1{background:linear-gradient(120deg,#12233d 15%,#1e4d86 60%,#2f79c4)}
+.slide.s2{background:linear-gradient(120deg,#4a1208 10%,#8c130d 55%,#e02b1f)}
+.slide.s3{background:linear-gradient(120deg,#0c3324 10%,#1f9d55 60%,#27c273)}
+.hero-dots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:5}
+.hero-dots button{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45)}
+.hero-dots button.on{background:#fff;width:24px;border-radius:6px}
+.hero-arrows button{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;font-size:17px;z-index:5;display:grid;place-items:center}
+.hero-arrows button:hover{background:var(--primary)}
+.hero-arrows .prev{left:10px}.hero-arrows .next{right:10px}
+/* ============ BUTTONS ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 22px;border-radius:var(--radius-sm);font-weight:700;font-size:14px;transition:all .15s;border:1px solid transparent}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-dark:hover{background:#1c3a63}
+.btn-green{background:var(--green);color:#fff}
+.btn-green:hover{background:#178a48}
+.btn-ghost{border-color:var(--border);color:var(--text);background:var(--card)}
+.btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
+.btn-sm{padding:7px 14px;font-size:12.5px}
+.btn-lg{padding:14px 30px;font-size:15px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+/* ============ SERVICES BAND ============ */
+.services{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}
+.svc{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow)}
+.svc .ic{width:46px;height:46px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:21px;flex-shrink:0}
+.svc b{display:block;font-size:13.5px}
+.svc span{font-size:12px;color:var(--muted)}
+/* ============ CATEGORY TILES ============ */
+.cat-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.cat-tile{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 10px;text-align:center;transition:all .15s;box-shadow:var(--shadow)}
+.cat-tile:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.cat-tile .ci{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:var(--primary-soft);display:grid;place-items:center;color:var(--primary);font-size:26px}
+.cat-tile b{font-size:13px;display:block;line-height:1.3}
+.cat-tile span{font-size:11.5px;color:var(--muted)}
+/* ============ PRODUCT CARDS ============ */
+.grid-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.grid-products.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-products.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .18s;position:relative;display:flex;flex-direction:column}
+.pcard:hover{box-shadow:0 0 0 2px var(--green),var(--shadow-lg);transform:translateY(-2px)}
+.pcard .attrs{font-size:11px;color:var(--muted);padding:9px 12px 0;text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .thumb{height:170px;display:grid;place-items:center;position:relative;overflow:hidden}
+.pcard .thumb svg{width:74px;height:74px;opacity:.92;transition:transform .2s}
+.pcard:hover .thumb svg{transform:scale(1.08)}
+.pcard h3{font-size:13.5px;font-weight:600;padding:4px 12px 0;line-height:1.35;min-height:2.7em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard h3 a:hover{color:var(--blue)}
+.pcard .pfoot{margin-top:auto;padding:10px 12px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;font-size:15px;color:var(--text)}
+.price.red{color:var(--primary)}
+.old-price{font-size:12px;color:var(--muted);text-decoration:line-through;font-weight:500}
+.addbtn{width:36px;height:36px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:16px;flex-shrink:0;transition:all .15s}
+.addbtn:hover{background:var(--primary-dark);transform:scale(1.08)}
+.badges{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:5px;z-index:3}
+.badge{font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:12px;color:#fff;width:max-content}
+.badge.disc{background:var(--green)}
+.badge.new{background:var(--primary)}
+.badge.cmd{background:var(--gold);color:#3d2c00}
+.wl-btn{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;background:var(--card);border:1px solid var(--border);display:grid;place-items:center;font-size:14px;z-index:3;color:var(--muted)}
+.wl-btn:hover,.wl-btn.on{color:var(--primary);border-color:var(--primary)}
+/* list view */
+.pcard.list-row{flex-direction:row;align-items:center}
+.pcard.list-row .thumb{width:150px;min-width:150px;height:130px}
+.pcard.list-row .info{padding:10px 14px;flex:1}
+.pcard.list-row h3{min-height:0}
+.pcard.list-row .pfoot{flex-direction:column;align-items:flex-end;padding:10px 14px}
+/* ============ CAROUSEL ============ */
+.carousel{position:relative}
+.car-track{display:flex;gap:14px;overflow-x:auto;scroll-behavior:smooth;padding:4px 2px 10px;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track .pcard{min-width:215px;flex-shrink:0}
+.car-nav{position:absolute;top:-42px;right:0;display:flex;gap:7px}
+.car-nav button{width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:var(--card);font-size:15px;color:var(--text)}
+.car-nav button:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+/* ============ TOOLBAR / SIDEBAR / PAGINATION ============ */
+.shop-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:22px;align-items:start;margin-top:16px}
+.sidebar{display:flex;flex-direction:column;gap:16px}
+.side-box{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.side-box h4{background:var(--dark);color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.6px;padding:10px 14px}
+.side-box .in{padding:12px 14px}
+.side-box .in a{display:block;padding:5px 0;font-size:13.5px;color:var(--text)}
+.side-box .in a:hover{color:var(--primary)}
+.side-box .in a.sub{padding-left:14px;color:var(--muted);font-size:12.5px}
+.side-banner{border-radius:var(--radius);color:#fff;padding:20px 16px;min-height:110px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,var(--primary),#8c130d);box-shadow:var(--shadow)}
+.side-banner.b2{background:linear-gradient(135deg,#12233d,#2f79c4)}
+.side-banner b{font-size:15px}
+.side-banner span{font-size:12px;opacity:.9}
+.side-banner .btn{margin-top:8px;align-self:flex-start}
+.toolbar{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:9px 12px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.view-ic{width:32px;height:32px;border-radius:6px;display:grid;place-items:center;border:1px solid var(--border);font-size:14px;color:var(--muted)}
+.view-ic.on,.view-ic:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.toolbar select{width:auto;padding:7px 10px;font-size:13px}
+.toolbar .count{margin-left:auto;font-size:13px;color:var(--muted)}
+.affine{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:10px 14px;margin-bottom:14px;font-size:13px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.affine a{background:var(--bg);padding:4px 11px;border-radius:14px;border:1px solid var(--border);color:var(--muted)}
+.affine a:hover,.affine a.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pagination{display:flex;gap:6px;justify-content:center;margin:22px 0 4px;flex-wrap:wrap}
+.pagination button{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--card);font-weight:600;font-size:13.5px}
+.pagination button.on{background:var(--primary);color:#fff;border-color:var(--primary)}
+.pagination button:hover:not(.on){border-color:var(--primary);color:var(--primary)}
+.pagetop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;color:var(--muted);flex-wrap:wrap;gap:8px}
+/* ============ BREADCRUMB / PAGE BAND ============ */
+.pageband{background:linear-gradient(120deg,var(--dark),#1c3a63);color:#fff;padding:30px 0;margin:-0px 0 22px}
+.pageband h1{font-size:clamp(20px,3vw,30px);font-weight:800}
+.pageband .crumb{font-size:13px;opacity:.85;margin-top:6px}
+.pageband .crumb a:hover{color:var(--gold)}
+.crumb{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:9px 14px;font-size:13px;color:var(--muted);margin-bottom:16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a:hover{color:var(--primary)}
+/* ============ PRODUCT PAGE ============ */
+.prod-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:24px;align-items:start}
+.prod-main{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);gap:26px}
+.gallery .gmain{height:340px;border-radius:var(--radius);border:1px solid var(--border);display:grid;place-items:center;position:relative;overflow:hidden;background:var(--card)}
+.gallery .gmain svg{width:150px;height:150px}
+.gallery .gmain:hover svg{transform:scale(1.06);transition:transform .25s}
+.gallery .gmain .zoom-hint{position:absolute;bottom:8px;right:10px;font-size:11px;color:var(--muted);background:var(--card);border:1px solid var(--border);border-radius:12px;padding:2px 9px}
+.gthumbs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}
+.gthumbs .gt{height:66px;border-radius:var(--radius-sm);border:2px solid var(--border);display:grid;place-items:center;background:var(--card)}
+.gthumbs .gt.on{border-color:var(--primary)}
+.gthumbs .gt svg{width:34px;height:34px}
+.p-title{font-size:clamp(17px,2.4vw,24px);font-weight:800;margin:6px 0 12px}
+.p-cats{font-size:12px;color:var(--muted)}
+.p-cats a{color:var(--blue)}
+.infobox{background:var(--dark);color:#fff;border-left:4px solid var(--primary);border-radius:var(--radius-sm);padding:14px 16px;font-size:13px;margin:14px 0}
+.infobox li{padding:4px 0;display:flex;gap:8px}
+.infobox .pay{margin-top:8px;padding-top:8px;border-top:1px dashed rgba(255,255,255,.25);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.pay-chip{background:rgba(255,255,255,.12);border-radius:5px;padding:3px 9px;font-size:11px;font-weight:700;letter-spacing:.3px}
+.stock-line{font-weight:700;font-size:13.5px;margin:8px 0}
+.stock-line.in{color:var(--green)}
+.stock-line.cmd{color:var(--gold)}
+.p-price{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--primary);margin:10px 0 4px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.buyrow{display:flex;gap:12px;margin:16px 0;flex-wrap:wrap}
+.qty{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;background:var(--card)}
+.qty button{width:36px;height:44px;font-size:17px;font-weight:700}
+.qty button:hover{background:var(--bg)}
+.qty input{width:52px;text-align:center;border:none;border-left:1px solid var(--border);border-right:1px solid var(--border);border-radius:0;height:44px;padding:0 4px}
+.spec-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13.5px}
+.spec-table td{border:1px solid var(--border);padding:8px 12px}
+.spec-table td:first-child{background:var(--bg);font-weight:700;width:38%}
+.table-wrap{overflow-x:auto;width:100%}
+.tabs{margin-top:34px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.tab-head{display:flex;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.tab-head button{padding:13px 22px;font-weight:700;font-size:14px;border-bottom:3px solid transparent;color:var(--muted)}
+.tab-head button.on{color:var(--primary);border-bottom-color:var(--primary)}
+.tab-body{padding:20px}
+.tab-body p{margin-bottom:10px}
+.review{border-bottom:1px solid var(--border);padding:12px 0}
+.review .stars{color:var(--gold);letter-spacing:2px;font-size:13px}
+.stars{color:var(--gold);letter-spacing:2px;font-size:13px}
+/* ============ CART / CHECKOUT ============ */
+.cart-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;font-size:14px}
+.cart-table th{background:var(--dark);color:#fff;text-align:left;padding:11px 14px;font-size:12.5px;text-transform:uppercase;letter-spacing:.5px}
+.cart-table td{border-top:1px solid var(--border);padding:11px 14px;vertical-align:middle}
+.cart-table .thumb-mini{width:52px;height:52px;border-radius:8px;display:inline-grid;place-items:center;vertical-align:middle}
+.thumb-mini svg{width:30px;height:30px}
+.cart-prod{display:flex;align-items:center;gap:12px}
+.rm{color:var(--primary);font-size:16px}
+.rm:hover{transform:scale(1.2)}
+.cart-coll{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start;margin-top:18px}
+.totals{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.totals .row{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}
+.totals .row.total{border-top:2px solid var(--border);margin-top:8px;padding-top:12px;font-size:18px;font-weight:800}
+.coupon-row{display:flex;gap:8px;margin-top:12px}
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:18px}
+.panel h3{font-size:16px;margin-bottom:14px;padding-bottom:9px;border-bottom:2px solid var(--border)}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.frow.one{grid-template-columns:minmax(0,1fr)}
+.pay-opt{border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:9px;display:flex;gap:10px;align-items:flex-start;background:var(--card)}
+.pay-opt:has(input:checked){border-color:var(--primary);background:var(--primary-soft)}
+.pay-opt input{width:auto;margin-top:3px}
+.pay-opt b{font-size:14px}
+.pay-opt span{display:block;font-size:12.5px;color:var(--muted)}
+.orderline{display:flex;justify-content:space-between;font-size:13.5px;padding:5px 0;border-bottom:1px dashed var(--border)}
+/* ============ ACCOUNT ============ */
+.acc-layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:22px;align-items:start}
+.acc-menu{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.acc-menu a{display:block;padding:12px 16px;border-bottom:1px solid var(--border);font-size:14px;font-weight:600}
+.acc-menu a.on{background:var(--primary-soft);color:var(--primary);border-left:3px solid var(--primary)}
+.acc-menu a:hover{color:var(--primary)}
+.auth-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;max-width:900px}
+.status-chip{display:inline-block;padding:3px 11px;border-radius:13px;font-size:11.5px;font-weight:700}
+.st-en-attente{background:#fff4dd;color:#8a5b00}
+.st-traitement{background:#e2effd;color:#14538f}
+.st-livree{background:#e2f6e9;color:#14632f}
+.st-annulee{background:#fde3e0;color:#8f1a12}
+/* ============ TIMELINE SUIVI ============ */
+.timeline{position:relative;margin:20px 0 6px;padding-left:34px}
+.timeline::before{content:"";position:absolute;left:12px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.tl-step{position:relative;padding:0 0 22px}
+.tl-step .dot{position:absolute;left:-28px;top:3px;width:16px;height:16px;border-radius:50%;background:var(--border)}
+.tl-step.done .dot{background:var(--green)}
+.tl-step b{display:block;font-size:14px}
+.tl-step span{font-size:12.5px;color:var(--muted)}
+/* ============ ESPACE PRO ============ */
+.pro-hero{background:linear-gradient(120deg,#0c3324,#1f9d55);border-radius:var(--radius);color:#fff;padding:34px 30px;margin-bottom:24px}
+.pro-hero h1{font-size:clamp(21px,3vw,32px);margin-bottom:10px}
+.pro-adv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0 26px}
+.pro-adv .panel{margin-bottom:0}
+.pro-adv .ic{font-size:26px;color:var(--green)}
+/* ============ BLOG ============ */
+.blog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.bcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .15s;display:flex;flex-direction:column}
+.bcard:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px)}
+.bcard .bimg{height:140px;display:grid;place-items:center;font-size:44px;color:#fff}
+.bcard .bin{padding:14px}
+.bcard .bmeta{font-size:11.5px;color:var(--muted);display:flex;gap:10px;margin-bottom:7px}
+.bcard h3{font-size:15px;line-height:1.35;margin-bottom:7px}
+.bcard h3 a:hover{color:var(--primary)}
+.bcard p{font-size:13px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* ============ NEWSLETTER / FOOTER ============ */
+.newsletter{background:var(--primary);color:#fff;border-radius:var(--radius);padding:22px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:34px 0}
+.newsletter .ic{font-size:34px}
+.newsletter h3{font-size:18px}
+.newsletter p{font-size:13px;opacity:.9}
+.newsletter form{display:flex;gap:0;margin-left:auto;flex:1;max-width:440px;min-width:260px}
+.newsletter input{border-radius:var(--radius-sm) 0 0 var(--radius-sm);border:none}
+.newsletter button{background:var(--dark);color:#fff;padding:0 22px;font-weight:700;border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+.footer{background:var(--dark2);color:#c6d2e2;margin-top:40px}
+.footer a:hover{color:#fff}
+.f-grid{max-width:var(--maxw);margin:0 auto;padding:44px 18px 30px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:30px}
+.footer h4{color:#fff;font-size:14px;text-transform:uppercase;letter-spacing:1px;margin-bottom:15px;position:relative;padding-bottom:8px}
+.footer h4::after{content:"";position:absolute;left:0;bottom:0;width:38px;height:2px;background:var(--primary)}
+.footer li{margin-bottom:9px;font-size:13.5px}
+.f-about p{font-size:13px;margin:12px 0;line-height:1.6}
+.socials{display:flex;gap:8px;margin-top:6px}
+.socials a{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.09);display:grid;place-items:center;font-size:14px;color:#fff}
+.socials a:hover{background:var(--primary)}
+.f-contact li{display:flex;gap:9px;align-items:flex-start}
+.f-contact .ic{color:var(--primary)}
+.f-bottom{border-top:1px solid rgba(255,255,255,.1)}
+.f-bottom-in{max-width:var(--maxw);margin:0 auto;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12.5px}
+.paybadges{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.paybadges span{background:rgba(255,255,255,.1);border-radius:5px;padding:4px 10px;font-size:11px;font-weight:800;letter-spacing:.4px}
+/* ============ FLOATS / TOAST / MODAL ============ */
+.floats{position:fixed;right:16px;bottom:18px;z-index:250;display:flex;flex-direction:column;gap:10px}
+.fbtn{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;color:#fff;box-shadow:var(--shadow-lg);transition:transform .15s}
+.fbtn:hover{transform:scale(1.08)}
+.fbtn.wa{background:#25d366}
+.fbtn.theme{background:var(--dark)}
+.fbtn.acc{background:var(--primary)}
+.fbtn.top{background:var(--muted)}
+.toast-zone{position:fixed;top:16px;right:16px;z-index:400;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--dark);color:#fff;padding:12px 18px;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);font-size:13.5px;display:flex;gap:9px;align-items:center;animation:fadein .25s;border-left:3px solid var(--green);max-width:320px}
+.toast.err{border-left-color:var(--primary)}
+.modal-bg{position:fixed;inset:0;background:rgba(6,12,22,.6);z-index:390;display:none;align-items:center;justify-content:center;padding:18px}
+.modal-bg.show{display:flex}
+.modal{background:var(--card);border-radius:var(--radius);max-width:480px;width:100%;padding:24px;position:relative;box-shadow:var(--shadow-lg);max-height:88vh;overflow:auto}
+.modal .x{position:absolute;top:10px;right:12px;font-size:19px;color:var(--muted)}
+/* ============ MISC ============ */
+.alert{border-radius:var(--radius-sm);padding:12px 16px;font-size:13.5px;margin-bottom:14px}
+.alert.info{background:#e2effd;color:#14538f}
+.alert.warn{background:#fff4dd;color:#8a5b00}
+.alert.err{background:#fde3e0;color:#8f1a12}
+.alert.ok{background:#e2f6e9;color:#14632f}
+.banner-promo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin:26px 0}
+.bpromo{border-radius:var(--radius);padding:26px;color:#fff;position:relative;overflow:hidden;min-height:150px;display:flex;flex-direction:column;justify-content:center}
+.bpromo h3{font-size:clamp(17px,2.2vw,23px);margin-bottom:6px}
+.bpromo .btn{margin-top:10px;align-self:flex-start}
+.count-flash{display:flex;gap:8px;margin-top:10px}
+.cfw{background:rgba(0,0,0,.3);border-radius:8px;padding:6px 10px;text-align:center;min-width:52px}
+.cfw b{font-size:18px;display:block}
+.cfw span{font-size:10px;text-transform:uppercase;opacity:.8}
+.notfound{text-align:center;padding:50px 20px}
+.notfound .code{font-size:clamp(60px,10vw,110px);font-weight:800;color:var(--primary)}
+.empty-cart{text-align:center;padding:44px 16px}
+.empty-cart .ic{font-size:52px;color:var(--muted)}
+.marquee-brands{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
+.marquee-brands::-webkit-scrollbar{display:none}
+.brand-chip{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 26px;font-weight:800;font-size:15px;color:var(--muted);white-space:nowrap}
+.brand-chip:hover{color:var(--primary);border-color:var(--primary)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;text-align:center}
+.stat b{font-size:clamp(22px,3vw,30px);color:var(--primary);display:block}
+.stat span{font-size:12.5px;color:var(--muted)}
+.val-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0}
+.map-ph{border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(135deg,#dfeefc,#c8ddf2);min-height:230px;display:grid;place-items:center;color:#14538f;font-size:14px;text-align:center;padding:20px;position:relative;overflow:hidden}
+.map-ph::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 39px,rgba(20,83,143,.08) 40px),repeating-linear-gradient(90deg,transparent,transparent 39px,rgba(20,83,143,.08) 40px)}
+/* pro mode accents */
+html[data-profile="pro"] .topbar{background:var(--dark)}
+html[data-profile="pro"] .profile-switch button.active{color:var(--dark)}
+html[data-profile="pro"] .pro-flag{display:inline-block}
+.pro-flag{display:none;background:var(--gold);color:#3d2c00;font-size:10px;font-weight:800;border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:middle}
+.shop-layout>*,.prod-layout>*,.prod-main>*,.checkout-layout>*,.cart-coll>*,.acc-layout>*,.auth-grid>*{min-width:0}
+.side-box,.panel,.totals{min-width:0}
+/* ============ RESPONSIVE ============ */
+@media(max-width:1100px){
+  .grid-products,.grid-products.g5{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .shop-layout{grid-template-columns:220px 1fr}
+}
+@media(max-width:900px){
+  :root{--header-h:104px}
+  .nav-in{justify-content:flex-start}
+  .searchbox select{display:none}
+  .prod-main{grid-template-columns:minmax(0,1fr)}
+  .prod-layout{grid-template-columns:minmax(0,1fr)}
+  .shop-layout{grid-template-columns:minmax(0,1fr)}
+  .sidebar{order:2}
+  .checkout-layout,.cart-coll{grid-template-columns:minmax(0,1fr)}
+  .acc-layout{grid-template-columns:minmax(0,1fr)}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pro-adv,.val-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  .burger{display:block}
+  .nav{display:none}
+  .header-in{flex-wrap:wrap}
+  .searchbox{order:3;max-width:100%;flex:1 1 100%}
+  .hicons .lbl{display:none}
+  .hicon{min-width:44px}
+  .grid-products,.grid-products.g3,.grid-products.g5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pcard .thumb{height:140px}
+  .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .services{grid-template-columns:minmax(0,1fr)}
+  .blog-grid{grid-template-columns:minmax(0,1fr)}
+  .pro-adv,.val-grid,.auth-grid{grid-template-columns:minmax(0,1fr)}
+  .banner-promo{grid-template-columns:minmax(0,1fr)}
+  .f-grid{grid-template-columns:1fr;padding:30px 18px}
+  .frow{grid-template-columns:minmax(0,1fr)}
+  .slide .s-txt{max-width:100%}
+  .top-links{display:none}
+  .newsletter form{margin-left:0;max-width:100%}
+  .f-bottom-in{justify-content:center;text-align:center}
+}
+</style>
+</head>
+<body>
+<!-- ================= TOPBAR ================= -->
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="profile-switch" id="profileSwitch">
+      <button data-profile="public">Grand Public</button>
+      <button data-profile="pro">Professionnel</button>
+    </div>
+    <div class="top-links">
+      <a href="#/boutique?filtre=sur-commande" title="Produits disponibles sur commande">🛒 Sur commande</a>
+      <a href="#/suivi">📦 Suivre Ma Commande</a>
+      <a href="#/boutique">🏪 Boutique</a>
+    </div>
+    <div class="top-right">
+      <a href="tel:+22892439265" id="topPhone">📞 +228 92 43 92 65</a>
+      <a href="mailto:ongsedtogo@gmail.com">✉️ ongsedtogo@gmail.com</a>
+      <a href="#/contact">📍 Dapaong, Togo</a>
+    </div>
+  </div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="header">
+  <div class="header-in">
+    <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+    <a href="#/" class="logo" aria-label="Boutique SED ONG — accueil">
+      <span class="logo-badge">SED</span>
+      <span class="logo-txt"><b>Boutique SED ONG</b><span>Solidarité · Équipements · Développement</span></span>
+    </a>
+    <form class="searchbox" id="searchForm" role="search" autocomplete="off">
+      <select id="searchCat" aria-label="Catégorie de recherche">
+        <option value="">Toutes catégories</option>
+      </select>
+      <div class="search-wrap">
+        <input type="search" id="searchInput" placeholder="Rechercher un article (ex : HP, imprimante, toner...)" aria-label="Rechercher un article">
+        <div class="suggest hide" id="suggestBox"></div>
+      </div>
+      <button type="submit">🔍 <span class="lbl">OK</span></button>
+    </form>
+    <nav class="hicons" aria-label="Compte client">
+      <a class="hicon" href="#/compte" id="accountIcon"><span class="ico">👤</span><span class="lbl">Mon Compte</span></a>
+      <a class="hicon" href="#/favoris" id="wishIcon"><span class="ico">❤️</span><span class="lbl">Favoris</span><span class="cnt hide" id="wishCount">0</span></a>
+      <a class="hicon" href="#/panier" id="cartIcon" aria-label="Panier"><span class="ico">🛒</span><span class="lbl">Panier</span><span class="cnt" id="cartCount">0</span><span class="cart-total" id="cartTotal">0 CFA</span></a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= NAV + MEGA MENU (généré par JS) ================= -->
+<nav class="nav" id="mainNav" aria-label="Catégories"><div class="nav-in" id="navIn"></div></nav>
+
+<!-- ================= DRAWER MOBILE ================= -->
+<div class="drawer-bg" id="drawerBg"></div>
+<aside class="drawer" id="drawer" aria-label="Menu mobile">
+  <div class="d-head">
+    <span class="b">Menu Boutique SED ONG</span>
+    <button id="drawerClose" aria-label="Fermer">✕</button>
+  </div>
+  <div id="drawerContent"></div>
+</aside>
+
+<!-- ================= CONTENU DES PAGES ================= -->
+<main id="app"></main>
+
+<!-- ================= FOOTER (généré par JS) ================= -->
+<footer class="footer" id="siteFooter"></footer>
+
+<!-- ================= BOUTONS FLOTTANTS ================= -->
+<div class="floats">
+  <button class="fbtn top" id="toTopBtn" title="Haut de page" style="display:none">⬆</button>
+  <button class="fbtn theme" id="themeBtn" title="Mode sombre / clair">🌙</button>
+  <a class="fbtn acc" href="#/compte" title="Mon compte">👤</a>
+  <a class="fbtn wa" href="https://wa.me/22892439265" target="_blank" rel="noopener" title="Commander via WhatsApp">🟢</a>
+</div>
+
+<div class="toast-zone" id="toastZone" aria-live="polite"></div>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modalBox"></div></div>
+<script>
+/* =====================================================
+   DONNEES — Boutique SED ONG (catalogue d'exemple, facilement modifiable)
+   ===================================================== */
+const CONFIG = {
+  brand: "Boutique SED ONG",
+  tagline: "Solidarité · Équipements · Développement",
+  phone: "+228 92 43 92 65",
+  phone2: "+228 90 11 22 33",
+  email: "ongsedtogo@gmail.com",
+  address: "Boutique SED ONG, quartier Djon, Dapaong — Région des Savanes, Togo",
+  hours: "Lundi – Samedi : 8h00 – 18h00",
+  whatsapp: "22892439265",
+  freeShipFrom: 200000,
+  shipDelayNear: "1 – 3 h à Dapaong",
+  shipDelayFar: "24 – 48 h vers Lomé et les grandes villes",
+  warranty: "Garantie 6 à 12 mois sur le matériel neuf",
+  coupon: { code: "SED10", rate: 0.10 }
+};
+
+const ICONS = {
+  laptop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20l-1.5-3H3.5L2 19z"/></svg>',
+  desktop:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M9 20h6M12 16v4"/></svg>',
+  monitor:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="13" rx="1.5"/><path d="M12 17v3M8 20h8"/></svg>',
+  printer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 8V4h10v4M5 8h14a2 2 0 0 1 2 2v6h-4v4H7v-4H3v-6a2 2 0 0 1 2-2z"/><rect x="8" y="14" width="8" height="4"/></svg>',
+  scanner:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="9" width="16" height="10" rx="2"/><path d="M4 13h16M8 6l3-3 5 5"/></svg>',
+  toner:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="7" width="14" height="9" rx="1"/><path d="M8 16v3h8v-3M9 4h6v3H9z"/></svg>',
+  ink:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 3h4v4l2 3v9a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-9l2-3V3z"/><path d="M8 14h8"/></svg>',
+  router:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 13V9m5 4V7m5 6v-4"/><circle cx="7" cy="16.5" r="1"/></svg>',
+  switch:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M6 11h1m3 0h1m3 0h1m3 0h1M6 14h1m3 0h1m3 0h1"/></svg>',
+  ups:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="5" rx="1"/><path d="M12 14l-2 3h4l-2 3"/></svg>',
+  projector:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="8" width="18" height="9" rx="2"/><circle cx="8" cy="12.5" r="2.5"/><path d="M15 11h3M15 14h3M5 20l2-3M12 17v3"/></svg>',
+  disk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/><path d="M12 3a9 9 0 0 1 9 9h-4"/></svg>',
+  usb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="9" y="9" width="6" height="12" rx="1.5"/><path d="M11 9V4h2v5M10 5h1M13 5h1M10 7h1M13 7h1"/></svg>',
+  software:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M6 12l2 2 4-4"/></svg>',
+  accessory:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="10" width="10" height="8" rx="4"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>',
+  formation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'
+};
+
+const CATS = [
+  {slug:"ordinateurs-portables", name:"Ordinateurs Portables", icon:"laptop", subs:[
+    {slug:"celeron-dual-core",name:"Céléron / Dual Core"},{slug:"core-i3",name:"Intel Core i3"},
+    {slug:"core-i5",name:"Intel Core i5"},{slug:"core-i7",name:"Intel Core i7"},
+    {slug:"core-ultra",name:"Intel Core Ultra 7"},{slug:"gameurs",name:"PC Gameurs"},
+    {slug:"macintosh",name:"Macintosh"}]},
+  {slug:"ordinateurs-bureau", name:"Ordinateurs de Bureau", icon:"desktop", subs:[
+    {slug:"bureau-i3",name:"Intel Core i3"},{slug:"bureau-i5",name:"Intel Core i5"},
+    {slug:"bureau-i7",name:"Intel Core i7"},{slug:"all-in-one",name:"Desktop All-In-One"}]},
+  {slug:"ecrans-moniteurs", name:"Ecrans / Moniteurs PC", icon:"monitor", subs:[]},
+  {slug:"imprimantes", name:"Imprimantes", icon:"printer", subs:[
+    {slug:"imprimantes-laser",name:"Imprimantes Laser"},{slug:"jet-encre",name:"Imprimantes Jet d’encre"},
+    {slug:"ecotank",name:"Imprimantes EcoTank"},{slug:"thermiques",name:"Imprimantes Thermiques"},
+    {slug:"matricielles",name:"Imprimantes Matricielles"},{slug:"multifonction",name:"Fonction > Multifonction"}]},
+  {slug:"scanners", name:"Scanners de Documents", icon:"scanner", subs:[]},
+  {slug:"consommables", name:"Consommables", icon:"toner", subs:[
+    {slug:"toners-originaux",name:"Toners Originaux"},{slug:"toners-compatibles",name:"Toners Compatibles"},
+    {slug:"encre-ecotank",name:"Encre Liquide – EcoTank"},{slug:"cartouches-entretien",name:"Cartouches d’entretien"},
+    {slug:"tambours",name:"Tambours d’imagerie"},{slug:"rubans",name:"Rubans"}]},
+  {slug:"equipements-reseau", name:"Equipements Réseau", icon:"router", subs:[
+    {slug:"routeurs",name:"Routeurs"},{slug:"points-acces",name:"Points d’accès"},
+    {slug:"repeteurs",name:"Répéteurs Wifi"},{slug:"switches",name:"Switches / Commutateurs"},
+    {slug:"consommables-reseau",name:"Consommables Réseau"}]},
+  {slug:"onduleurs", name:"Onduleurs / Régulateurs", icon:"ups", subs:[
+    {slug:"ligne-interactive",name:"Ligne Interactive"},{slug:"on-line",name:"On-Line"},
+    {slug:"regulateurs",name:"Régulateurs de Tension"}]},
+  {slug:"video-projecteurs", name:"Vidéo Projecteurs", icon:"projector", subs:[
+    {slug:"videoprojecteurs",name:"Vidéo Projecteurs"},{slug:"ecrans-projection",name:"Ecrans de Projection"},
+    {slug:"location-projecteurs",name:"Location de Projecteurs"}]},
+  {slug:"stockage", name:"Stockage & Disques", icon:"disk", subs:[
+    {slug:"ssd",name:"SSD"},{slug:"disques-durs",name:"Disques durs externes"},
+    {slug:"cles-usb",name:"Clés USB"},{slug:"cartes-memoire",name:"Cartes mémoire"}]},
+  {slug:"logiciels-accessoires", name:"Logiciels & Accessoires", icon:"software", subs:[
+    {slug:"logiciels",name:"Logiciels & Licences"},{slug:"accessoires",name:"Accessoires"},
+    {slug:"formations",name:"Formations SED ONG"}]}
+];
+
+const PRODUCTS = [
+  {id:"p1", slug:"hp-elitebook-840-g8", name:"HP EliteBook 840 G8 | Core i5 11ᵉ gén | 8 Go | SSD 256 Go | 14″", attrs:"Core i5 · 11ᵉ Génération · Écran 14″", cat:"ordinateurs-portables", sub:"core-i5", brand:"HP", price:485000, old:520000, stock:"in", isNew:false, icon:"laptop",
+   specs:[["Processeur","Intel Core i5-1135G7"],["Mémoire","8 Go DDR4"],["Disque","SSD NVMe 256 Go"],["Écran","14″ Full HD antireflet"],["Clavier","AZERTY rétroéclairé"],["Garantie","6 mois"]],
+   desc:"Ultrabook professionnel fin et léger, idéal pour la bureautique exigeante, la comptabilité et le travail en déplacement. Châssis aluminium testé MIL-STD, emplacement double pour extension mémoire."},
+  {id:"p2", slug:"dell-latitude-5420", name:"Dell Latitude 5420 | Core i5 11ᵉ gén | 8 Go | SSD 256 Go | 14″", attrs:"Core i5 · 11ᵉ Génération · Écran 14″", cat:"ordinateurs-portables", sub:"core-i5", brand:"Dell", price:465000, old:null, stock:"in", isNew:false, icon:"laptop",
+   specs:[["Processeur","Intel Core i5-1145G7"],["Mémoire","8 Go DDR4"],["Disque","SSD NVMe 256 Go"],["Écran","14″ Full HD"],["Connectique","USB-C Thunderbolt, HDMI"],["Garantie","6 mois"]],
+   desc:"Le compagnon fiable des équipes mobiles : robuste, réparable facilement, compatible stations d’accueil Dell. Batterie longue durée pour les journées de terrain."},
+  {id:"p3", slug:"lenovo-thinkpad-t14-gen2", name:"Lenovo ThinkPad T14 Gen 2 | Core i7 11ᵉ gén | 16 Go | SSD 512 Go", attrs:"Core i7 · 11ᵉ Génération · Écran 14″", cat:"ordinateurs-portables", sub:"core-i7", brand:"Lenovo", price:690000, old:730000, stock:"in", isNew:false, icon:"laptop",
+   specs:[["Processeur","Intel Core i7-1165G7"],["Mémoire","16 Go DDR4"],["Disque","SSD NVMe 512 Go"],["Écran","14″ Full HD IPS"],["Sécurité","Lecteur d’empreinte"],["Garantie","12 mois"]],
+   desc:"Référence des portables professionnels : clavier légendaire, durabilité éprouvée et performances confortables pour le multitâche lourd."},
+  {id:"p4", slug:"hp-probook-450-g9", name:"HP ProBook 450 G9 | Core i7 12ᵉ gén | 16 Go | SSD 512 Go | 15,6″", attrs:"Core i7 · 12ᵉ Génération · Écran 15,6″", cat:"ordinateurs-portables", sub:"core-i7", brand:"HP", price:720000, old:null, stock:"in", isNew:true, icon:"laptop",
+   specs:[["Processeur","Intel Core i7-1255U"],["Mémoire","16 Go DDR4"],["Disque","SSD NVMe 512 Go"],["Écran","15,6″ Full HD"],["Caméra","HD avec voilette de confidentialité"],["Garantie","12 mois"]],
+   desc:"Grand écran 15,6″ confortable pour les tableaux de bord et les devis. Idéal pour les gérants de boutique et les chefs de projet."},
+  {id:"p5", slug:"asus-vivobook-15-x1502", name:"Asus Vivobook 15 X1502 | Core i3 12ᵉ gén | 8 Go | SSD 256 Go", attrs:"Core i3 · 12ᵉ Génération · Écran 15,6″", cat:"ordinateurs-portables", sub:"core-i3", brand:"Asus", price:345000, old:null, stock:"in", isNew:false, icon:"laptop",
+   specs:[["Processeur","Intel Core i3-1215U"],["Mémoire","8 Go DDR4"],["Disque","SSD 256 Go"],["Écran","15,6″ Full HD"],["Poids","1,7 kg"],["Garantie","12 mois"]],
+   desc:"Excellent rapport qualité/prix pour les étudiants et les petites structures : démarrage rapide, silencieux, écran large."},
+  {id:"p6", slug:"acer-aspire-5-a515", name:"Acer Aspire 5 A515 | Core i3 12ᵉ gén | 8 Go | SSD 256 Go | 15,6″", attrs:"Core i3 · 12ᵉ Génération · Écran 15,6″", cat:"ordinateurs-portables", sub:"core-i3", brand:"Acer", price:329000, old:359000, stock:"in", isNew:false, icon:"laptop",
+   specs:[["Processeur","Intel Core i3-1215U"],["Mémoire","8 Go DDR4"],["Disque","SSD 256 Go"],["Écran","15,6″ Full HD bord fin"],["Garantie","12 mois"]],
+   desc:"Un portable complet à petit budget, parfait pour la saisie de documents, le courrier et les cours en ligne."},
+  {id:"p7", slug:"hp-14-celeron", name:"HP 14 | Céléron N4120 | 4 Go | SSD 128 Go | 14″", attrs:"Céléron · Écran 14″ · Ultra léger", cat:"ordinateurs-portables", sub:"celeron-dual-core", brand:"HP", price:240000, old:null, stock:"cmd", isNew:false, icon:"laptop",
+   specs:[["Processeur","Intel Céléron N4120"],["Mémoire","4 Go DDR4"],["Disque","SSD 128 Go"],["Écran","14″ HD"],["Garantie","6 mois"]],
+   desc:"Machine d’entrée de gamme pour la navigation, la messagerie et la bureautique légère. Livrée sur commande en 7 à 10 jours."},
+  {id:"p8", slug:"lenovo-ideapad-1-dual-core", name:"Lenovo IdeaPad 1 | Dual Core | 4 Go | SSD 128 Go | 14″", attrs:"Dual Core · Écran 14″", cat:"ordinateurs-portables", sub:"celeron-dual-core", brand:"Lenovo", price:215000, old:240000, stock:"in", isNew:false, icon:"laptop",
+   specs:[["Processeur","Intel Pentium Silver N5030"],["Mémoire","4 Go"],["Disque","SSD 128 Go"],["Écran","14″ HD"],["Garantie","6 mois"]],
+   desc:"Le premier ordi à petit prix pour la famille ou l’école : léger, sobre et suffisant pour les usages essentiels."},
+  {id:"p9", slug:"hp-omen-16-rtx4060", name:"HP Omen 16 | Core i9 13ᵉ gén | RTX 4060 | 16 Go | 1 To", attrs:"Core i9 · PC Gameur · RTX 4060", cat:"ordinateurs-portables", sub:"gameurs", brand:"HP", price:1290000, old:null, stock:"cmd", isNew:true, icon:"laptop",
+   specs:[["Processeur","Intel Core i9-13900HX"],["Carte graphique","NVIDIA RTX 4060 8 Go"],["Mémoire","16 Go DDR5"],["Disque","SSD 1 To"],["Écran","16,1″ 165 Hz"],["Garantie","12 mois"]],
+   desc:"Bête de jeu et de création : rendu 3D, montage vidéo et jeux récents à framerate élevé. Commande spéciale, livraison 7 à 10 jours."},
+  {id:"p10", slug:"lenovo-legion-5-rtx4050", name:"Lenovo Legion 5 | Core i7 | RTX 4050 | 16 Go | SSD 512 Go", attrs:"Core i7 · PC Gameur · RTX 4050", cat:"ordinateurs-portables", sub:"gameurs", brand:"Lenovo", price:1050000, old:1150000, stock:"cmd", isNew:false, icon:"laptop",
+   specs:[["Processeur","Intel Core i7-13700H"],["Carte graphique","NVIDIA RTX 4050 6 Go"],["Mémoire","16 Go DDR5"],["Disque","SSD 512 Go"],["Écran","15,6″ 144 Hz"],["Garantie","12 mois"]],
+   desc:"Portable gameur équilibré : puissance de calcul et refroidissement sérieux, également parfait pour l’infographie et la DAO."},
+  {id:"p11", slug:"dell-xps-13-9315", name:"Dell XPS 13 9315 | Core i7 12ᵉ gén | 16 Go | SSD 512 Go | 13,3″ tactile", attrs:"Core i7 · Écran 13,3″ · Tactile", cat:"ordinateurs-portables", sub:"core-i7", brand:"Dell", price:985000, old:null, stock:"in", isNew:false, icon:"laptop",
+   specs:[["Processeur","Intel Core i7-1250U"],["Mémoire","16 Go LPDDR5"],["Disque","SSD 512 Go"],["Écran","13,4″ FHD+ tactile"],["Châssis","Aluminium, 1,18 kg"],["Garantie","12 mois"]],
+   desc:"Ultra-premium compact au design épuré : pour les dirigeants et consultants qui veulent le meilleur dans un format de poche."},
+  {id:"p12", slug:"hp-elitebook-ultra7", name:"HP EliteBook 840 | Core Ultra 7 | 16 Go | SSD 1 To | 14″", attrs:"Core Ultra 7 · 16 Go · Écran 14″", cat:"ordinateurs-portables", sub:"core-ultra", brand:"HP", price:1150000, old:null, stock:"cmd", isNew:true, icon:"laptop",
+   specs:[["Processeur","Intel Core Ultra 7 155H"],["Mémoire","16 Go LPDDR5x"],["Disque","SSD 1 To"],["Écran","14″ WUXGA 100% sRGB"],["IA","Accélérateur NPU intégré"],["Garantie","12 mois"]],
+   desc:"Dernière génération avec puce IA : fluidité maximale, autonomie supérieure et webcam 5 MP. Commande, livraison 7 à 10 jours."},
+  {id:"p13", slug:"macbook-air-m1-2020", name:"MacBook Air M1 2020 | 8 Go | SSD 256 Go | 13,3″", attrs:"Apple M1 · Écran 13,3″", cat:"ordinateurs-portables", sub:"macintosh", brand:"Apple", price:745000, old:null, stock:"in", isNew:false, icon:"laptop",
+   specs:[["Processeur","Puce Apple M1 8 cœurs"],["Mémoire","8 Go unifiée"],["Disque","SSD 256 Go"],["Écran","13,3″ Retina"],["Autonomie","Jusqu’à 18 h"],["Garantie","6 mois"]],
+   desc:"Silence absolu, autonomie exceptionnelle : le choix créatif pour les graphistes, vidéastes et développeurs."},
+  {id:"p14", slug:"macbook-pro-14-m3", name:"MacBook Pro 14 | M3 | 16 Go | SSD 512 Go", attrs:"Apple M3 · 16 Go · Écran 14″", cat:"ordinateurs-portables", sub:"macintosh", brand:"Apple", price:1590000, old:null, stock:"cmd", isNew:true, icon:"laptop",
+   specs:[["Processeur","Puce Apple M3"],["Mémoire","16 Go unifiée"],["Disque","SSD 512 Go"],["Écran","14,2″ Liquid Retina XDR"],["Garantie","12 mois"]],
+   desc:"Station de travail mobile haut de gamme pour la production vidéo et musicale professionnelle. Sur commande."},
+  {id:"p15", slug:"hp-prodesk-400-g9-mt", name:"HP ProDesk 400 G9 MT | Core i5 12ᵉ gén | 8 Go | SSD 256 Go", attrs:"Core i5 · 12ᵉ Génération · Tour", cat:"ordinateurs-bureau", sub:"bureau-i5", brand:"HP", price:480000, old:null, stock:"in", isNew:false, icon:"desktop",
+   specs:[["Processeur","Intel Core i5-12500"],["Mémoire","8 Go DDR4 (extensible)"],["Disque","SSD 256 Go + emplacement HDD"],["Lecteur","DVD-RW"],["Garantie","12 mois"]],
+   desc:"Tour professionnelle évolutive pour la caisse, la comptabilité ou les postes partagés : facile à ouvrir, à nettoyer et à améliorer."},
+  {id:"p16", slug:"dell-optiplex-7010-sff", name:"Dell OptiPlex 7010 SFF | Core i5 | 8 Go | SSD 256 Go", attrs:"Core i5 · Format SFF compact", cat:"ordinateurs-bureau", sub:"bureau-i5", brand:"Dell", price:395000, old:430000, stock:"in", isNew:false, icon:"desktop",
+   specs:[["Processeur","Intel Core i5-13500"],["Mémoire","8 Go DDR4"],["Disque","SSD M.2 256 Go"],["Format","Small Form Factor"],["Garantie","12 mois"]],
+   desc:"Format compact qui se glisse sous le bureau : idéal pour les cybercafés, écoles et salles de formation."},
+  {id:"p17", slug:"lenovo-thinkcentre-m75q", name:"Lenovo ThinkCentre M75q Tiny | Core i5 | 16 Go | SSD 512 Go", attrs:"Core i5 · Mini PC · VESA", cat:"ordinateurs-bureau", sub:"bureau-i5", brand:"Lenovo", price:540000, old:null, stock:"in", isNew:false, icon:"desktop",
+   specs:[["Processeur","AMD Ryzen 5 PRO"],["Mémoire","16 Go DDR4"],["Disque","SSD 512 Go"],["Format","Mini PC 1 L, fixation VESA"],["Garantie","12 mois"]],
+   desc:"Mini-PC qui se fixe derrière l’écran : discrétion totale, consommation minimale, parfait pour l’affichage dynamique et les receptions."},
+  {id:"p18", slug:"hp-desktop-i3-g9", name:"HP Desktop Pro G9 MT | Core i3 | 8 Go | SSD 256 Go", attrs:"Core i3 · Tour · Budget", cat:"ordinateurs-bureau", sub:"bureau-i3", brand:"HP", price:300000, old:null, stock:"in", isNew:false, icon:"desktop",
+   specs:[["Processeur","Intel Core i3-12100"],["Mémoire","8 Go DDR4"],["Disque","SSD 256 Go"],["Garantie","12 mois"]],
+   desc:"Le poste de travail essentiel à prix maîtrisé pour les secrétariats et petites structures."},
+  {id:"p19", slug:"hp-all-in-one-24-g9", name:"HP All-in-One 24″ | Core i5 | 8 Go | SSD 256 Go", attrs:"Core i5 · Desktop All-In-One · Écran 24″", cat:"ordinateurs-bureau", sub:"all-in-one", brand:"HP", price:620000, old:null, stock:"in", isNew:true, icon:"monitor",
+   specs:[["Processeur","Intel Core i5-1235U"],["Mémoire","8 Go DDR4"],["Disque","SSD 256 Go"],["Écran","23,8″ Full HD bord fin"],["Extras","Webcam, HP dual, clavier + souris"],["Garantie","12 mois"]],
+   desc:"Tout-en-un élégant : un seul câble, zéro encombrement. Parfait pour la réception, la salle d’attente et les domiciles."},
+  {id:"p20", slug:"dell-inspiron-aio-27", name:"Dell Inspiron AIO 27″ | Core i7 | 16 Go | SSD 512 Go", attrs:"Core i7 · Desktop All-In-One · Écran 27″", cat:"ordinateurs-bureau", sub:"all-in-one", brand:"Dell", price:890000, old:null, stock:"cmd", isNew:false, icon:"monitor",
+   specs:[["Processeur","Intel Core i7-1355U"],["Mémoire","16 Go"],["Disque","SSD 512 Go"],["Écran","27″ FHD tactile"],["Garantie","12 mois"]],
+   desc:"Grand écran tactile pour studios de création et points de vente premium. Sur commande."},
+  {id:"p21", slug:"hp-p22h-g4", name:"HP P22h G4 | Écran 21,5″ Full HD | Pivot", attrs:"Écran 21,5″ · Full HD · Pivot", cat:"ecrans-moniteurs", sub:"", brand:"HP", price:78000, old:null, stock:"in", isNew:false, icon:"monitor",
+   specs:[["Diagonale","21,5″"],["Résolution","1920 × 1080"],["Dalle","IPS antireflet"],["Repose-bras","Pivot/hauteur réglable"],["Garantie","12 mois"]],
+   desc:"Moniteur professionnel polyvalent avec pied pivotant : idéal pour les bureaux, la saisie et le travail sur documents longs."},
+  {id:"p22", slug:"samsung-24-ips", name:"Samsung 24″ IPS 75 Hz | Full HD | Bord fin", attrs:"Écran 24″ · IPS · 75 Hz", cat:"ecrans-moniteurs", sub:"", brand:"Samsung", price:92000, old:105000, stock:"in", isNew:false, icon:"monitor",
+   specs:[["Diagonale","24″"],["Résolution","1920 × 1080"],["Dalle","IPS 75 Hz"],["Ports","HDMI + VGA"],["Garantie","12 mois"]],
+   desc:"Couleurs fidèles et grand angle pour le confort visuel au quotidien, maison comme au bureau."},
+  {id:"p23", slug:"dell-ultrasharp-27-qhd", name:"Dell UltraSharp U2723 | 27″ QHD | USB-C", attrs:"Écran 27″ · QHD · USB-C 90 W", cat:"ecrans-moniteurs", sub:"", brand:"Dell", price:285000, old:null, stock:"in", isNew:true, icon:"monitor",
+   specs:[["Diagonale","27″"],["Résolution","2560 × 1440"],["Dalle","IPS Black, contraste élevé"],["Hub","USB-C 90 W + hub 4 ports"],["Garantie","12 mois"]],
+   desc:"Un seul câble USB-C charge le portable et affiche en QHD : la station de travail des pros exigeants."},
+  {id:"p24", slug:"lg-22mk400h", name:"LG 22MK400H | Écran 22″ Full HD | FreeSync", attrs:"Écran 22″ · Full HD · FreeSync", cat:"ecrans-moniteurs", sub:"", brand:"LG", price:69000, old:null, stock:"in", isNew:false, icon:"monitor",
+   specs:[["Diagonale","22″"],["Résolution","1920 × 1080"],["Dalle","TN rapide"],["Ports","HDMI + D-Sub"],["Garantie","12 mois"]],
+   desc:"Écran économique et fiable pour les postes multiples : écoles, cybercafés, salles de formation."},
+  {id:"p25", slug:"hp-e27-g5", name:"HP E27 G5 | Écran 27″ QHD | Ajustable ergonomique", attrs:"Écran 27″ · QHD · Ergonomique", cat:"ecrans-moniteurs", sub:"", brand:"HP", price:195000, old:null, stock:"cmd", isNew:false, icon:"monitor",
+   specs:[["Diagonale","27″"],["Résolution","2560 × 1440"],["Réglages","Hauteur, pivot, rotation"],["Éco","Recyclable 90 %"],["Garantie","12 mois"]],
+   desc:"Confort visuel premium pour les longues journées de conception et de développement. Sur commande."},
+  {id:"p26", slug:"epson-ecotank-l3250", name:"Epson EcoTank L3250 | Multifonction 3-en-1 | WiFi", attrs:"EcoTank · Multifonction · WiFi", cat:"imprimantes", sub:"ecotank", brand:"Epson", price:235000, old:255000, stock:"in", isNew:false, icon:"printer",
+   specs:[["Fonctions","Impression, copie, scan"],["Connectivité","WiFi, USB, EcoTank app"],["Vitesse","33 ppm brouillon"],["Coût page","Ultra économique (réservoirs)"],["Garantie","12 mois"]],
+   desc:"Le choix malin pour imprimer beaucoup sans exploser le budget encre : réservoirs rechargeables, coût par page dérisoire."},
+  {id:"p27", slug:"epson-ecotank-l5290", name:"Epson EcoTank L5290 | Multifonction 4-en-1 | Fax + ADF", attrs:"EcoTank · Multifonction · ADF", cat:"imprimantes", sub:"ecotank", brand:"Epson", price:305000, old:null, stock:"in", isNew:false, icon:"printer",
+   specs:[["Fonctions","Impression, copie, scan, fax"],["Chargeur","ADF 30 feuilles recto-verso"],["Connectivité","WiFi, USB"],["Écran","LCD 1,45″"],["Garantie","12 mois"]],
+   desc:"Multifonction bureautique complète avec chargeur automatique : pensée pour les secrétariats qui traitent des volumes réguliers."},
+  {id:"p28", slug:"hp-laserjet-m141w", name:"HP LaserJet Pro M141w | Multifonction Laser | WiFi", attrs:"Laser · Multifonction · WiFi", cat:"imprimantes", sub:"imprimantes-laser", brand:"HP", price:265000, old:null, stock:"in", isNew:false, icon:"printer",
+   specs:[["Fonctions","Impression, copie, scan"],["Vitesse","20 ppm"],["Connectivité","WiFi, USB"],["Toner","HP 106A / 107A"],["Garantie","12 mois"]],
+   desc:"Laser compact et rapide pour des milliers de pages sans bavure : la valeur sûre des bureaux et écoles."},
+  {id:"p29", slug:"canon-mf3010", name:"Canon i-SENSYS MF3010 | Multifonction Laser", attrs:"Laser · Multifonction · USB", cat:"imprimantes", sub:"imprimantes-laser", brand:"Canon", price:225000, old:null, stock:"in", isNew:false, icon:"printer",
+   specs:[["Fonctions","Impression, copie, scan"],["Vitesse","19 ppm"],["Toner","Canon 737"],["Format","A4"],["Garantie","12 mois"]],
+   desc:"Laser compact à toner longue durée, entretien minimal : parfaite pour les petites structures."},
+  {id:"p30", slug:"epson-l121", name:"Epson EcoTank L121 | Impression simple", attrs:"EcoTank · Impression simple", cat:"imprimantes", sub:"ecotank", brand:"Epson", price:165000, old:null, stock:"in", isNew:false, icon:"printer",
+   specs:[["Fonction","Impression seule"],["Technologie","Réservoirs EcoTank"],["Coût page","Le plus bas du marché"],["Garantie","12 mois"]],
+   desc:"Pour imprimer beaucoup à moindre coût : documents scolaires, bulletins, affiches. Réservoirs faciles à recharger."},
+  {id:"p31", slug:"brother-dcp-l2540dw", name:"Brother DCP-L2540DW | Laser multifonction | Réseau", attrs:"Laser · Multifonction · Réseau", cat:"imprimantes", sub:"imprimantes-laser", brand:"Brother", price:315000, old:null, stock:"cmd", isNew:false, icon:"printer",
+   specs:[["Fonctions","Impression, copie, scan"],["Réseau","Ethernet + WiFi"],["Recto-verso","Automatique"],["Garantie","12 mois"]],
+   desc:"Robuste laser de réseau avec recto-verso automatique : partagée par toute une équipe sans ralentir. Sur commande."},
+  {id:"p32", slug:"epson-tm-t20-thermique", name:"Epson TM-T20III | Imprimante thermique de tickets", attrs:"Thermique · Tickets · USB", cat:"imprimantes", sub:"thermiques", brand:"Epson", price:145000, old:null, stock:"in", isNew:true, icon:"printer",
+   specs:[["Usage","Reçus de caisse, tickets"],["Vitesse","250 mm/s"],["Interfaces","USB + série"],["Coupe","Automatique"],["Garantie","12 mois"]],
+   desc:"L’imprimante de caisse éprouvée des boutiques et pharmacies : rapide, silencieuse, compatible logiciels de gestion."},
+  {id:"p33", slug:"epson-lx-310", name:"Epson LX-310 | Imprimante matricielle", attrs:"Matricielle · 9 aiguilles · Multi-copies", cat:"imprimantes", sub:"matricielles", brand:"Epson", price:178000, old:null, stock:"in", isNew:false, icon:"printer",
+   specs:[["Usage","Factures carbone, reçus papier carbone"],["Copies","1 original + 2 copies"],["Interface","Série + USB"],["Garantie","12 mois"]],
+   desc:"Indispensable pour les reçus carbone des stations-service et assurances : roule sans faiblir pendant des années."},
+  {id:"p34", slug:"hp-ink-tank-415", name:"HP Ink Tank 415 | Multifonction réservoirs | WiFi", attrs:"Réservoirs · Multifonction · WiFi", cat:"imprimantes", sub:"jet-encre", brand:"HP", price:210000, old:230000, stock:"in", isNew:false, icon:"printer",
+   specs:[["Fonctions","Impression, copie, scan"],["Réservoirs","Rechargeables haute capacité"],["Connectivité","WiFi, USB, HP Smart"],["Garantie","12 mois"]],
+   desc:"Alternative économique aux cartouches : impression couleur abondante pour écoles et imprimeries de quartier."},
+  {id:"p35", slug:"epson-ds-530-ii", name:"Epson DS-530 II | Scanner recto-verso 35 ppm", attrs:"Scanner · Recto-verso · 35 ppm", cat:"scanners", sub:"", brand:"Epson", price:380000, old:null, stock:"in", isNew:false, icon:"scanner",
+   specs:[["Vitesse","35 ppm / 70 ipm"],["Recto-verso","Automatique"],["Chargeur","ADF 50 feuilles"],["Logiciel","OCR inclus"],["Garantie","12 mois"]],
+   desc:"Numérisez vos archives à grande vitesse : dossiers patients, élèves, clients. Recto-verso automatique et OCR intégré."},
+  {id:"p36", slug:"canon-dr-c225-ii", name:"Canon imageFormula DR-C225 II | Scanner bureautique", attrs:"Scanner · ADF 30 feuilles", cat:"scanners", sub:"", brand:"Canon", price:320000, old:350000, stock:"in", isNew:false, icon:"scanner",
+   specs:[["Vitesse","25 ppm"],["Chargeur","ADF 30 feuilles"],["Formats","Cartes, reçus, A4"],["Garantie","12 mois"]],
+   desc:"Scanner compact qui avale même les papiers froissés et cartes : la paix dans les services administratifs."},
+  {id:"p37", slug:"hp-scanjet-pro-2000-s2", name:"HP ScanJet Pro 2000 s2 | Scanner 40 ppm", attrs:"Scanner · 40 ppm · ADF 50", cat:"scanners", sub:"", brand:"HP", price:285000, old:null, stock:"in", isNew:false, icon:"scanner",
+   specs:[["Vitesse","40 ppm / 80 ipm"],["Chargeur","ADF 50 feuilles"],["Sortie","PDF, Word, Excel recherchables"],["Garantie","12 mois"]],
+   desc:"Conversion rapide du papier en fichiers exploitables : vos archives deviennent une base de données."},
+  {id:"p38", slug:"toner-hp-106a", name:"Toner HP 106A Original (LaserJet M141w)", attrs:"Toner original · ~1 000 pages", cat:"consommables", sub:"toners-originaux", brand:"HP", price:42000, old:null, stock:"in", isNew:false, icon:"toner",
+   specs:[["Référence","HP 106A"],["Rendement","≈ 1 000 pages"],["Compatibilité","HP LaserJet M141w"],["Garantie","Original scellé"]],
+   desc:"Toner original scellé : qualité d’impression constante et garantie constructeur. Comptez vos pages, pas vos pannes."},
+  {id:"p39", slug:"toner-hp-26a-compatible", name:"Toner HP 26A Compatible haute capacité", attrs:"Toner compatible · ~3 100 pages", cat:"consommables", sub:"toners-compatibles", brand:"HP", price:22000, old:28000, stock:"in", isNew:false, icon:"toner",
+   specs:[["Référence","CF226X compatible"],["Rendement","≈ 3 100 pages"],["Compatibilité","HP LaserJet Pro M402 / M426"],["Contrôle","Testé en atelier SED"]],
+   desc:"Alternative économique testée par nos techniciens : gros rendement pour les impressions volumineuses."},
+  {id:"p40", slug:"toner-canon-737", name:"Toner Canon 737 Original (MF3010)", attrs:"Toner original · ~2 400 pages", cat:"consommables", sub:"toners-originaux", brand:"Canon", price:38000, old:null, stock:"in", isNew:false, icon:"toner",
+   specs:[["Référence","Canon CRG-737"],["Rendement","≈ 2 400 pages"],["Compatibilité","Canon MF3010 / MF232w"],["Garantie","Original scellé"]],
+   desc:"Le toner de référence pour les Canon de bureau : cartouche tout-en-un, remplacement en 30 secondes."},
+  {id:"p41", slug:"encre-ecotank-103-noir", name:"Encre EcoTank Epson 103 – Noir (bouteille)", attrs:"Encre EcoTank · 65 ml", cat:"consommables", sub:"encre-ecotank", brand:"Epson", price:8500, old:null, stock:"in", isNew:false, icon:"ink",
+   specs:[["Référence","Epson 103 noir"],["Contenance","65 ml"],["Rendement","≈ 4 500 pages"],["Garantie","Original scellé"]],
+   desc:"Une bouteille = des milliers de pages. Le secret des EcoTank : imprimez sans compter."},
+  {id:"p42", slug:"encre-ecotank-103-trio", name:"Pack 3 encres EcoTank Epson 103 (CMJ)", attrs:"Encre EcoTank · Pack 3 couleurs", cat:"consommables", sub:"encre-ecotank", brand:"Epson", price:24000, old:27000, stock:"in", isNew:false, icon:"ink",
+   specs:[["Référence","Epson 103 Cyan/Magenta/Jaune"],["Contenance","3 × 65 ml"],["Rendement","≈ 4 500 pages/bouteille"],["Garantie","Originaux scellés"]],
+   desc:"Le pack complet pour reprendre l’impression couleur de belle ouvrage : affiches, brochures, programmes."},
+  {id:"p43", slug:"kit-cartouches-entretien-epson", name:"Kit cartouches d’entretien Epson (box d’encre)", attrs:"Cartouches d’entretien", cat:"consommables", sub:"cartouches-entretien", brand:"Epson", price:11000, old:null, stock:"in", isNew:true, icon:"ink",
+   specs:[["Usage","Maintenance automatique des EcoTank EcoPro"],["Contenu","Box d’encre d’entretien"],["Garantie","Original"]],
+   desc:"La pièce que tout le monde oublie : gardez la tête d’impression de votre EcoTank propre et saine."},
+  {id:"p44", slug:"tambour-brother-dr-2300", name:"Tambour d’imagerie Brother DR-2300", attrs:"Tambour · ~12 000 pages", cat:"consommables", sub:"tambours", brand:"Brother", price:45000, old:null, stock:"in", isNew:false, icon:"toner",
+   specs:[["Référence","DR-2300"],["Rendement","≈ 12 000 pages"],["Compatibilité","Brother HL-L2300 / DCP-L2540"],["Garantie","Original"]],
+   desc:"Quand les pages se délavent, changez le tambour — pas l’imprimante. Durée de vie économique."},
+  {id:"p45", slug:"ruban-epson-lx310", name:"Ruban Epson LX-310 (S015632)", attrs:"Ruban matriciel · original", cat:"consommables", sub:"rubans", brand:"Epson", price:12500, old:null, stock:"cmd", isNew:false, icon:"toner",
+   specs:[["Référence","S015632"],["Compatibilité","Epson LX-310"],["Durée","≈ 2 millions de caractères"],["Garantie","Original"]],
+   desc:"Ruban original pour vos factures carbone : lisibilité maximale jusqu’à la dernière copie. Sur commande."},
+  {id:"p46", slug:"toner-brother-tn-2400", name:"Toner Brother TN-2400 Original", attrs:"Toner original · ~3 000 pages", cat:"consommables", sub:"toners-originaux", brand:"Brother", price:39000, old:null, stock:"in", isNew:false, icon:"toner",
+   specs:[["Référence","TN-2400"],["Rendement","≈ 3 000 pages"],["Compatibilité","Brother HL-L2350DW / DCP-L2530"],["Garantie","Original scellé"]],
+   desc:"Rendement élevé pour les lasers Brother : la pièce d’usure la plus rentable de votre bureau."},
+  {id:"p47", slug:"tplink-archer-c6", name:"TP-Link Archer C6 | Routeur WiFi AC1200 Gigabit", attrs:"Routeur · WiFi 5 · 4 antennes", cat:"equipements-reseau", sub:"routeurs", brand:"TP-Link", price:28000, old:33000, stock:"in", isNew:false, icon:"router",
+   specs:[["Norme","WiFi 5 AC1200"],["Ports","4 LAN gigabit + 1 WAN"],["Antennes","4 fixes haute gain"],["Couverture","≈ 120 m²"],["Garantie","12 mois"]],
+   desc:"Le routeur qui couvre boutique et habitation : double bande,stable pour la caisse, la vidéosurveillance et les clients."},
+  {id:"p48", slug:"tplink-eap225", name:"TP-Link Omada EAP225 | Point d’accès plafond AC1350", attrs:"Point d’accès · Pro · PoE", cat:"equipements-reseau", sub:"points-acces", brand:"TP-Link", price:62000, old:null, stock:"in", isNew:false, icon:"router",
+   specs:[["Norme","AC1350 double bande"],["Alimentation","PoE passif / adaptateur"],["Gestion","Omada (multi-AP)"],["Usage","Hôtels, écoles, bureaux"],["Garantie","12 mois"]],
+   desc:"Wi-Fi professionnel au plafond : zéro zone morte sur tout le site, géré depuis une seule interface."},
+  {id:"p49", slug:"tplink-re305", name:"TP-Link RE305 | Répéteur WiFi AC1200", attrs:"Répéteur · WiFi 5 · Mode AP", cat:"equipements-reseau", sub:"repeteurs", brand:"TP-Link", price:17500, old:null, stock:"in", isNew:false, icon:"router",
+   specs:[["Norme","AC1200"],["Modes","Répéteur / Point d’accès"],["Voyant","Placement optimal"],["Garantie","12 mois"]],
+   desc:"Repousse la limite de votre WiFi au fond de la cour ou du 2ᵉ étage en 5 minutes de branchement."},
+  {id:"p50", slug:"tplink-tl-sg108", name:"TP-Link TL-SG108 | Switch 8 ports gigabit", attrs:"Switch · 8 ports · Gigabit", cat:"equipements-reseau", sub:"switches", brand:"TP-Link", price:21000, old:null, stock:"in", isNew:false, icon:"switch",
+   specs:[["Ports","8 × gigabit"],["Boîtier","Métal, non ventilé"],["Montage","Mur / rack 9″"],["Garantie","12 mois"]],
+   desc:"Reliez ordinateurs, imprimante réseau et caméras en gigabit sans configuration : branchez, ça marche."},
+  {id:"p51", slug:"tplink-tl-sg1024", name:"TP-Link TL-SG1024 | Switch 24 ports gigabit rack", attrs:"Switch · 24 ports · Rack 19″", cat:"equipements-reseau", sub:"switches", brand:"TP-Link", price:95000, old:null, stock:"cmd", isNew:true, icon:"switch",
+   specs:[["Ports","24 × gigabit"],["Format","Rack 19″ métallique"],["Usage","Réseau d’école, hôtel, immeuble"],["Garantie","12 mois"]],
+   desc:"Le cœur d’un réseau d’entreprise : 24 ports gigabit en baie, sans bruit ni ventilation. Sur commande."},
+  {id:"p52", slug:"kit-crimpoir-rj45", name:"Kit réseau : crimpoir + testeur + connecteurs RJ45", attrs:"Consommables réseau · Kit pro", cat:"equipements-reseau", sub:"consommables-reseau", brand:"Générique", price:18000, old:null, stock:"in", isNew:false, icon:"accessory",
+   specs:[["Contenu","Crimpoir, testeur, 50 connecteurs, perce-capsules"],["Usage","Fabrication et diagnostic de câbles"],["Garantie","6 mois"]],
+   desc:"Le nécessaire pour câbler et dépanner votre réseau vous-même, avec le testeur qui évite les aller-retours."},
+  {id:"p53", slug:"cable-cat6-305m", name:"Câble réseau Cat6 UTP – Boîte 305 m", attrs:"Consommables réseau · Cuivre 100 %", cat:"equipements-reseau", sub:"consommables-reseau", brand:"Générique", price:68000, old:null, stock:"in", isNew:false, icon:"accessory",
+   specs:[["Catégorie","Cat6 UTP gigabit"],["Longueur","305 m (boîte)"],["Câblage","Cuivre plein, 100 %"],["Usage","Installations durables"]],
+   desc:"Cuivre plein, pas d’acier plaqué : un câblage qui passe les années et les gros débits."},
+  {id:"p54", slug:"apc-bx650m", name:"APC Back-UPS BX650M-IL | Onduleur 650 VA", attrs:"Onduleur · Ligne interactive · 360 W", cat:"onduleurs", sub:"ligne-interactive", brand:"APC", price:52000, old:null, stock:"in", isNew:false, icon:"ups",
+   specs:[["Puissance","650 VA / 360 W"],["Prises","3 transitoire + 2 onduleur"],["Autonomie","≈ 10-15 min (PC + box)"],["Garantie","24 mois"]],
+   desc:"Sauvegardez votre travail et éteignez proprement pendant les coupures : l’assurance-vie de votre ordinateur."},
+  {id:"p55", slug:"apc-bx1100", name:"APC Back-UPS BX1100C | Onduleur 1100 VA", attrs:"Onduleur · Ligne interactive · 660 W", cat:"onduleurs", sub:"ligne-interactive", brand:"APC", price:118000, old:132000, stock:"in", isNew:false, icon:"ups",
+   specs:[["Puissance","1100 VA / 660 W"],["Écran","LCD état batterie"],["Autonomie","≈ 20-30 min bureautique"],["Garantie","24 mois"]],
+   desc:"Pour un poste de travail complet ou une caisse : tient la journée de coupures courtes sans broncher."},
+  {id:"p56", slug:"onduleur-online-3kva", name:"Onduleur On-Line 3 kVA | Double conversion", attrs:"Onduleur · On-Line · 3 kVA", cat:"onduleurs", sub:"on-line", brand:"Mecer", price:480000, old:null, stock:"cmd", isNew:false, icon:"ups",
+   specs:[["Puissance","3000 VA / 2400 W"],["Technologie","Double conversion, zéro coupure"],["Usage","Serveurs, laboratoire, boutique en ligne"],["Garantie","12 mois"]],
+   desc:"Tension parfaite en permanence pour vos serveurs et équipements sensibles : ni coupure, ni micro-coupure. Sur commande."},
+  {id:"p57", slug:"regulateur-mecer-2000va", name:"Régulateur de tension 2000 VA / 1200 W", attrs:"Régulateur · AVR · Compact", cat:"onduleurs", sub:"regulateurs", brand:"Mecer", price:42000, old:null, stock:"in", isNew:false, icon:"ups",
+   specs:[["Puissance","1200 W"],["Fonction","Stabilisation AVR ± corrections"],["Protection","Surcharge, haute tension"],["Garantie","6 mois"]],
+   desc:"Protège réfrigérateurs d’informatique, TV et équipements des variations de tension du réseau."},
+  {id:"p58", slug:"epson-eb-x51", name:"Epson EB-X51 | Vidéoprojecteur XGA 3800 lumens", attrs:"Vidéoprojecteur · 3800 lm · 3LCD", cat:"video-projecteurs", sub:"videoprojecteurs", brand:"Epson", price:545000, old:null, stock:"in", isNew:false, icon:"projector",
+   specs:[["Technologie","3LCD, 3800 lumens"],["Résolution","XGA 1024 × 768"],["Lampe","Eco : jusqu’à 12 000 h"],["Entrées","HDMI ×2, VGA"],["Garantie","12 mois"]],
+   desc:"Couleurs vives et luminosité confortable pour salles de classe, églises et réunions, même le jour."},
+  {id:"p59", slug:"epson-eb-s41", name:"Epson EB-S41 | Vidéoprojecteur SVGA 3200 lumens", attrs:"Vidéoprojecteur · 3200 lm · Budget", cat:"video-projecteurs", sub:"videoprojecteurs", brand:"Epson", price:365000, old:400000, stock:"in", isNew:false, icon:"projector",
+   specs:[["Technologie","3LCD, 3200 lumens"],["Résolution","SVGA"],["Poids","2,5 kg"],["Garantie","12 mois"]],
+   desc:"Le projecteur essentiel à petit prix : simple, léger, prêt pour la salle polyvalente."},
+  {id:"p60", slug:"ecran-projection-tripod-200", name:"Écran de projection sur trépied 200 × 200 cm", attrs:"Écran de projection · Trépied", cat:"video-projecteurs", sub:"ecrans-projection", brand:"Générique", price:85000, old:null, stock:"in", isNew:false, icon:"projector",
+   specs:[["Format","Carré 200 × 200 cm"],["Surface","Matte white gain 1.1"],["Montage","Trépied pliable 2 min"],["Usage","Salles mobiles, évangélisation, formations"],["Garantie","6 mois"]],
+   desc:"Image propre et montable partout en deux minutes : la paire idéale de vos projecteurs itinérants."},
+  {id:"p61", slug:"location-videoprojecteur-jour", name:"Location de vidéoprojecteur (la journée)", attrs:"Location · Avec technicien optionnel", cat:"video-projecteurs", sub:"location-projecteurs", brand:"SED ONG", price:35000, old:null, stock:"in", isNew:false, icon:"projector",
+   specs:[["Durée","La journée (8h – 20h)"],["Inclus","Projecteur 3500+ lumens, câble HDMI 15 m"],["Option","Technicien sur place"],["Zone","Dapaong et environs"]],
+   desc:"Séminaire, assemblée, ciné-conférence ? Louez du matériel testé, livré et installé par l’équipe SED."},
+  {id:"p62", slug:"ssd-kingston-a400-480", name:"SSD Kingston A400 480 Go SATA", attrs:"SSD · 480 Go · SATA III", cat:"stockage", sub:"ssd", brand:"Kingston", price:39000, old:45000, stock:"in", isNew:false, icon:"disk",
+   specs:[["Capacité","480 Go"],["Interface","SATA III 2,5″"],["Lecture","≈ 500 Mo/s"],["Effet","×10 plus rapide qu’un HDD"],["Garantie","36 mois"]],
+   desc:"La meilleure mise à niveau au monde : votre ancien ordinateur reprend une seconde jeunesse en 15 minutes d’installation."},
+  {id:"p63", slug:"ssd-nvme-1to", name:"SSD NVMe PCIe 1 To (Gen3 ×4)", attrs:"SSD · 1 To · NVMe", cat:"stockage", sub:"ssd", brand:"Kingston", price:98000, old:null, stock:"in", isNew:true, icon:"disk",
+   specs:[["Capacité","1 To"],["Interface","PCIe Gen3 ×4 M.2 2280"],["Lecture","≈ 3500 Mo/s"],["Usage","Créateurs, développeurs"],["Garantie","36 mois"]],
+   desc:"Vitesse débridée pour monter vidéo et compiler sans attendre : le vrai réservoir de travail."},
+  {id:"p64", slug:"disque-externe-1to", name:"Disque dur externe 1 To USB 3.0", attrs:"Disque dur · 1 To · USB 3.0", cat:"stockage", sub:"disques-durs", brand:"Samsung", price:52000, old:null, stock:"in", isNew:false, icon:"disk",
+   specs:[["Capacité","1 To"],["Interface","USB 3.0"],["Format","2,5″ de poche, sans alimentation"],["Garantie","12 mois"]],
+   desc:"Sauvegardez vos données précieuses hors de l’ordinateur : la règle d’or contre les pannes et virus."},
+  {id:"p65", slug:"cle-usb-64go", name:"Clé USB SanDisk 64 Go USB 3.0", attrs:"Clé USB · 64 Go", cat:"stockage", sub:"cles-usb", brand:"SanDisk", price:9500, old:null, stock:"in", isNew:false, icon:"usb",
+   specs:[["Capacité","64 Go"],["Interface","USB 3.0"],["Corps","Plastique renforcé"],["Garantie","6 mois"]],
+   desc:"Transportez cours, documents et présentations : la clé indispensable du quotidien."},
+  {id:"p66", slug:"microsd-128go", name:"Carte microSD 128 Go classe 10 + adaptateur", attrs:"Carte mémoire · 128 Go", cat:"stockage", sub:"cartes-memoire", brand:"SanDisk", price:14000, old:null, stock:"in", isNew:false, icon:"usb",
+   specs:[["Capacité","128 Go"],["Classe","10 / U1"],["Inclus","Adaptateur SD"],["Usage","Téléphones, caméras, caméscopes"],["Garantie","6 mois"]],
+   desc:"Pour agrandir la mémoire de vos téléphones et caméras : vitesse stable pour vidéo et photos."},
+  {id:"p67", slug:"windows-11-pro-oem", name:"Licence Windows 11 Pro (installation incluse)", attrs:"Logiciel · Licence OEM · Installation", cat:"logiciels-accessoires", sub:"logiciels", brand:"Microsoft", price:65000, old:null, stock:"in", isNew:false, icon:"software",
+   specs:[["Édition","Windows 11 Pro 64 bits"],["Inclus","Installation + activation + pilotes"],["Extras","Antivirus gratuit conseillé"],["Garantie","Licence à vie"]],
+   desc:"Installation propre par nos techniciens : pilotes à jour, partitions saines, machine prête à travailler."},
+  {id:"p68", slug:"office-2021-hs", name:"Microsoft Office 2021 Home & Student", attrs:"Logiciel · Word/Excel/PowerPoint", cat:"logiciels-accessoires", sub:"logiciels", brand:"Microsoft", price:55000, old:null, stock:"in", isNew:false, icon:"software",
+   specs:[["Applications","Word, Excel, PowerPoint, OneNote"],["Licence","1 PC, à vie"],["Inclus","Installation et activation"],["Garantie","Licence à vie"]],
+   desc:"Les outils de bureau essentiels, installés et activés chez nous : partez du bon pied, sans piraterie."},
+  {id:"p69", slug:"antivirus-1an-1poste", name:"Antivirus premium – 1 an / 1 poste", attrs:"Logiciel · Sécurité 1 an", cat:"logiciels-accessoires", sub:"logiciels", brand:"Générique", price:18000, old:null, stock:"in", isNew:false, icon:"software",
+   specs:[["Durée","12 mois"],["Postes","1"],["Protection","Temps réel + navigation + clé USB"],["Inclus","Installation par nos techniciens"],["Garantie","Activation garantie"]],
+   desc:"Bloquez les virus qui arrivent par clé USB : installation et réglages faits par nos techniciens."},
+  {id:"p70", slug:"sacoche-15-6-renforcee", name:"Sacoche ordinateur 15,6″ renforcée", attrs:"Accessoire · 15,6″ · Anti-choc", cat:"logiciels-accessoires", sub:"accessoires", brand:"Générique", price:14000, old:null, stock:"in", isNew:false, icon:"accessory",
+   specs:[["Taille","Jusqu’à 15,6″"],["Protection","Mousse anti-choc + compartiment documents"],["Étanche","Tissu déperlant"],["Garantie","6 mois"]],
+   desc:"Route poussiéreuse et pluie de saison : votre portable voyage protégé de Dapaong à Lomé."},
+  {id:"p71", slug:"souris-logitech-m185", name:"Souris sans fil Logitech M185", attrs:"Accessoire · Sans fil · Nano-récepteur", cat:"logiciels-accessoires", sub:"accessoires", brand:"Logitech", price:9500, old:12000, stock:"in", isNew:false, icon:"accessory",
+   specs:[["Connexion","2,4 GHz nano-récepteur"],["Autonomie","12 mois (1 pile AA)"],["Garantie","12 mois"]],
+   desc:"La souris fiable au confort éprouvé : plug & play sur tous les ordinateurs."},
+  {id:"p72", slug:"combo-clavier-souris-sansfil", name:"Combo clavier + souris sans fil AZERTY", attrs:"Accessoire · Clavier AZERTY", cat:"logiciels-accessoires", sub:"accessoires", brand:"Logitech", price:22000, old:null, stock:"in", isNew:false, icon:"accessory",
+   specs:[["Clavier","AZERTY complet, touches souples"],["Souris","Sans fil avec molette"],["Récepteur","Nano USB unique"],["Garantie","12 mois"]],
+   desc:"Équipez un poste complet en une fois : touches AZERTY bien marquées et frappe silencieuse."},
+  {id:"p73", slug:"casque-micro-usb-callcenter", name:"Casque micro USB pour centre d’appels", attrs:"Accessoire · USB · Confort long port", cat:"logiciels-accessoires", sub:"accessoires", brand:"Logitech", price:15500, old:null, stock:"in", isNew:false, icon:"accessory",
+   specs:[["Connexion","USB"],["Micro","Pivotant anti-bruit"],["Coussinets","Remplaçables"],["Usage","Call center, cours en ligne, WhatsApp"],["Garantie","6 mois"]],
+   desc:"Voix claire des deux côtés : les appels téléphoniques et visioconférences deviennent confortables."},
+  {id:"p74", slug:"formation-bureautique-10j", name:"Formation bureautique SED ONG (10 jours)", attrs:"Formation · Word/Excel/Email · Certificat", cat:"logiciels-accessoires", sub:"formations", brand:"SED ONG", price:45000, old:null, stock:"in", isNew:false, icon:"formation",
+   specs:[["Durée","10 jours (2h/jour)"],["Contenu","Windows, Word, Excel, courrier électronique"],["Lieu","Centre SED ONG, Dapaong"],["Délivrable","Attestation de fin de formation"]],
+   desc:"Devenez autonome sur ordinateur : nos formateurs accompagnent débutants et professionnels, effectifs réduits."},
+  {id:"p75", slug:"formation-maintenance-1mois", name:"Formation maintenance informatique (1 mois)", attrs:"Formation · Dépannage & assemblage · Certificat", cat:"logiciels-accessoires", sub:"formations", brand:"SED ONG", price:90000, old:100000, stock:"in", isNew:true, icon:"formation",
+   specs:[["Durée","4 semaines (théorie + pratique)"],["Contenu","Diagnostic, assemblage, Windows, réseaux, soudure"],["Lieu","Centre SED ONG, Dapaong"],["Délivrable","Attestation + projet pratique"]],
+   desc:"Un métier en un mois : diagnostiquez, réparez et assemblez des ordinateurs avec nos techniciens certifiés."}
+];
+
+const BRANDS = ["HP","Dell","Lenovo","Asus","Acer","Apple","Epson","Canon","Brother","Samsung","LG","TP-Link","APC","Kingston","SanDisk","Microsoft","Logitech","Mecer","SED ONG","Générique"];
+
+const BLOG = [
+  {id:"b1", cat:"Promotions", emoji:"🖨️", date:"2026-12-01", title:"Promotions de décembre sur les imprimantes EcoTank",
+   excerpt:"Jusqu’à la fin du mois, les EcoTank L3250, L5290 et L121 bénéficient de remises directes en boutique et en ligne. Encres offertes pour tout achat d’une imprimante + pack de bouteilles.",
+   body:["La fin d’année est la saison des impressions : bulletins scolaires, programmes de cérémonies, factures de clôture. C’est pourquoi la Boutique SED ONG consacre ses promotions de décembre à la gamme EcoTank, dont le coût par page est le plus bas du marché togolais.",
+   "Concrètement : l’EcoTank L3250 passe de 255 000 à 235 000 CFA, la L5290 reste à 305 000 CFA avec un jeu d’encres offert, et la L121 d’impression simple reste sous la barre des 170 000 CFA. Ces prix s’entendent hors livraison, garantie 12 mois incluse.",
+   "Pour les écoles et centres de formation, notre espace professionnel propose des quotations groupées imprimante + consommables + formation d’utilisation. Demandez votre devis depuis la page Espace Pro : notre équipe répond en 48 heures ouvrées.",
+   "Stock limité en boutique de Dapaong ; les commandes en ligne prioritaires sont préparées le jour même. Passez à la boutique ou commandez via WhatsApp au +228 92 43 92 65."]},
+  {id:"b2", cat:"Nouveautés", emoji:"💻", date:"2026-11-24", title:"Nouvelle arrivée : HP ProBook 450 G9 en stock à Dapaong",
+   excerpt:"Le HP ProBook 450 G9 (Core i7 12ᵉ gén, 16 Go, SSD 512 Go) vient d’arriver en boutique. Grand écran 15,6″, garantie 12 mois : le poste mobile complet pour les gérants et consultants.",
+   body:["La Boutique SED ONG renforce son rayon ordinateurs portables avec l’arrivée du HP ProBook 450 G9 en configuration Core i7 de 12ᵉ génération, 16 Go de mémoire et SSD NVMe de 512 Go.",
+   "Ce modèle cible en priorité les gérants de boutiques, comptables et consultants qui manipulent de gros tableaux et plusieurs applications à la fois. L’écran 15,6″ Full HD offre un vrai confort de lecture pour les devis et rapports.",
+   "Comme tout le matériel neuf vendu en boutique, il est couvert par 12 mois de garantie avec prise en charge en atelier à Dapaong : diagnostic gratuit, remplacement des pièces défectueuses selon les conditions constructeur.",
+   "L’appareil est visible et testable en boutique. Il est également disponible en livraison à Dapaong en 1 à 3 heures, et vers Lomé sous 24 à 48 heures."]},
+  {id:"b3", cat:"Formations", emoji:"🎓", date:"2026-11-15", title:"SED ONG ouvre les inscriptions de ses formations bureautique et maintenance",
+   excerpt:"Deux parcours démarrent au centre de Dapaong : bureautique (10 jours) et maintenance informatique (1 mois, théorie + pratique). Effectifs réduits, attestation délivrée à la fin.",
+   body:["Le centre de formation professionnelle de la SED ONG ouvre ses nouvelles sessions : bureautique sur 10 jours et maintenance informatique sur 1 mois, encadrées par les techniciens de l’atelier de la boutique.",
+   "La formation bureautique couvre Windows, Word, Excel et le courrier électronique, avec un objectif simple : rendre chaque participant autonome pour produire des documents, gérer un petit budget sur tableur et communiquer par mail.",
+   "La formation maintenance va plus loin : diagnostic de pannes, assemblage, installation de Windows, réseaux de base et soudure. Elle se termine par un projet pratique réalisé sur le matériel de l’atelier, et chaque participant repart avec une attestation.",
+   "Les inscriptions se font directement en boutique ou via la fiche produit dédiée dans la catégorie Formations. Les frais couvrent la formation complète ; des facilités de paiement sont possibles pour les groupes."]},
+  {id:"b4", cat:"Conseils", emoji:"🔋", date:"2026-11-08", title:"Bien choisir son onduleur avant la saison des coupures",
+   excerpt:"650 VA, 1100 VA ou On-Line 3 kVA ? Le bon choix dépend de ce que vous branchez derrière. Guide simple pour dimensionner, brancher et entretenir votre onduleur.",
+   body:["Chaque saison sèche, les coupures reviennent et mettent vos équipements à l’épreuve. L’onduleur est la réponse : il fournit une autonomie de secours et protège contre les micro-coupures qui abîment les alimentations.",
+   "Règle simple : additionnez la puissance de ce que vous branchez. Un ordinateur de bureau + écran + box internet consomment environ 150 à 250 W : un 650 VA suffit pour sauvegarder et éteindre proprement. Pour tenir plus longtemps, visez le 1100 VA.",
+   "Pour les serveurs, la boutique en ligne et les équipements médicaux, choisissez un On-Line (double conversion) : la tension reste parfaitement stable, sans aucune coupure perceptible. C’est le modèle 3 kVA disponible sur commande.",
+   "Dernier conseil : ne branchez jamais imprimante laser ou climatiseur sur un onduleur — leurs pics de démarrage dépassent sa capacité. En cas de doute, passez à la boutique : nos techniciens dimensionnent gratuitement votre besoin."]},
+  {id:"b5", cat:"Conseils", emoji:"🧰", date:"2026-10-30", title:"Comment entretenir votre imprimante EcoTank (et durer des années)",
+   excerpt:"Encres originales, impressions hebdomadaires, cartouche d’entretien changée à temps : trois réflexes simples qui évitent 90 % des pannes de têtes d’impression.",
+   body:["Les EcoTank sont économiques, mais elles demandent trois réflexes d’entretien simples que nos techniciens rappellent après chaque réparation.",
+   "Premier réflexe : n’utilisez que des encres originales Epson référencées 103 ou 104. Les encres de qualité douteuse bouchent les têtes et font perdre la garantie. La bouteille reste d’ailleurs plus rentable même en original.",
+   "Deuxième réflexe : imprimez au moins une page couleur par semaine. Une imprimante qui dort voit ses buses sécher. Si vous partez plusieurs semaines, lancez un nettoyage de tête avant de reprendre.",
+   "Troisième réflexe : remplacez la cartouche d’entretien (box d’encre) dès que le voyant le demande. C’est une pièce à quelques milliers de francs qui protège un mécanisme coûteux. Le kit est disponible en boutique, et notre atelier prend en charge les pannes persistantes."]},
+  {id:"b6", cat:"Entreprise", emoji:"🤝", date:"2026-10-21", title:"L’espace professionnel SED : équiper écoles, PME et projets",
+   excerpt:"Achats groupés, devis en 48 h, factures officielles, livraison et installation sur site : la Boutique SED ONG accompagne les organisations dans leurs équipements informatiques.",
+   body:["Équiper une école de 20 postes, une ONG de projet ou une PME ne se fait pas au coup par coup. L’espace professionnel de la Boutique SED ONG est pensé pour ces achats structurés.",
+   "Nos services pro : devis détaillé en 48 heures ouvrées, prix dégressifs selon les volumes, factures officielles pour les bailleurs, calendrier de livraison adapté et installation sur site par nos techniciens.",
+   "Nous assurons aussi le suivi : garantie gérée en atelier local, contrats d’entretien annuels et fourniture continue des consommables (toners, encres, tambours) au bon moment, avant la panne.",
+   "Basculez votre compte en mode Professionnel en haut du site, ou déposez directement votre demande depuis la page Espace Pro. Une référence de votre projet suffit pour démarrer l’étude."]}
+];
+
+const SEED_REVIEWS = [
+  {prod:"p1", user:"Kossi A.", stars:5, date:"2026-11-20", text:"Machine rapide et propre, bien emballée. Le technicien m’a même installé Office avant la livraison."},
+  {prod:"p26", user:"Ama T.", stars:5, date:"2026-11-12", text:"L’EcoTank imprime énormément pour presque rien en encre. Parfaite pour notre école."},
+  {prod:"p62", user:"Yao B.", stars:4, date:"2026-10-30", text:"Mon vieux bureau a retrouvé une seconde jeunesse. Installation faite en boutique en 20 minutes."},
+  {prod:"p54", user:"Firmin K.", stars:5, date:"2026-11-02", text:"Tient le PC et la box pendant les coupures. Service après-vente sérieux à Dapaong."},
+  {prod:"p47", user:"Sylvie D.", stars:4, date:"2026-10-25", text:"Le WiFi couvre maintenant toute la boutique et la cour. Configuration expliquée clairement."},
+  {prod:"p74", user:"Nadège P.", stars:5, date:"2026-11-18", text:"Formation très concrète, effectif réduit, formateur patient. Je rédige mes documents seule maintenant."},
+  {prod:"p38", user:"Jean M.", stars:5, date:"2026-10-15", text:"Toner original scellé, imprimante nette. Je n’achète plus ailleurs."},
+  {prod:"p28", user:"Père Bernabé", stars:5, date:"2026-11-05", text:"Laser rapide pour les milliers de pages de la paroisse. Livraison à l’heure."}
+];
+
+const PAGES = {
+  "cgv": {title:"Conditions Générales de Vente", emoji:"📜", html:[
+    "Les présentes conditions régissent les ventes conclues sur la boutique en ligne de la SED ONG et en boutique physique à Dapaong. Toute commande implique l’acceptation pleine et entière de ces conditions.",
+    "Les prix sont indiqués en francs CFA toutes taxes comprises, hors frais de livraison. La livraison est offerte à Dapaong pour toute commande d’un montant supérieur ou égal à 200 000 CFA. Pour les autres localités, les frais sont confirmés avant expédition.",
+    "Le paiement peut être effectué par Mobile Money (T-Money, Flooz), par carte bancaire au comptoir, par virement bancaire, ou à la livraison à Dapaong pour les montants inférieurs à 500 000 CFA.",
+    "Le matériel neuf est couvert par une garantie constructeur de 6 à 12 mois selon les produits, gérée par l’atelier SED ONG. La garantie exclut les dommages liés à la surtension, à l’eau, à une chute ou à une ouverture non autorisée.",
+    "Les produits disponibles sur commande sont approvisionnés sous 7 à 10 jours ouvrés après confirmation. En cas d’indisponibilité prolongée, le client est informé et remboursé intégralement sur simple demande.",
+    "Conformément à la réglementation en vigueur, les ventes entre professionnels et la fourniture de services de formation suivent des modalités précisées dans le devis correspondant."]},
+  "confidentialite": {title:"Politique de confidentialité", emoji:"🔒", html:[
+    "La SED ONG collecte uniquement les données nécessaires au traitement de vos commandes : nom, coordonnées de livraison et de contact, historique d’achat. Aucune donnée n’est vendue ni cédée à des tiers.",
+    "Les identifiants de compte sont stockés de manière sécurisée. Vous pouvez demander à tout moment la consultation, la correction ou la suppression de vos données en écrivant à ongsedtogo@gmail.com.",
+    "Les messages envoyés via les formulaires (contact, devis professionnel, avis produits) sont conservés pour le suivi de la relation client et la qualité de service.",
+    "Les paiements Mobile Money et carte bancaire sont traités par les opérateurs agréés ; la boutique ne stocke aucun code secret ni numéro complet de carte."]},
+  "livraison": {title:"Livraison & retours", emoji:"🚚", html:[
+    "Dapaong et environs : livraison en 1 à 3 heures par notre équipe, gratuite dès 200 000 CFA d’achat.",
+    "Lomé et grandes villes : expédition sous 24 à 48 heures via nos partenaires de transport, frais confirmés avant expédition selon le poids et la destination.",
+    "Produits sur commande : délai d’approvisionnement de 7 à 10 jours ouvrés, communiqué avant validation de la commande.",
+    "Retours : tout produit défectueux à réception est échangé ou remboursé sous 7 jours, dans son emballage d’origine. Le matériel sous garantie est pris en charge par l’atelier SED ONG, diagnostic gratuit.",
+    "Les licences logicielles installées et les formations ne sont pas échangeables après activation ou démarrage de la session."]},
+  "faq": {title:"Foire aux questions", emoji:"❓", faq:[
+    ["Livrez-vous en dehors de Dapaong ?","Oui : Lomé et les grandes villes sous 24 à 48 heures, et l’ensemble du Togo via nos partenaires transport. Les frais vous sont confirmés avant expédition."],
+    ["Puis-je payer à la livraison ?","Oui, à Dapaong, pour les commandes inférieures à 500 000 CFA. Au-delà, ou pour les autres villes, nous acceptons T-Money, Flooz, virement bancaire et carte au comptoir."],
+    ["Que signifie « Sur commande » ?","Ces articles ne sont pas stockés en boutique mais approvisionnés auprès de nos fournisseurs en 7 à 10 jours ouvrés. Vous validez le prix avant commande ferme."],
+    ["Comment suivre ma commande ?","Rendez-vous sur la page Suivre Ma Commande : saisissez votre numéro de commande (ex. SED-2026-0001) et l’email utilisé à l’achat pour afficher le statut détaillé."],
+    ["La garantie est-elle gérée localement ?","Oui, par notre atelier de Dapaong : diagnostic gratuit, pièces changées selon les conditions constructeur, sans envoi à l’étranger."],
+    ["Faites-vous des prix pour les écoles et ONG ?","Oui. Basculez en mode Professionnel et déposez une demande de devis depuis l’Espace Pro : réponse sous 48 heures ouvrées avec facture officielle."]]}
+};
+</script>
+<script>
+/* =====================================================
+   NOYAU — état, utilitaires, chrome (header/nav/footer), routeur
+   ===================================================== */
+const store = {
+  get(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ localStorage.removeItem(k); }
+};
+let cart = store.get("sed_cart", []);
+let wishlist = store.get("sed_wishlist", []);
+let orders = store.get("sed_orders", []);
+let user = store.get("sed_user", null);
+let reviews = store.get("sed_reviews", []);
+let coupon = store.get("sed_coupon", null);
+let profile = store.get("sed_profile", "public");
+let theme = store.get("sed_theme", "light");
+
+/* ---------- utilitaires ---------- */
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " CFA";
+const findProd = ref => PRODUCTS.find(p => p.id === ref || p.slug === ref);
+const catBySlug = s => CATS.find(c => c.slug === s);
+const subName = (catSlug, subSlug) => { const c = catBySlug(catSlug); if(!c || !subSlug) return ""; const s = c.subs.find(x => x.slug === subSlug); return s ? s.name : ""; };
+const discPct = p => p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+const starsHtml = n => { let h = ""; for(let i = 1; i <= 5; i++) h += i <= n ? "★" : "☆"; return h; };
+const avgStars = pid => { const rs = allReviews(pid); if(!rs.length) return 0; return Math.round(rs.reduce((a,r)=>a+r.stars,0)/rs.length); };
+const allReviews = pid => SEED_REVIEWS.filter(r => r.prod === pid).concat(reviews.filter(r => r.prod === pid));
+const dateFr = d => { try{ return new Date(d).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}); }catch(e){ return d; } };
+
+const GRAD = {
+  "ordinateurs-portables":["#1e4d86","#2f79c4"], "ordinateurs-bureau":["#12405e","#1f6fb2"],
+  "ecrans-moniteurs":["#0f3a5e","#1c7bb8"], "imprimantes":["#5e1a12","#b4391f"],
+  "scanners":["#4a3a10","#a67c1a"], "consommables":["#4a1420","#a03252"],
+  "equipements-reseau":["#0e3a33","#1f9d6f"], "onduleurs":["#33220a","#8a641c"],
+  "video-projecteurs":["#2b1a4e","#5f43b8"], "stockage":["#14324e","#3a6ea8"],
+  "logiciels-accessoires":["#0f2a3f","#2a7a8c"]
+};
+const gradOf = slug => { const g = GRAD[slug] || ["#1e4d86","#2f79c4"]; return "background:linear-gradient(135deg," + g[0] + "," + g[1] + ")"; };
+const thumbHtml = (p, cls) => '<div class="' + (cls || "thumb") + '" style="' + gradOf(p.cat) + ';color:#fff">' + (ICONS[p.icon] || ICONS.accessory) + "</div>";
+const thumbMini = (p, size) => '<span class="thumb-mini" style="' + gradOf(p.cat) + ';color:#fff;width:' + (size||52) + 'px;height:' + (size||52) + 'px;display:inline-grid;place-items:center">' + (ICONS[p.icon] || ICONS.accessory) + "</span>";
+
+/* ---------- état panier / favoris ---------- */
+const cartCount = () => cart.reduce((a, l) => a + l.qty, 0);
+const cartSubtotal = () => cart.reduce((a, l) => { const p = findProd(l.id); return p ? a + p.price * l.qty : a; }, 0);
+const discountAmt = () => coupon ? Math.round(cartSubtotal() * coupon.rate) : 0;
+function saveCart(){ store.set("sed_cart", cart); updateCartUI(); }
+function addToCart(id, qty){
+  const p = findProd(id); if(!p) return;
+  qty = qty || 1;
+  const l = cart.find(x => x.id === id);
+  if(l) l.qty += qty; else cart.push({id, qty});
+  saveCart(); toast("🛒 " + p.name.slice(0, 40) + "... ajouté au panier");
+}
+function setQty(id, q){ const l = cart.find(x => x.id === id); if(!l) return; l.qty = Math.max(1, Math.min(99, q)); saveCart(); route(); }
+function removeFromCart(id){ cart = cart.filter(x => x.id !== id); saveCart(); route(); }
+function toggleWish(id){
+  const i = wishlist.indexOf(id);
+  if(i >= 0) wishlist.splice(i, 1); else wishlist.push(id);
+  store.set("sed_wishlist", wishlist); updateCartUI();
+  toast(i >= 0 ? "Retiré des favoris" : "❤️ Ajouté aux favoris");
+  if(location.hash.startsWith("#/favoris")) route();
+}
+function updateCartUI(){
+  const c = document.getElementById("cartCount"), t = document.getElementById("cartTotal"), w = document.getElementById("wishCount");
+  if(c) c.textContent = cartCount();
+  if(t) t.textContent = fmt(cartSubtotal());
+  if(w){ w.textContent = wishlist.length; w.classList.toggle("hide", wishlist.length === 0); }
+}
+
+/* ---------- toasts & modal ---------- */
+function toast(msg, err){
+  const z = document.getElementById("toastZone");
+  const d = document.createElement("div");
+  d.className = "toast" + (err ? " err" : "");
+  d.innerHTML = msg;
+  z.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; d.style.transition = "opacity .4s"; setTimeout(() => d.remove(), 420); }, 2600);
+}
+function openModal(html){ document.getElementById("modalBox").innerHTML = '<button class="x" onclick="closeModal()" aria-label="Fermer">✕</button>' + html; document.getElementById("modalBg").classList.add("show"); }
+function closeModal(){ document.getElementById("modalBg").classList.remove("show"); }
+document.getElementById("modalBg").addEventListener("click", e => { if(e.target === e.currentTarget) closeModal(); });
+
+/* ---------- chrome : nav / mega menu ---------- */
+function renderNav(){
+  const icons = { "ordinateurs-portables":"💻", "ordinateurs-bureau":"🖥️", "ecrans-moniteurs":"📺", "imprimantes":"🖨️", "scanners":"📄", "consommables":"🧴", "equipements-reseau":"📡", "onduleurs":"🔋", "video-projecteurs":"📽️", "stockage":"💾", "logiciels-accessoires":"🛠️" };
+  let h = '<div class="nav-in" id="navIn">';
+  h += '<a class="nav-link" href="#/boutique">🏠 Accueil Boutique</a>';
+  CATS.forEach(c => {
+    h += '<div class="nav-item"><a class="nav-link" href="#/categorie/' + c.slug + '">' + (icons[c.slug] || "▪") + " " + esc(c.name) + (c.subs.length ? " ▾" : "") + "</a>";
+    if(c.subs.length){
+      h += '<div class="mega' + (c.subs.length >= 5 ? " wide" : "") + '"><div class="mhead">' + esc(c.name) + " — toutes les sous-catégories</div>";
+      c.subs.forEach(s => { h += '<a href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; });
+      h += '<div class="mega-promo">💡 <b>Besoin d’un conseil ?</b> Nos techniciens répondent au ' + esc(CONFIG.phone) + " ou via WhatsApp.</div></div>";
+    }
+    h += "</div>";
+  });
+  h += '<div class="nav-item"><a class="nav-link" href="#/boutique?filtre=promo" style="color:#ffb3ad">🔥 En promo</a></div>';
+  h += '<div class="nav-item"><a class="nav-link" href="#/espace-pro">💼 Espace Pro</a></div>';
+  h += '<div class="nav-item"><a class="nav-link" href="#/blog">📰 Blog</a></div>';
+  h += "</div>";
+  document.getElementById("mainNav").innerHTML = h;
+}
+
+/* ---------- chrome : drawer mobile ---------- */
+function renderDrawer(){
+  let h = "";
+  h += '<a class="dlink" href="#/boutique">🏠 Boutique</a>';
+  CATS.forEach(c => {
+    h += '<a class="dlink" href="#/categorie/' + c.slug + '">' + esc(c.name) + "</a>";
+    if(c.subs.length){ h += '<div class="dsub">'; c.subs.forEach(s => { h += '<a href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; }); h += "</div>"; }
+  });
+  h += '<a class="dlink" href="#/boutique?filtre=promo">🔥 En promo</a>';
+  h += '<a class="dlink" href="#/espace-pro">💼 Espace Pro</a>';
+  h += '<a class="dlink" href="#/suivi">📦 Suivre ma commande</a>';
+  h += '<a class="dlink" href="#/compte">👤 Mon compte</a>';
+  h += '<a class="dlink" href="#/a-propos">ℹ️ À propos de SED ONG</a>';
+  h += '<a class="dlink" href="#/contact">📞 Contact</a>';
+  document.getElementById("drawerContent").innerHTML = h;
+}
+
+/* ---------- chrome : footer ---------- */
+function renderFooter(){
+  let catsCol = "";
+  CATS.slice(0, 7).forEach(c => { catsCol += '<li><a href="#/categorie/' + c.slug + '">' + esc(c.name) + "</a></li>"; });
+  const h = '<div class="f-grid">'
+    + '<div class="f-about"><h4>Boutique SED ONG</h4>'
+    + '<p>La boutique en ligne de la SED ONG : matériel informatique neuf, imprimantes, consommables, réseau et formations, au service de la solidarité et du développement local au Togo.</p>'
+    + '<div class="socials"><a href="#" title="Facebook" aria-label="Facebook">f</a><a href="#" title="X" aria-label="X">𝕏</a><a href="https://wa.me/' + CONFIG.whatsapp + '" title="WhatsApp" aria-label="WhatsApp">🟢</a><a href="#" title="LinkedIn" aria-label="LinkedIn">in</a><a href="#/blog" title="Blog" aria-label="Blog">📰</a></div></div>'
+    + '<div><h4>Accès rapide</h4><ul>' + catsCol + "</ul></div>"
+    + '<div><h4>Plus d’accès</h4><ul>'
+    + '<li><a href="#/compte">Mon Compte</a></li><li><a href="#/suivi">Suivre ma Commande</a></li>'
+    + '<li><a href="#/espace-pro">Espace Professionnel</a></li><li><a href="#/blog">Blog / Actualités</a></li>'
+    + '<li><a href="#/favoris">Mes favoris</a></li><li><a href="#/page/faq">FAQ</a></li></ul></div>'
+    + '<div><h4>Service client</h4><ul class="f-contact">'
+    + '<li><span class="ic">📞</span><span>24/7 — ' + esc(CONFIG.phone) + "<br>" + esc(CONFIG.phone2) + "</span></li>"
+    + '<li><span class="ic">📍</span><span>' + esc(CONFIG.address) + "</span></li>"
+    + '<li><span class="ic">✉️</span><span>' + esc(CONFIG.email) + "</span></li>"
+    + '<li><span class="ic">🕗</span><span>' + esc(CONFIG.hours) + "</span></li>"
+    + '<li><span class="ic">⏱️</span><span>Livraison : ' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></li></ul>"
+    + '<h4 style="margin-top:16px">Newsletter</h4><form id="newsForm"><div style="display:flex;gap:0"><input type="email" required placeholder="Votre email" aria-label="Email newsletter"><button class="btn btn-primary" type="submit">OK</button></div></form></div>'
+    + "</div>"
+    + '<div class="f-bottom"><div class="f-bottom-in"><span>© 2022–2026 Boutique SED ONG — Tous droits réservés.</span>'
+    + '<span style="display:flex;gap:14px;flex-wrap:wrap"><a href="#/page/cgv">CGV</a><a href="#/page/confidentialite">Confidentialité</a><a href="#/page/livraison">Livraison & retours</a></span>'
+    + '<div class="paybadges"><b class="small">Nous acceptons :</b> <span>T-Money</span><span>Flooz</span><span>VISA</span><span>Mastercard</span><span>À la livraison</span></div></div></div>';
+  document.getElementById("siteFooter").innerHTML = h;
+  const nf = document.getElementById("newsForm");
+  if(nf) nf.addEventListener("submit", e => { e.preventDefault(); toast("📩 Merci ! Vous êtes abonné(e) aux nouveautés SED."); nf.reset(); });
+}
+
+/* ---------- recherche ---------- */
+function initSearch(){
+  const sel = document.getElementById("searchCat"), inp = document.getElementById("searchInput"), box = document.getElementById("suggestBox");
+  CATS.forEach(c => { const o = document.createElement("option"); o.value = c.slug; o.textContent = c.name; sel.appendChild(o); });
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim().toLowerCase();
+    if(q.length < 2){ box.classList.add("hide"); return; }
+    const res = PRODUCTS.filter(p => (p.name + " " + p.brand + " " + p.attrs).toLowerCase().includes(q)).slice(0, 6);
+    if(!res.length){ box.innerHTML = '<a href="#">Aucun article ne correspond à « ' + esc(inp.value) + ' »</a>'; box.classList.remove("hide"); return; }
+    box.innerHTML = res.map(p => '<a href="#/produit/' + p.slug + '">' + thumbMini(p, 38) + '<span style="flex:1">' + esc(p.name) + '<br><b class="small" style="color:var(--primary)">' + fmt(p.price) + "</b></span></a>").join("");
+    box.classList.remove("hide");
+  });
+  inp.addEventListener("blur", () => setTimeout(() => box.classList.add("hide"), 180));
+  document.getElementById("searchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const q = inp.value.trim();
+    if(!q) return;
+    location.hash = "#/boutique?q=" + encodeURIComponent(q) + (sel.value ? "&cat=" + sel.value : "");
+    box.classList.add("hide");
+  });
+}
+
+/* ---------- thème / profil / flottants ---------- */
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+}
+function applyProfile(){
+  document.documentElement.setAttribute("data-profile", profile);
+  document.querySelectorAll("#profileSwitch button").forEach(b => b.classList.toggle("active", b.dataset.profile === profile));
+}
+function initChrome(){
+  document.querySelectorAll("#profileSwitch button").forEach(b => b.addEventListener("click", () => {
+    profile = b.dataset.profile; store.set("sed_profile", profile); applyProfile();
+    toast(profile === "pro" ? "💼 Mode Professionnel : tarifs et devis dédiés" : "🏠 Mode Grand Public");
+    route();
+  }));
+  document.getElementById("themeBtn").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; store.set("sed_theme", theme); applyTheme(); });
+  document.getElementById("toTopBtn").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+  window.addEventListener("scroll", () => { document.getElementById("toTopBtn").style.display = window.scrollY > 500 ? "grid" : "none"; });
+  const bg = document.getElementById("drawerBg"), dr = document.getElementById("drawer");
+  const close = () => { bg.classList.remove("show"); dr.classList.remove("open"); };
+  document.getElementById("burgerBtn").addEventListener("click", () => { bg.classList.add("show"); dr.classList.add("open"); });
+  document.getElementById("drawerClose").addEventListener("click", close);
+  bg.addEventListener("click", close);
+  document.getElementById("accountIcon").addEventListener("click", () => {});
+}
+
+/* ---------- moteur de grille boutique / catégorie ---------- */
+function productCard(p, list){
+  const d = discPct(p), wl = wishlist.includes(p.id);
+  const stockBadge = p.stock === "cmd" ? '<span class="badge cmd">Sur commande</span>' : "";
+  if(list){
+    return '<div class="pcard list-row"><div class="badges">' + (d ? '<span class="badge disc">-' + d + "%</span>" : "") + (p.isNew ? '<span class="badge new">NEW</span>' : "") + stockBadge + "</div>"
+      + thumbHtml(p) + '<div class="info"><div class="attrs">' + esc(p.attrs) + "</div><h3>" + linkProd(p) + "</h3>"
+      + '<div class="small muted" style="margin-top:6px">' + esc(p.desc.slice(0, 130)) + "…</div></div>"
+      + '<div class="pfoot"><div><div class="price' + (d ? " red" : "") + '">' + fmt(p.price) + (d ? ' <span class="old-price">' + fmt(p.old) + "</span>" : "") + "</div>"
+      + '<div class="small muted">' + esc(p.brand) + "</div></div>"
+      + '<div style="display:flex;gap:8px"><button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">🛒</button>'
+      + '<a class="btn btn-sm btn-ghost" href="#/produit/' + p.slug + '">Détails</a></div></div></div>';
+  }
+  return '<div class="pcard"><div class="badges">' + (d ? '<span class="badge disc">-' + d + "%</span>" : "") + (p.isNew ? '<span class="badge new">NEW</span>' : "") + stockBadge + "</div>"
+    + '<button class="wl-btn' + (wl ? " on" : "") + '" onclick="toggleWish(\'' + p.id + '\')" title="Favoris">' + (wl ? "❤️" : "🤍") + "</button>"
+    + '<a href="#/produit/' + p.slug + '" style="display:block">' + thumbHtml(p) + "</a>"
+    + '<div class="attrs">' + esc(p.attrs) + "</div>"
+    + "<h3>" + linkProd(p) + "</h3>"
+    + '<div class="pfoot"><div class="price' + (d ? " red" : "") + '">' + fmt(p.price) + (d ? ' <span class="old-price">' + fmt(p.old) + "</span>" : "") + "</div>"
+    + '<button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">🛒</button></div></div>';
+}
+const linkProd = p => '<a href="#/produit/' + p.slug + '">' + esc(p.name) + "</a>";
+
+function sortProducts(arr, tri){
+  const a = arr.slice();
+  if(tri === "prix-croissant") a.sort((x, y) => x.price - y.price);
+  else if(tri === "prix-decroissant") a.sort((x, y) => y.price - x.price);
+  else if(tri === "nom") a.sort((x, y) => x.name.localeCompare(y.name, "fr"));
+  else if(tri === "promo") a.sort((x, y) => discPct(y) - discPct(x));
+  else a.sort((x, y) => (y.isNew ? 1 : 0) - (x.isNew ? 1 : 0) || PRODUCTS.indexOf(y) - PRODUCTS.indexOf(x));
+  return a;
+}
+</script>
+<script>
+/* =====================================================
+   PAGES A — accueil, boutique, catégorie, fiche produit
+   ===================================================== */
+let flashTimer = null;
+
+function pageband(title, crumb){
+  return '<section class="pageband"><div class="container"><h1>' + title + '</h1><div class="crumb">' + crumb + "</div></div></section>";
+}
+const crumbHtml = parts => parts.map((p, i) => i < parts.length - 1 ? '<a href="' + p.href + '">' + esc(p.t) + "</a>" : "<span>" + esc(p.t) + "</span>").join('<span class="muted">›</span>');
+
+/* ---------- section 3 widgets (Discount / Vendus / Deals) ---------- */
+function widgetsRow(){
+  const discounted = PRODUCTS.filter(p => p.old).slice(0, 5);
+  const best = PRODUCTS.filter(p => !p.old && p.stock === "in").slice(0, 5);
+  const deals = PRODUCTS.filter(p => discPct(p) >= 10).slice(0, 5);
+  const wcol = (title, list, ic) => '<div class="side-box"><h4>' + ic + " " + title + '</h4><div class="in">'
+    + list.map(p => '<a href="#/produit/' + p.slug + '" style="display:flex;gap:10px;align-items:center">' + thumbMini(p, 44)
+      + '<span style="flex:1;min-width:0"><span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + "</span>"
+      + '<b class="price' + (p.old ? " red" : "") + '" style="font-size:13px">' + fmt(p.price) + (p.old ? ' <s class="old-price">' + fmt(p.old) + "</s>" : "") + "</b></span></a>").join("")
+    + '<a href="#/boutique" class="btn btn-sm btn-ghost" style="margin-top:8px">Voir tout →</a></div></div>';
+  return '<div class="grid-products" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">' + wcol("Produits Discount", discounted, "🏷️") + wcol("Les plus vendus ce mois", best, "🏆") + wcol("Deals de la semaine", deals, "⚡") + "</div>";
+}
+
+function carousel(id, title, list){
+  return '<div class="container" style="margin-top:34px"><h2 class="section-title">{ ' + esc(title) + " }</h2>"
+    + '<div class="carousel"><div class="car-nav"><button onclick="carScroll(\'' + id + '\',-1)" aria-label="Précédent">←</button><button onclick="carScroll(\'' + id + '\',1)" aria-label="Suivant">→</button></div>'
+    + '<div class="car-track" id="' + id + '">' + list.map(p => productCard(p)).join("") + "</div></div></div>";
+}
+function carScroll(id, dir){ const t = document.getElementById(id); if(t) t.scrollBy({left: dir * 480, behavior:"smooth"}); }
+
+function newsletterBand(){
+  return '<div class="container"><div class="newsletter"><span class="ic">✈️</span><div><h3>Recevez nos articles en stock en avant-première</h3><p>Nouveautés, promotions et conseils techniques de nos techniciens, une fois par semaine.</p></div>'
+    + '<form id="newsForm2"><input type="email" required placeholder="Votre adresse email" aria-label="Email"><button type="submit">S’inscrire</button></form></div></div>';
+}
+
+/* ================= ACCUEIL ================= */
+function renderHome(){
+  const slides = [
+    {cls:"s1", t:"Équipez-vous avec la Boutique SED ONG", p:"Ordinateurs, imprimantes, réseau et consommables — matériel neuf certifié, prix CFA honnêtes, service après-vente local à Dapaong.", cta:'<a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/espace-pro">Espace Pro</a>'},
+    {cls:"s2", t:"Promotions de décembre : imprimantes EcoTank", p:"Le coût par page le plus bas du marché. Encres offertes pour tout achat d’imprimante + pack de bouteilles, jusqu’à la fin du mois.", cta:'<a class="btn btn-primary" href="#/categorie/imprimantes">Voir les imprimantes</a><a class="btn btn-ghost" href="#/blog/b1">En savoir plus</a>'},
+    {cls:"s3", t:"Formations SED ONG : bureautique & maintenance", p:"Devenez autonome sur ordinateur en 10 jours, ou apprenez un métier en 1 mois. Effectifs réduits, attestation délivrée.", cta:'<a class="btn btn-green" href="#/categorie/logiciels-accessoires?sous=formations">Voir les formations</a><a class="btn btn-ghost" href="#/blog/b3">Le programme</a>'}
+  ];
+  const flash = PRODUCTS.filter(p => p.old).sort((a, b) => discPct(b) - discPct(a)).slice(0, 8);
+  const news = PRODUCTS.filter(p => p.isNew).slice(0, 8);
+  const best = PRODUCTS.filter(p => !p.old && p.stock === "in").slice(2, 10);
+  const disc = PRODUCTS.filter(p => p.old).slice(0, 8);
+  const deals = sortProducts(PRODUCTS, "promo").slice(0, 8);
+  let h = '<div class="container">'
+    + '<section class="hero"><div class="slides" id="slides">'
+    + slides.map((s, i) => '<div class="slide ' + s.cls + (i === 0 ? " on" : "") + '"><div class="s-txt"><h2>' + s.t + "</h2><p>" + s.p + "</p><div>" + s.cta + "</div></div></div>").join("")
+    + '</div><div class="hero-arrows"><button class="prev" onclick="slideGo(-1)" aria-label="Diapositive précédente">‹</button><button class="next" onclick="slideGo(1)" aria-label="Diapositive suivante">›</button></div>'
+    + '<div class="hero-dots">' + slides.map((_, i) => '<button onclick="slideSet(' + i + ')" class="' + (i === 0 ? "on" : "") + '" aria-label="Diapositive ' + (i + 1) + '"></button>').join("") + "</div></section>"
+    + '<div class="services">'
+    + '<div class="svc"><span class="ic">🚚</span><div><b>Livraison rapide</b><span>' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></div></div>"
+    + '<div class="svc"><span class="ic">🛡️</span><div><b>Garantie 6 – 12 mois</b><span>Atelier de réparation local à Dapaong</span></div></div>'
+    + '<div class="svc"><span class="ic">💳</span><div><b>Paiement flexible</b><span>T-Money · Flooz · carte · à la livraison</span></div></div>'
+    + '<div class="svc"><span class="ic">☎️</span><div><b>Support 24/7</b><span>' + esc(CONFIG.phone) + " · WhatsApp</span></div></div></div>"
+    + '<h2 class="section-title">Nos catégories phares</h2>'
+    + '<div class="cat-grid">' + CATS.slice(0, 10).map(c => '<a class="cat-tile" href="#/categorie/' + c.slug + '"><span class="ci">' + (ICONS[c.icon] || ICONS.accessory) + "</span><b>" + esc(c.name) + "</b><span>" + PRODUCTS.filter(p => p.cat === c.slug).length + " articles</span></a>").join("") + "</div>"
+    + '</div>'
+    + carousel("carFlash", "EN PROMO ACTUELLEMENT", flash).replace("{ EN PROMO ACTUELLEMENT }", "En promo actuellement")
+    + '<div class="container" style="margin-top:10px"><h2 class="section-title">Ventes flash de la journée</h2>'
+    + '<div class="banner-promo"><div class="bpromo" style="background:linear-gradient(135deg,#5e1a12,#b4391f)"><h3>⚡ Remises jusqu’à -20 %</h3><p class="small">Toners, encres et imprimantes sélectionnées — offre valable aujourd’hui.</p>'
+    + '<div class="count-flash" id="flashCount"></div><a class="btn btn-sm" style="background:#fff;color:var(--primary)" href="#/boutique?filtre=promo">Profiter des remises</a></div>'
+    + '<div class="bpromo" style="background:linear-gradient(135deg,#0c3324,#1f9d55)"><h3>💼 Offre professionnelle</h3><p class="small">Équipement d’écoles, ONG et PME : devis en 48 h, prix dégressifs, facture officielle.</p><a class="btn btn-sm" style="background:#fff;color:var(--green)" href="#/espace-pro">Demander un devis</a></div></div></div>'
+    + carousel("carBest", "LES PLUS VENDUS CE MOIS", best)
+    + '<div class="container" style="margin-top:34px"><h2 class="section-title">Nouveautés en boutique</h2><div class="grid-products">' + news.map(p => productCard(p)).join("") + "</div>"
+    + '<div style="text-align:center;margin-top:20px"><a class="btn btn-dark" href="#/boutique">Voir tous les produits →</a></div></div>'
+    + widgetsRow()
+    + carousel("carDeals", "DEALS DE LA SEMAINE", deals)
+    + '<div class="container" style="margin-top:30px"><h2 class="section-title center">Nos marques</h2><div class="marquee-brands">' + BRANDS.map(b => '<span class="brand-chip">' + esc(b) + "</span>").join("") + "</div></div>"
+    + '<div class="container" style="margin-top:30px"><h2 class="section-title">Actualités de la boutique</h2><div class="blog-grid">'
+    + BLOG.slice(0, 3).map(b => blogCard(b)).join("")
+    + '</div><div style="text-align:center;margin-top:18px"><a class="btn btn-ghost" href="#/blog">Tous les articles →</a></div></div>'
+    + newsletterBand();
+  document.getElementById("app").innerHTML = h;
+  bindNews2();
+  clearInterval(flashTimer);
+  flashTimer = setInterval(tickFlash, 1000); tickFlash();
+  slideTimer = setInterval(() => slideGo(1), 6500);
+}
+let slideTimer = null, slideIdx = 0;
+function slideSet(i){
+  const s = document.querySelectorAll("#slides .slide"), d = document.querySelectorAll(".hero-dots button");
+  if(!s.length) return;
+  slideIdx = (i + s.length) % s.length;
+  s.forEach((el, j) => el.classList.toggle("on", j === slideIdx));
+  d.forEach((el, j) => el.classList.toggle("on", j === slideIdx));
+}
+function slideGo(dir){ slideSet(slideIdx + dir); }
+function tickFlash(){
+  const el = document.getElementById("flashCount");
+  if(!el){ clearInterval(flashTimer); return; }
+  const end = new Date(); end.setHours(23, 59, 59, 0);
+  let diff = Math.max(0, end - new Date());
+  const hh = Math.floor(diff / 3600000), mm = Math.floor(diff % 3600000 / 60000), ss = Math.floor(diff % 60000 / 1000);
+  el.innerHTML = '<div class="cfw"><b>' + String(hh).padStart(2, "0") + "</b><span>heures</span></div><div class=\"cfw\"><b>" + String(mm).padStart(2, "0") + "</b><span>min</span></div><div class=\"cfw\"><b>" + String(ss).padStart(2, "0") + "</b><span>sec</span></div>";
+}
+function blogCard(b){
+  return '<article class="bcard"><div class="bimg" style="' + gradOf("logiciels-accessoires") + '">' + b.emoji + "</div><div class=\"bin\">"
+    + '<div class="bmeta"><span>' + esc(b.cat) + "</span><span>" + dateFr(b.date) + "</span></div>"
+    + '<h3><a href="#/blog/' + b.id + '">' + esc(b.title) + "</a></h3><p>" + esc(b.excerpt) + "</p>"
+    + '<a href="#/blog/' + b.id + '" class="btn btn-sm btn-ghost" style="margin-top:10px">Lire l’article →</a></div></article>';
+}
+function bindNews2(){
+  const f = document.getElementById("newsForm2");
+  if(f) f.addEventListener("submit", e => { e.preventDefault(); toast("📩 Merci ! Vous êtes abonné(e) aux nouveautés SED."); f.reset(); });
+}
+
+/* ================= BOUTIQUE / CATÉGORIE : moteur de grille ================= */
+function gridEngine(params, title, crumbParts, baseHref){
+  const all = PRODUCTS.filter(p => !p.sub || p.sub !== "location-projecteurs");
+  let items = all;
+  if(params.cat) items = items.filter(p => p.cat === params.cat);
+  if(params.sous) items = items.filter(p => p.sub === params.sous);
+  if(params.q){
+    const words = params.q.toLowerCase().split(/\s+/);
+    items = items.filter(p => words.every(w => (p.name + " " + p.brand + " " + p.attrs + " " + p.desc).toLowerCase().includes(w)));
+  }
+  if(params.filtre === "promo") items = items.filter(p => p.old);
+  if(params.filtre === "sur-commande") items = items.filter(p => p.stock === "cmd");
+  if(params.filtre === "nouveau") items = items.filter(p => p.isNew);
+  if(params.brand) items = items.filter(p => p.brand === params.brand);
+  items = sortProducts(items, params.tri || "defaut");
+  const view = store.get("sed_view", "g4");
+  const perOptions = [8, 16, 24, 32];
+  const per = perOptions.includes(+params.nb) ? +params.nb : 16;
+  const total = items.length;
+  const pages = Math.max(1, Math.ceil(total / per));
+  const page = Math.min(Math.max(1, +params.page || 1), pages);
+  const slice = items.slice((page - 1) * per, page * per);
+  const qUrl = (over) => baseHref + "?" + Object.entries(Object.assign({}, params, {page: 1}, over)).filter(([, v]) => v).map(([k, v]) => k + "=" + encodeURIComponent(v)).join("&");
+
+  /* sidebar */
+  let side = '<aside class="sidebar">';
+  side += '<div class="side-banner"><b>🎁 Carte fidélité SED</b><span>1 point par 1 000 CFA : échangez vos points contre des consommables.</span><a class="btn btn-sm" style="background:#fff;color:var(--primary)" href="#/page/faq">Comment ça marche</a></div>';
+  side += '<div class="side-banner b2"><b>📞 Besoin d’un conseil ?</b><span>Nos techniciens vous orientent avant l’achat.</span><a class="btn btn-sm btn-green" href="tel:' + CONFIG.phone.replace(/\s/g, "") + '">' + esc(CONFIG.phone) + "</a></div>";
+  side += '<div class="side-box"><h4>Catégories</h4><div class="in">';
+  CATS.forEach(c => {
+    const on = params.cat === c.slug;
+    side += '<a class="' + (on ? "b" : "") + '" style="' + (on ? "color:var(--primary)" : "") + '" href="#/categorie/' + c.slug + '">' + (on ? "▾ " : "▸ ") + esc(c.name) + " (" + PRODUCTS.filter(p => p.cat === c.slug).length + ")</a>";
+    if(on && c.subs.length) c.subs.forEach(s => { side += '<a class="sub' + (params.sous === s.slug ? " b" : "") + '" style="' + (params.sous === s.slug ? "color:var(--primary)" : "") + '" href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; });
+  });
+  side += "</div></div>";
+  const remises = PRODUCTS.filter(p => p.old).slice(0, 4);
+  side += '<div class="side-box"><h4>Articles remisés</h4><div class="in">' + remises.map(p => '<a href="#/produit/' + p.slug + '" style="display:flex;gap:9px;align-items:center">' + thumbMini(p, 40)
+    + '<span style="flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.name) + "</span><b style=\"color:var(--primary);font-size:12px\">" + fmt(p.price) + "</b></a>").join("") + "</div></div>";
+  side += '<div class="side-box"><h4>Filtres rapides</h4><div class="in">'
+    + '<a href="' + qUrl({filtre:"promo"}) + '" style="' + (params.filtre === "promo" ? "color:var(--primary)" : "") + '">🔥 En promo</a>'
+    + '<a href="' + qUrl({filtre:"nouveau"}) + '" style="' + (params.filtre === "nouveau" ? "color:var(--primary)" : "") + '">✨ Nouveautés</a>'
+    + '<a href="' + qUrl({filtre:"sur-commande"}) + '" style="' + (params.filtre === "sur-commande" ? "color:var(--primary)" : "") + '">🛒 Sur commande (7-10 j)</a>'
+    + '<a href="' + baseHref + '">♻️ Réinitialiser les filtres</a></div></div>';
+  side += "</aside>";
+
+  /* affinez */
+  const catObj = params.cat ? catBySlug(params.cat) : null;
+  let affine = '<div class="affine"><b>Affinez votre recherche :</b> ';
+  if(catObj && catObj.subs.length) affine += catObj.subs.map(s => '<a href="#/categorie/' + catObj.slug + "?sous=" + s.slug + '" class="' + (params.sous === s.slug ? "on" : "") + '">' + esc(s.name) + "</a>").join("");
+  else {
+    const brands = [...new Set(all.filter(p => !params.cat || p.cat === params.cat).map(p => p.brand))].slice(0, 8);
+    affine += brands.map(b => '<a href="' + qUrl({brand: b}) + '" class="' + (params.brand === b ? "on" : "") + '">' + esc(b) + "</a>").join("");
+  }
+  affine += "</div>";
+
+  /* toolbar */
+  const toolbar = '<div class="toolbar">'
+    + '<button class="view-ic ' + (view === "g4" ? "on" : "") + '" onclick="setView(\'g4\')" title="Grille 4 colonnes">▦</button>'
+    + '<button class="view-ic ' + (view === "g3" ? "on" : "") + '" onclick="setView(\'g3\')" title="Grille 3 colonnes">▤</button>'
+    + '<button class="view-ic ' + (view === "list" ? "on" : "") + '" onclick="setView(\'list\')" title="Liste">☰</button>'
+    + '<select onchange="setParam(\'tri\', this.value)" aria-label="Trier par">'
+    + [["defaut","Trier : plus récents d’abord"],["prix-croissant","Prix croissant"],["prix-decroissant","Prix décroissant"],["nom","Ordre alphabétique"],["promo","Meilleures remises"]].map(o => '<option value="' + o[0] + '"' + ((params.tri || "defaut") === o[0] ? " selected" : "") + ">" + o[1] + "</option>").join("")
+    + "</select>"
+    + '<select onchange="setParam(\'nb\', this.value)" aria-label="Articles par page">'
+    + perOptions.map(n => '<option value="' + n + '"' + (per === n ? " selected" : "") + ">Afficher " + n + "</option>").join("")
+    + "</select>"
+    + '<span class="count">Affichage de ' + (total ? (page - 1) * per + 1 : 0) + "–" + Math.min(total, page * per) + " sur " + total + " résultats</span></div>";
+
+  const gridCls = view === "list" ? "" : view === "g3" ? " g3" : "";
+  let grid = "";
+  if(!slice.length) grid = '<div class="empty-cart" style="grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic">🔍</div><h3>Aucun article ne correspond</h3><p class="muted">Essayez d’élargir vos filtres ou <a href="' + baseHref + '" style="color:var(--primary)">réinitialisez la recherche</a>.</p></div>';
+  else grid = slice.map(p => productCard(p, view === "list")).join("");
+
+  const pagTop = '<div class="pagetop"><span>Page ' + page + " sur " + pages + "</span>"
+    + '<span><a href="' + qUrl({page: Math.max(1, page - 1)}) + '" class="btn btn-sm btn-ghost" style="pointer-events:' + (page > 1 ? "auto" : "none") + ";opacity:" + (page > 1 ? 1 : .4) + '">← Précédent</a> '
+    + '<a href="' + qUrl({page: Math.min(pages, page + 1)}) + '" class="btn btn-sm btn-ghost" style="pointer-events:' + (page < pages ? "auto" : "none") + ";opacity:" + (page < pages ? 1 : .4) + '">Suivant →</a></span></div>';
+  let pagBottom = '<div class="pagination">';
+  for(let i = 1; i <= pages; i++){
+    if(pages > 9 && i > 3 && i < pages - 1 && Math.abs(i - page) > 1){ if(i === 4) pagBottom += "<span class='muted' style='align-self:center'>…</span>"; continue; }
+    pagBottom += '<a href="' + qUrl({page: i}) + '"><button class="' + (i === page ? "on" : "") + '">' + i + "</button></a>";
+  }
+  pagBottom += "</div>";
+
+  const promoCar = carousel("carCat", "EN PROMO ACTUELLEMENT", PRODUCTS.filter(p => p.old).slice(0, 8));
+  return '<div class="container">' + '<h1 class="section-title" style="margin-top:16px">' + title + "</h1>"
+    + '<div class="shop-layout">' + side + "<div>" + affine + toolbar + pagTop
+    + '<div class="grid-products' + gridCls + '">' + grid + "</div>" + pagBottom + "</div></div></div>"
+    + promoCar + widgetsRow() + newsletterBand();
+}
+function setView(v){ store.set("sed_view", v); route(); }
+function setParam(k, v){
+  const [path, qs] = location.hash.slice(1).split("?");
+  const p = new URLSearchParams(qs || "");
+  if(v) p.set(k, v); else p.delete(k);
+  p.delete("page");
+  location.hash = "#" + path + (p.toString() ? "?" + p.toString() : "");
+}
+
+function renderBoutique(q){
+  const p = new URLSearchParams(q || "");
+  const o = {q: p.get("q") || "", filtre: p.get("filtre") || "", tri: p.get("tri") || "", nb: p.get("nb") || "", page: p.get("page") || "", brand: p.get("brand") || "", cat: p.get("cat") || ""};
+  let title = "Boutique — tous nos articles";
+  if(o.q) title = "Résultats pour « " + o.q + " »";
+  if(o.filtre === "promo") title = "🔥 Articles en promo";
+  if(o.filtre === "sur-commande") title = "🛒 Articles disponibles sur commande";
+  if(o.filtre === "nouveau") title = "✨ Nouveautés";
+  const crumb = crumbHtml([{t:"Accueil", href:"#/"}, {t:"Boutique", href:"#/" === "#/boutique" ? "#/boutique" : "#/boutique"}, {t:o.q ? "Recherche : " + o.q : (o.filtre ? "Filtre : " + o.filtre : "Catalogue", "")}]);
+  const landing = '<div class="container"><h1 class="section-title" style="margin-top:16px">Bienvenue à la Boutique SED ONG</h1>'
+    + '<p class="muted" style="max-width:900px">Matériel informatique neuf et certifié, consommables, réseau, onduleurs et formations. Livraison à Dapaong en 1-3 h, expédition vers Lomé en 24-48 h, garantie gérée localement. Filtrez le catalogue complet ci-dessous ou passez par les catégories.</p>'
+    + '<div class="affine" style="margin-top:12px"><b>Accès directs :</b> <a href="#/boutique?filtre=promo">🔥 En promo</a><a href="#/boutique?filtre=nouveau">✨ Nouveautés</a><a href="#/boutique?filtre=sur-commande">🛒 Sur commande</a><a href="#/espace-pro">💼 Espace Pro / devis</a><a href="#/suivi">📦 Suivre une commande</a></div>'
+    + widgetsRow() + "</div>";
+  document.getElementById("app").innerHTML = landing + gridEngine(o, title, crumb, "#/boutique");
+}
+
+function renderCategorie(slug, q){
+  const cat = catBySlug(slug);
+  if(!cat){ render404(); return; }
+  const p = new URLSearchParams(q || "");
+  const o = {cat: slug, sous: p.get("sous") || "", q: p.get("q") || "", filtre: p.get("filtre") || "", tri: p.get("tri") || "", nb: p.get("nb") || "", page: p.get("page") || "", brand: p.get("brand") || ""};
+  const subTxt = o.sous ? subName(slug, o.sous) : "";
+  const title = subTxt || cat.name;
+  const crumb = crumbHtml([{t:"Accueil", href:"#/"}, {t:"Boutique", href:"#/boutique"}, {t:cat.name, href:"#/categorie/" + slug}].concat(o.sous ? [{t:subTxt, href:""}] : []));
+  document.getElementById("app").innerHTML = gridEngine(o, title, crumb, "#/categorie/" + slug);
+  window.scrollTo(0, 0);
+}
+
+/* ================= FICHE PRODUIT ================= */
+function renderProduit(ref){
+  const p = findProd(ref);
+  if(!p){ render404(); return; }
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const d = discPct(p), wl = wishlist.includes(p.id);
+  const cat = catBySlug(p.cat), sub = subName(p.cat, p.sub);
+  const rs = allReviews(p.id);
+  const waTxt = encodeURIComponent("Bonjour Boutique SED ONG, je souhaite acheter : " + p.name + " au prix de " + fmt(p.price) + " (réf. " + p.id + ").");
+  const grads = [gradOf(p.cat), "background:linear-gradient(135deg,#0f2a3f,#2a7a8c)", "background:linear-gradient(135deg,#33220a,#8a641c)", "background:linear-gradient(135deg,#2b1a4e,#5f43b8)"];
+  const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 8);
+  const stockLine = p.stock === "in"
+    ? '<div class="stock-line in">✔ En stock en boutique — ' + esc(CONFIG.shipDelayNear) + ", " + esc(CONFIG.shipDelayFar) + "</div>"
+    : '<div class="stock-line cmd">⏳ Disponible sur commande — livré en 7 à 10 jours ouvrés</div>';
+  let h = '<div class="container"><div class="crumb">' + crumbHtml([{t:"Accueil", href:"#/"}, {t:"Boutique", href:"#/boutique"}, {t:cat.name, href:"#/categorie/" + p.cat}].concat(sub ? [{t:sub, href:"#/categorie/" + p.cat + "?sous=" + p.sub}] : []).concat([{t:p.name.slice(0, 42) + "…", href:""}])) + "</div>"
+    + '<div class="prod-layout"><div><div class="side-banner"><b>🎁 Garantie locale</b><span>Réparation et suivi dans notre atelier de Dapaong.</span></div>'
+    + '<div class="side-box" style="margin-top:14px"><h4>Articles remisés</h4><div class="in">' + PRODUCTS.filter(x => x.old && x.id !== p.id).slice(0, 4).map(x => '<a href="#/produit/' + x.slug + '" style="display:flex;gap:9px;align-items:center">' + thumbMini(x, 40)
+      + '<span style="flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name) + "</span><b style=\"color:var(--primary);font-size:12px\">" + fmt(x.price) + "</b></a>").join("") + "</div></div></div>"
+    + '<div><div class="prod-main">'
+    + '<div class="gallery"><div class="gmain" id="gmain" style="' + grads[0] + ';color:#fff">' + ICONS[p.icon] + '<span class="zoom-hint">🔍 survolez pour zoomer</span></div>'
+    + '<div class="gthumbs">' + grads.map((g, i) => '<button class="gt' + (i === 0 ? " on" : "") + '" style="' + g + ';color:#fff" onclick="gSelect(this)" aria-label="Vue ' + (i + 1) + '">' + ICONS[p.icon] + "</button>").join("") + "</div></div>"
+    + '<div><div class="p-cats"><a href="#/categorie/' + p.cat + '">' + esc(cat.name) + "</a>" + (sub ? " › " + esc(sub) : "") + " · Marque : <a href=\"#/boutique?brand=" + encodeURIComponent(p.brand) + '">' + esc(p.brand) + "</a></div>"
+    + '<h1 class="p-title">' + esc(p.name) + "</h1>"
+    + '<div class="infobox"><b style="color:#ffd76e">📦 État : équipement neuf, certifié 100 % original</b><ul style="margin-top:6px">'
+    + "<li>🚚 Livraison offerte à Dapaong dès " + fmt(CONFIG.freeShipFrom) + " d’achat</li>"
+    + "<li>⏱️ Délai : " + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</li>"
+    + "<li>🛡️ " + esc(CONFIG.warranty) + " (atelier local)</li>"
+    + '<li class="pay"><b>Nos moyens de paiement :</b> <span class="pay-chip">T-Money</span><span class="pay-chip">Flooz</span><span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">À la livraison</span></li></ul></div>'
+    + stockLine
+    + '<div class="p-price">' + fmt(p.price) + (d ? '<span class="old-price" style="font-size:16px">' + fmt(p.old) + "</span><span class=\"badge disc\">-" + d + "%</span>" : "") + '<span class="pro-flag">Tarif pro — devis HT disponible</span></div>'
+    + '<div class="buyrow"><span class="qty"><button onclick="qtyStep(-1)" aria-label="Diminuer">−</button><input id="qtyIn" value="1" inputmode="numeric" aria-label="Quantité"><button onclick="qtyStep(1)" aria-label="Augmenter">+</button></span>'
+    + '<button class="btn btn-primary btn-lg" onclick="addToCart(\'' + p.id + '\', +document.getElementById(\'qtyIn\').value || 1)">🛒 Ajouter au panier</button>'
+    + '<button class="btn btn-ghost btn-lg" onclick="toggleWish(\'' + p.id + '\')">' + (wl ? "❤️ Favori" : "🤍 Favoris") + "</button></div>"
+    + '<a class="btn btn-green btn-lg btn-block" href="https://wa.me/' + CONFIG.whatsapp + "?text=" + waTxt + '" target="_blank" rel="noopener">🟢 ACHETER CET ARTICLE VIA WHATSAPP</a>'
+    + '<table class="spec-table">' + p.specs.map(s => "<tr><td>" + esc(s[0]) + "</td><td>" + esc(s[1]) + "</td></tr>").join("") + "</table>"
+    + '<div class="small muted">Catégories : <a style="color:var(--blue)" href="#/categorie/' + p.cat + '">' + esc(cat.name) + (sub ? " › " + esc(sub) : "") + "</a> · Marque : " + esc(p.brand) + " · Réf. " + p.id.toUpperCase() + "</div>"
+    + "</div></div>"
+    + '<div class="tabs"><div class="tab-head"><button class="on" onclick="tabGo(this,\'t-desc\')">Description</button><button onclick="tabGo(this,\'t-avis\')">Vos Avis (' + rs.length + ")</button></div>"
+    + '<div class="tab-body" id="t-desc"><h3 style="margin-bottom:10px">' + esc(p.name) + "</h3><p>" + esc(p.desc) + "</p>"
+    + "<p>Tout le matériel vendu par la Boutique SED ONG est neuf, testé à l’atelier avant remise, et accompagné de la garantie constructeur gérée localement. Nos techniciens assurent gratuitement la première installation et vous forment aux gestes essentiels.</p>"
+    + '<p><b>Livraison :</b> ' + esc(CONFIG.shipDelayNear) + ", " + esc(CONFIG.shipDelayFar) + ". <b>Garantie :</b> " + esc(CONFIG.warranty) + ". <b>Paiement :</b> T-Money, Flooz, carte bancaire, virement ou à la livraison à Dapaong.</p></div>"
+    + '<div class="tab-body hide" id="t-avis">'
+    + (rs.length ? rs.map(r => '<div class="review"><div class="stars">' + starsHtml(r.stars) + "</div><b>" + esc(r.user) + '</b> <span class="small muted">' + dateFr(r.date) + "</span><p class=\"small\" style=\"margin-top:4px\">" + esc(r.text) + "</p></div>").join("") : '<p class="muted">Aucun avis pour cet article. Soyez le premier à donner votre avis !</p>')
+    + (user ? '<h4 style="margin:16px 0 10px">Laisser un avis</h4><form id="revForm"><div class="frow"><div><label>Votre note</label><select id="revStars"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Très bien</option><option value="3">★★★ Correct</option><option value="2">★★ Passable</option><option value="1">★ Insuffisant</option></select></div>'
+      + '<div style="align-self:end"><label>&nbsp;</label><button class="btn btn-primary">Publier mon avis</button></div></div>'
+      + '<div class="frow one"><textarea id="revText" rows="3" required placeholder="Partagez votre expérience avec cet article..." aria-label="Votre avis"></textarea></div></form>'
+      : '<div class="alert info" style="margin-top:14px"><a href="#/compte" style="color:inherit;font-weight:700">Connectez-vous à votre compte</a> pour publier un avis sur cet article.</div>')
+    + "</div></div>"
+    + "</div></div></div>"
+    + carousel("carRel", "PRODUITS SIMILAIRES", related)
+    + widgetsRow() + newsletterBand();
+  document.getElementById("app").innerHTML = h;
+  window.scrollTo(0, 0);
+  const rf = document.getElementById("revForm");
+  if(rf) rf.addEventListener("submit", e => {
+    e.preventDefault();
+    reviews.push({prod: p.id, user: user.name, stars: +document.getElementById("revStars").value, date: new Date().toISOString(), text: document.getElementById("revText").value.trim()});
+    store.set("sed_reviews", reviews); toast("✅ Merci ! Votre avis est publié."); renderProduit(ref);
+  });
+}
+function qtyStep(d){ const i = document.getElementById("qtyIn"); i.value = Math.max(1, Math.min(99, (+i.value || 1) + d)); }
+function tabGo(btn, id){
+  document.querySelectorAll(".tab-head button").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+  document.querySelectorAll(".tab-body").forEach(b => b.classList.add("hide"));
+  document.getElementById(id).classList.remove("hide");
+}
+function gSelect(btn){
+  document.getElementById("gmain").style.cssText = btn.style.cssText + ";color:#fff";
+  document.querySelectorAll(".gthumbs .gt").forEach(b => b.classList.remove("on"));
+  btn.classList.add("on");
+}
+</script>
+<script>
+/* =====================================================
+   PAGES B — panier, commande, suivi, compte, pro, contact, à propos, blog, pages, 404
+   ===================================================== */
+const shipCost = sub => sub >= CONFIG.freeShipFrom ? 0 : (sub > 0 ? 2000 : 0);
+
+function renderCart(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  let h = pageband("Mon panier", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Panier", href:""}]));
+  if(!cart.length){
+    h += '<div class="container"><div class="empty-cart" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic">🛒</div><h2>Votre panier est actuellement vide</h2><p class="muted" style="margin:8px 0 16px">Parcourez le catalogue et ajoutez vos articles, ou retrouvez vos favoris.</p>'
+      + '<a class="btn btn-primary" href="#/boutique">Retourner à la boutique</a> <a class="btn btn-ghost" href="#/favoris">Voir mes favoris</a></div></div>';
+    document.getElementById("app").innerHTML = h; return;
+  }
+  const sub = cartSubtotal(), disc = discountAmt(), ship = shipCost(sub);
+  let rows = cart.map(l => { const p = findProd(l.id); if(!p) return "";
+    return '<tr><td><span class="cart-prod">' + thumbMini(p) + '<span><a href="#/produit/' + p.slug + '" class="b">' + esc(p.name) + "</a><br><span class=\"small muted\">" + esc(p.attrs) + (p.stock === "cmd" ? " · sur commande" : "") + "</span></span></span></td>"
+      + '<td class="b">' + fmt(p.price) + "</td>"
+      + '<td><span class="qty" style="transform:scale(.9)"><button onclick="setQty(\'' + p.id + '\', ' + (l.qty - 1) + ')">−</button><input value="' + l.qty + '" onchange="setQty(\'' + p.id + '\', +this.value)" aria-label="Quantité"><button onclick="setQty(\'' + p.id + '\', ' + (l.qty + 1) + ')">+</button></span></td>'
+      + '<td class="b">' + fmt(p.price * l.qty) + "</td>"
+      + '<td><button class="rm" onclick="removeFromCart(\'' + p.id + '\')" title="Retirer">' + ICONS.trash.replace("<svg", '<svg width="18" height="18"') + "</button></td></tr>";
+  }).join("");
+  h += '<div class="container">'
+    + '<div class="table-wrap"><table class="cart-table"><thead><tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Sous-total</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>"
+    + '<div class="cart-coll"><div>'
+    + '<div class="alert info">🚚 Livraison offerte à Dapaong dès ' + fmt(CONFIG.freeShipFrom) + " d’achat — sinon 2 000 CFA (Dapaong), frais confirmés avant expédition pour les autres villes.</div>"
+    + '<a class="btn btn-ghost" href="#/boutique">← Continuer mes achats</a> <button class="btn btn-dark" onclick="route();toast(\'🔄 Panier mis à jour\')">Mettre à jour le panier</button></div>'
+    + '<div class="totals"><h3 style="margin-bottom:10px">Totaux du panier</h3>'
+    + '<div class="row"><span>Sous-total</span><b>' + fmt(sub) + "</b></div>"
+    + (disc ? '<div class="row" style="color:var(--green)"><span>Coupon ' + coupon.code.toUpperCase() + " (-" + Math.round(coupon.rate * 100) + "%)</span><b>- " + fmt(disc) + "</b></div>" : "")
+    + '<div class="row"><span>Livraison</span><b>' + (ship ? fmt(ship) : "Offerte ✅") + "</b></div>"
+    + '<div class="row total"><span>Total</span><span style="color:var(--primary)">' + fmt(sub - disc + ship) + "</span></div>"
+    + '<div class="coupon-row"><input id="couponIn" placeholder="Code promo (ex : SED10)" aria-label="Code promo"><button class="btn btn-dark" onclick="applyCoupon()">Appliquer</button></div>'
+    + '<a class="btn btn-primary btn-block btn-lg" style="margin-top:14px" href="#/commande">Passer à la caisse →</a>'
+    + '<p class="small muted" style="margin-top:10px">Paiement T-Money, Flooz, carte, virement ou à la livraison à Dapaong.</p></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+function applyCoupon(){
+  const v = (document.getElementById("couponIn").value || "").trim().toUpperCase();
+  if(!v){ toast("Entrez un code promo.", true); return; }
+  if(v === CONFIG.coupon.code){ coupon = {code: v, rate: CONFIG.coupon.rate}; store.set("sed_coupon", coupon); toast("✅ Coupon appliqué : -10 % sur le sous-total"); }
+  else { coupon = null; store.del("sed_coupon"); toast("Code promo invalide.", true); }
+  route();
+}
+
+/* ---------- CHECKOUT ---------- */
+function renderCheckout(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  if(!cart.length){ location.hash = "#/panier"; return; }
+  const sub = cartSubtotal(), disc = discountAmt(), ship = shipCost(sub);
+  const u = user || {};
+  const lines = cart.map(l => { const p = findProd(l.id); return '<div class="orderline"><span>' + p.name.slice(0, 34) + " × " + l.qty + "</span><b>" + fmt(p.price * l.qty) + "</b></div>"; }).join("");
+  const h = pageband("Caisse — validation de commande", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Panier", href:"#/panier"}, {t:"Caisse", href:""}]))
+    + '<div class="container"><div class="checkout-layout"><div>'
+    + '<div class="panel"><h3>1. Facturation & livraison</h3><form id="coForm">'
+    + '<div class="frow"><div><label>Prénom *</label><input required value="' + esc(u.first || "") + '" id="coFirst"></div><div><label>Nom *</label><input required value="' + esc(u.last || "") + '" id="coLast"></div></div>'
+    + '<div class="frow"><div><label>Téléphone * (ex : +228 ...)</label><input required id="coPhone" placeholder="+228 90 00 00 00"></div><div><label>Email *</label><input type="email" required value="' + esc(u.email || "") + '" id="coEmail"></div></div>'
+    + '<div class="frow"><div><label>Société / ONG (optionnel)</label><input id="coSoc"></div><div><label>Pays</label><select disabled><option>Togo 🇹🇬</option></select></div></div>'
+    + '<div class="frow"><div><label>Ville *</label><input required id="coCity" placeholder="Dapaong, Lomé..."></div><div><label>Quartier / adresse *</label><input required id="coAddr"></div></div>'
+    + '<div class="frow one"><label>Notes de commande (optionnel)</label><textarea id="coNotes" rows="2" placeholder="Repère, horaire de livraison souhaité..."></textarea></div>'
+    + (user ? "" : '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:4px"><input type="checkbox" id="coCreate" style="width:auto;margin-top:3px"> Créer un compte avec ces informations (recommandé pour le suivi)</label>')
+    + "</form></div>"
+    + '<div class="panel"><h3>2. Moyen de paiement</h3>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Mobile Money (T-Money / Flooz)" checked><span><b>📱 Mobile Money — T-Money / Flooz</b><span>Paiement sécurisé, numéro confirmé après la commande.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Paiement à la livraison"><span><b>💵 Paiement à la livraison</b><span>À Dapaong uniquement, pour les commandes de moins de 500 000 CFA.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Virement bancaire"><span><b>🏦 Virement bancaire</b><span>RIB envoyé avec la confirmation de commande.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Carte bancaire au comptoir"><span><b>💳 Carte bancaire (TPE au comptoir)</b><span>À régler lors du retrait en boutique à Dapaong.</span></span></label>'
+    + '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:8px"><input type="checkbox" id="coCgv" required style="width:auto;margin-top:3px"> J’ai lu et j’accepte les <a href="#/page/cgv" style="color:var(--primary)">conditions générales de vente</a> *</label>'
+    + '</div></div>'
+    + '<div><div class="totals" style="position:sticky;top:130px"><h3>Votre commande</h3>' + lines
+    + '<div class="row" style="margin-top:8px"><span>Sous-total</span><b>' + fmt(sub) + "</b></div>"
+    + (disc ? '<div class="row" style="color:var(--green)"><span>Coupon ' + coupon.code + "</span><b>- " + fmt(disc) + "</b></div>" : "")
+    + '<div class="row"><span>Livraison</span><b>' + (ship ? fmt(ship) : "Offerte ✅") + "</b></div>"
+    + '<div class="row total"><span>Total</span><span style="color:var(--primary)">' + fmt(sub - disc + ship) + "</span></div>"
+    + '<button class="btn btn-primary btn-block btn-lg" style="margin-top:14px" onclick="placeOrder()">✅ Valider la commande</button>'
+    + '<p class="small muted" style="margin-top:10px">Un numéro de commande vous sera attribué (ex. SED-2026-0001) pour le suivi.</p></div></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+function placeOrder(){
+  const g = id => (document.getElementById(id) || {}).value || "";
+  if(!g("coFirst") || !g("coLast") || !g("coPhone") || !g("coEmail") || !g("coCity") || !g("coAddr")){ toast("Veuillez remplir tous les champs obligatoires de la facturation.", true); return; }
+  if(!document.getElementById("coCgv").checked){ toast("Merci d’accepter les conditions générales de vente.", true); return; }
+  const pay = document.querySelector('input[name="pay"]:checked').value;
+  const sub = cartSubtotal(), disc = discountAmt(), ship = shipCost(sub);
+  const num = "SED-" + new Date().getFullYear() + "-" + String(orders.length + 1).padStart(4, "0");
+  const items = cart.map(l => { const p = findProd(l.id); return {id: p.id, name: p.name, price: p.price, qty: l.qty}; });
+  orders.push({num, date: new Date().toISOString(), items, subtotal: sub, discount: disc, couponCode: coupon ? coupon.code : "", ship, total: sub - disc + ship, payment: pay,
+    client: {first: g("coFirst"), last: g("coLast"), phone: g("coPhone"), email: g("coEmail"), soc: g("coSoc"), city: g("coCity"), addr: g("coAddr"), notes: g("coNotes")},
+    status: "En attente de paiement"});
+  store.set("sed_orders", orders);
+  if(!user && document.getElementById("coCreate").checked){ user = {first: g("coFirst"), last: g("coLast"), email: g("coEmail")}; store.set("sed_user", user); }
+  cart = []; store.set("sed_cart", cart); coupon = null; store.del("sed_coupon");
+  updateCartUI();
+  location.hash = "#/commande-recue/" + num;
+}
+
+function renderOrderDone(num){
+  const o = orders.find(x => x.num === num);
+  if(!o){ location.hash = "#/"; return; }
+  const h = '<div class="container" style="max-width:820px"><div class="panel" style="text-align:center;margin-top:26px">'
+    + '<div style="font-size:56px">✅</div><h2 style="margin:8px 0">Merci ! Votre commande est enregistrée</h2>'
+    + '<p class="muted">Conservez précieusement votre numéro de commande pour le suivi :</p>'
+    + '<div class="b" style="font-size:26px;color:var(--primary);margin:10px 0">' + o.num + "</div>"
+    + '<span class="status-chip st-en-attente">' + esc(o.status) + "</span>"
+    + '<div style="text-align:left;margin-top:18px">' + o.items.map(i => '<div class="orderline"><span>' + esc(i.name) + " × " + i.qty + "</span><b>" + fmt(i.price * i.qty) + "</b></div>").join("")
+    + '<div class="orderline"><span>Sous-total</span><b>' + fmt(o.subtotal) + "</b></div>"
+    + (o.discount ? '<div class="orderline" style="color:var(--green)"><span>Coupon ' + esc(o.couponCode) + "</span><b>- " + fmt(o.discount) + "</b></div>" : "")
+    + '<div class="orderline"><span>Livraison</span><b>' + (o.ship ? fmt(o.ship) : "Offerte") + "</b></div>"
+    + '<div class="orderline total"><span><b>Total</b></span><b style="color:var(--primary)">' + fmt(o.total) + "</b></div>"
+    + '<p class="small muted" style="margin-top:10px">Paiement : ' + esc(o.payment) + " · Livraison : " + esc(o.client.city) + ", " + esc(o.client.addr) + "</p></div>"
+    + '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">'
+    + '<button class="btn btn-green" onclick="simulatePay(\'' + o.num + '\')">📱 Simuler le paiement Mobile Money</button>'
+    + '<a class="btn btn-dark" href="#/suivi?num=' + o.num + "&email=" + encodeURIComponent(o.client.email) + '">📦 Suivre ma commande</a>'
+    + '<a class="btn btn-ghost" href="#/boutique">Continuer mes achats</a></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+function simulatePay(num){
+  const o = orders.find(x => x.num === num);
+  if(o){ o.status = "En traitement"; store.set("sed_orders", orders); toast("💳 Paiement confirmé (démo) : commande en traitement."); route(); }
+}
+
+/* ---------- SUIVI ---------- */
+function renderSuivi(qs){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const p = new URLSearchParams(qs || "");
+  const num = p.get("num") || "", email = p.get("email") || "";
+  let result = "";
+  if(num && email){
+    const o = orders.find(x => x.num.toLowerCase() === num.trim().toLowerCase() && x.client.email.toLowerCase() === email.trim().toLowerCase());
+    if(o){
+      const steps = [["Commande reçue", dateFr(o.date)], ["Paiement confirmé", o.status !== "En attente de paiement" ? "Validé ✅" : "En attente"], ["Préparation & expédition", o.status === "Livrée" ? "Terminée" : (o.status === "En traitement" ? "En cours" : "À venir")], ["Livraison", o.status === "Livrée" ? "Livrée ✅" : (o.client.city.toLowerCase().includes("dapaong") ? "1-3 h à Dapaong" : "24-48 h vers " + o.client.city)]];
+      const doneN = o.status === "Livrée" ? 4 : (o.status === "En traitement" ? 2 : 1);
+      result = '<div class="panel"><h3>Commande ' + esc(o.num) + ' <span class="status-chip ' + (o.status === "En attente de paiement" ? "st-en-attente" : "st-traitement") + '" style="margin-left:8px">' + esc(o.status) + "</span></h3>"
+        + o.items.map(i => '<div class="orderline"><span>' + esc(i.name) + " × " + i.qty + "</span><b>" + fmt(i.price * i.qty) + "</b></div>").join("")
+        + '<div class="orderline"><span>Total</span><b style="color:var(--primary)">' + fmt(o.total) + "</b></div>"
+        + '<div class="timeline">' + steps.map((s, i) => '<div class="tl-step ' + (i < doneN ? "done" : "") + '"><span class="dot"></span><b>' + s[0] + '</b><span>' + esc(s[1]) + "</span></div>").join("") + "</div>"
+        + (o.status === "En attente de paiement" ? '<button class="btn btn-green" onclick="simulatePay(\'' + o.num + '\')">📱 Confirmer le paiement (démo)</button>' : "");
+      result += "</div>";
+    } else {
+      result = '<div class="alert err">❌ Aucune commande trouvée avec ce numéro et cet email. Vérifiez la saisie, ou contactez-nous au ' + esc(CONFIG.phone) + ".</div>";
+    }
+  }
+  const h = pageband("Suivre ma commande", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Suivi de commande", href:""}]))
+    + '<div class="container" style="max-width:760px"><div class="panel"><h3>Statut de votre commande</h3>'
+    + '<form id="trackForm"><div class="frow"><div><label>Numéro de commande *</label><input required id="tNum" placeholder="SED-2026-0001" value="' + esc(num) + '"></div>'
+    + '<div><label>Email de facturation *</label><input type="email" required id="tEmail" placeholder="vous@exemple.com" value="' + esc(email) + '"></div></div>'
+    + '<button class="btn btn-primary">📦 Suivre ma commande</button></form></div>' + result + "</div>";
+  document.getElementById("app").innerHTML = h;
+  const f = document.getElementById("trackForm");
+  if(f) f.addEventListener("submit", e => { e.preventDefault(); location.hash = "#/suivi?num=" + encodeURIComponent(document.getElementById("tNum").value) + "&email=" + encodeURIComponent(document.getElementById("tEmail").value); });
+  if(num && email && !result) {}
+  window.scrollTo(0, 0);
+}
+
+/* ---------- MON COMPTE ---------- */
+function renderAccount(qs){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  if(!user){
+    const h = pageband("Mon compte", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Mon compte", href:""}]))
+      + '<div class="container"><div class="auth-grid"><div class="panel"><h3>🔐 Connexion</h3><form id="loginForm">'
+      + '<div class="frow one"><label>Email ou identifiant *</label><input type="email" required id="liEmail" placeholder="vous@exemple.com"></div>'
+      + '<div class="frow one"><label>Mot de passe *</label><input type="password" required id="liPass" minlength="4" placeholder="••••••"></div>'
+      + '<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" checked style="width:auto"> Se souvenir de moi</label>'
+      + '<button class="btn btn-primary btn-block" style="margin-top:10px">Se connecter</button>'
+      + '<p class="small muted" style="margin-top:8px">Compte de démonstration : n’importe quel email + mot de passe (4 caractères min.) fonctionne.</p></form></div>'
+      + '<div class="panel"><h3>🆕 Inscription</h3><form id="regForm">'
+      + '<div class="frow"><div><label>Prénom *</label><input required id="rgFirst"></div><div><label>Nom *</label><input required id="rgLast"></div></div>'
+      + '<div class="frow one"><label>Email *</label><input type="email" required id="rgEmail"></div>'
+      + '<div class="frow one"><label>Mot de passe * (4 caractères min.)</label><input type="password" required minlength="4" id="rgPass"></div>'
+      + '<button class="btn btn-dark btn-block">Créer mon compte</button>'
+      + '<p class="small muted" style="margin-top:8px">Votre compte permet de suivre vos commandes, enregistrer vos adresses et publier des avis.</p></form></div></div></div>';
+    document.getElementById("app").innerHTML = h;
+    document.getElementById("loginForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = document.getElementById("liEmail").value.trim();
+      user = {first: email.split("@")[0].replace(/\W/g, " ") || "Client", last: "", email}; store.set("sed_user", user);
+      toast("👋 Bienvenue ! Vous êtes connecté(e)."); route();
+    });
+    document.getElementById("regForm").addEventListener("submit", e => {
+      e.preventDefault();
+      user = {first: document.getElementById("rgFirst").value, last: document.getElementById("rgLast").value, email: document.getElementById("rgEmail").value};
+      store.set("sed_user", user); toast("✅ Compte créé ! Vous êtes connecté(e)."); route();
+    });
+    return;
+  }
+  const p = new URLSearchParams(qs || "");
+  const tab = p.get("tab") || "dashboard";
+  const my = orders.filter(o => o.client.email.toLowerCase() === user.email.toLowerCase());
+  const menu = '<div class="acc-menu"><a href="#/compte" class="' + (tab === "dashboard" ? "on" : "") + '">📊 Tableau de bord</a>'
+    + '<a href="#/compte?tab=commandes" class="' + (tab === "commandes" ? "on" : "") + '">📦 Commandes (' + my.length + ")</a>"
+    + '<a href="#/compte?tab=adresses" class="' + (tab === "adresses" ? "on" : "") + '">🏠 Adresses</a>'
+    + '<a href="#/compte?tab=details" class="' + (tab === "details" ? "on" : "") + '">⚙️ Détails du compte</a>'
+    + '<a href="#" onclick="logout();return false" style="color:var(--primary)">🚪 Déconnexion</a></div>';
+  let body = "";
+  if(tab === "commandes"){
+    body = '<div class="panel"><h3>Mes commandes</h3>' + (my.length ? '<div class="table-wrap"><table class="cart-table"><thead><tr><th>N° commande</th><th>Date</th><th>Total</th><th>Statut</th><th></th></tr></thead><tbody>'
+      + my.map(o => "<tr><td class=\"b\">" + o.num + "</td><td>" + dateFr(o.date) + "</td><td>" + fmt(o.total) + '</td><td><span class="status-chip ' + (o.status === "En attente de paiement" ? "st-en-attente" : "st-traitement") + '">' + esc(o.status) + '</span></td><td><a class="btn btn-sm btn-ghost" href="#/suivi?num=' + o.num + "&email=" + encodeURIComponent(o.client.email) + '">Suivre →</a></td></tr>').join("") + "</tbody></table></div>"
+      : '<p class="muted">Aucune commande pour le moment. <a href="#/boutique" style="color:var(--primary)">Découvrir la boutique →</a></p>') + "</div>";
+  } else if(tab === "adresses"){
+    const ad = store.get("sed_addresses", {});
+    body = '<div class="panel"><h3>Adresse de facturation & livraison</h3><form id="addrForm">'
+      + '<div class="frow"><div><label>Prénom</label><input value="' + esc(ad.first || user.first || "") + '"></div><div><label>Nom</label><input value="' + esc(ad.last || user.last || "") + '"></div></div>'
+      + '<div class="frow"><div><label>Ville</label><input id="adCity" value="' + esc(ad.city || "") + '" placeholder="Dapaong"></div><div><label>Quartier / adresse</label><input id="adAddr" value="' + esc(ad.addr || "") + '"></div></div>'
+      + '<div class="frow"><div><label>Téléphone</label><input id="adPhone" value="' + esc(ad.phone || "") + '"></div><div><label>Repère (optionnel)</label><input id="adNote" value="' + esc(ad.note || "") + '"></div></div>'
+      + '<button class="btn btn-primary">💾 Enregistrer l’adresse</button></form></div>';
+  } else if(tab === "details"){
+    body = '<div class="panel"><h3>Détails du compte</h3><form id="detForm">'
+      + '<div class="frow"><div><label>Prénom</label><input id="dtFirst" value="' + esc(user.first || "") + '"></div><div><label>Nom</label><input id="dtLast" value="' + esc(user.last || "") + '"></div></div>'
+      + '<div class="frow one"><label>Email (identifiant)</label><input value="' + esc(user.email) + '" disabled></div>'
+      + '<div class="frow"><div><label>Nouveau mot de passe</label><input type="password" id="dtPass" minlength="4" placeholder="••••••"></div><div><label>Confirmer</label><input type="password" id="dtPass2" placeholder="••••••"></div></div>'
+      + '<button class="btn btn-primary">💾 Enregistrer les modifications</button></form></div>';
+  } else {
+    const last = my[0];
+    body = '<div class="panel"><h3>📊 Bonjour ' + esc((user.first || "Client") + (user.last ? " " + user.last : "")) + " 👋</h3>"
+      + '<div class="stat-grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>' + my.length + "</b><span>commandes passées</span></div>"
+      + "<div class=\"stat\"><b>" + wishlist.length + "</b><span>articles en favoris</span></div>"
+      + '<div class="stat"><b>' + fmt(my.reduce((a, o) => a + o.total, 0)) + "</b><span>total dépensé</span></div></div>"
+      + (last ? '<p>Dernière commande : <b>' + last.num + "</b> (" + dateFr(last.date) + ") — <a href=\"#/suivi?num=" + last.num + "&email=" + encodeURIComponent(last.client.email) + '" style="color:var(--primary)">suivre →</a></p>' : '<p class="muted">Vous n’avez pas encore commandé. <a href="#/boutique" style="color:var(--primary)">Parcourir le catalogue →</a></p>')
+      + "</div>";
+  }
+  const h = pageband("Mon compte", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Mon compte", href:""}]))
+    + '<div class="container"><div class="acc-layout">' + menu + "<div>" + body + "</div></div></div>";
+  document.getElementById("app").innerHTML = h;
+  const af = document.getElementById("addrForm");
+  if(af) af.addEventListener("submit", e => { e.preventDefault(); store.set("sed_addresses", {first: user.first, last: user.last, city: document.getElementById("adCity").value, addr: document.getElementById("adAddr").value, phone: document.getElementById("adPhone").value, note: document.getElementById("adNote").value}); toast("✅ Adresse enregistrée."); });
+  const df = document.getElementById("detForm");
+  if(df) df.addEventListener("submit", e => { e.preventDefault();
+    const p1 = document.getElementById("dtPass").value, p2 = document.getElementById("dtPass2").value;
+    if(p1 && p1 !== p2){ toast("Les mots de passe ne correspondent pas.", true); return; }
+    user.first = document.getElementById("dtFirst").value; user.last = document.getElementById("dtLast").value; store.set("sed_user", user);
+    toast(p1 ? "✅ Profil et mot de passe mis à jour (démo)." : "✅ Profil mis à jour."); route();
+  });
+}
+function logout(){ user = null; store.del("sed_user"); toast("Vous êtes déconnecté(e)."); location.hash = "#/"; route(); }
+
+/* ---------- FAVORIS ---------- */
+function renderFavoris(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const list = wishlist.map(findProd).filter(Boolean);
+  const h = pageband("Mes favoris", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Favoris", href:""}]))
+    + '<div class="container">' + (list.length ? '<div class="grid-products">' + list.map(p => productCard(p)).join("") + "</div>"
+      : '<div class="empty-cart" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic">🤍</div><h2>Aucun favori pour l’instant</h2><p class="muted" style="margin:8px 0 16px">Cliquez sur le cœur d’un article pour le retrouver ici.</p><a class="btn btn-primary" href="#/boutique">Parcourir la boutique</a></div>') + "</div>";
+  document.getElementById("app").innerHTML = h;
+}
+
+/* ---------- ESPACE PRO ---------- */
+function renderPro(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const h = pageband("Espace Professionnel", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Espace Pro", href:""}]))
+    + '<div class="container"><div class="pro-hero"><h1>Équipez vos écoles, ONG et entreprises avec SED</h1>'
+    + "<p style=\"max-width:760px\">Achats groupés, prix dégressifs, devis officiel en 48 h, factures conformes pour vos bailleurs, livraison et installation sur site par nos techniciens. Basculez le site en <b>mode Professionnel</b> (barre rouge en haut) pour activer l’affichage pro partout.</p>"
+    + '<div style="margin-top:14px"><button class="btn" style="background:#fff;color:var(--green)" onclick="switchPro()">💼 Passer en mode Professionnel</button></div></div>'
+    + '<div class="pro-adv">'
+    + '<div class="panel"><div class="ic">📄</div><h3 style="margin:8px 0">Devis en 48 h</h3><p class="small muted">Documentation complète : description, quantités, prix unitaires, délais — prête pour vos dossiers de financement.</p></div>'
+    + '<div class="panel"><div class="ic">📉</div><h3 style="margin:8px 0">Prix dégressifs</h3><p class="small muted">À partir de 5 unités, les tarifs descendent. Pour les lots de 20+ postes, contactez-nous pour une offre dédiée.</p></div>'
+    + '<div class="panel"><div class="ic">🔧</div><h3 style="margin:8px 0">Suivi & maintenance</h3><p class="small muted">Contrats d’entretien annuels, garantie gérée localement, fourniture planifiée des consommables.</p></div></div>'
+    + '<div class="checkout-layout" style="grid-template-columns:minmax(0,1fr) 340px"><div class="panel"><h3>Demande de devis professionnel</h3><form id="proForm">'
+    + '<div class="frow"><div><label>Société / ONG / Établissement *</label><input required id="prSoc"></div><div><label>NIF / ICE (optionnel)</label><input id="prNif"></div></div>'
+    + '<div class="frow"><div><label>Personne de contact *</label><input required id="prName"></div><div><label>Téléphone *</label><input required id="prPhone"></div></div>'
+    + '<div class="frow"><div><label>Email *</label><input type="email" required id="prEmail"></div><div><label>Ville / localité *</label><input required id="prCity"></div></div>'
+    + '<div class="frow"><div><label>Besoin principal *</label><select id="prNeed" required><option>Ordinateurs portables</option><option>Ordinateurs de bureau</option><option>Imprimantes & consommables</option><option>Réseau & WiFi</option><option>Onduleurs / énergie</option><option>Vidéoprojecteurs</option><option>Formation professionnelle</option><option>Équipement complet (mixte)</option></select></div>'
+    + '<div><label>Quantité estimée</label><input id="prQty" placeholder="ex : 20 postes"></div></div>'
+    + '<div class="frow one"><label>Détails du projet *</label><textarea required id="prMsg" rows="4" placeholder="Décrivez votre besoin : usage, délais souhaités, budget indicatif..."></textarea></div>'
+    + '<button class="btn btn-green btn-lg">📨 Envoyer la demande de devis</button></form></div>'
+    + '<div><div class="side-box"><h4>Nos références</h4><div class="in">'
+    + "<p class=\"small\">🏫 Écoles et collèges : salles informatiques équipées et entretenues.</p><p class=\"small\">🏥 Centres de santé : postes de saisie et imprimantes de reçus.</p>"
+    + "<p class=\"small\">🌾 Projets agricoles : équipements de terrain et formation des agents.</p><p class=\"small\">🏪 PME et boutiques : caisses, WiFi, vidéosurveillance.</p>"
+    + '<p class="small muted" style="margin-top:8px">Réponse : 48 h ouvrées · ' + esc(CONFIG.email) + " · " + esc(CONFIG.phone) + "</p></div></div>"
+    + '<div class="side-banner" style="margin-top:14px"><b>📞 Parler à un chargé de compte</b><span>Directement par WhatsApp, du lundi au samedi.</span><a class="btn btn-sm btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">WhatsApp Pro</a></div></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+  document.getElementById("proForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const reqs = store.get("sed_pro", []);
+    reqs.push({date: new Date().toISOString(), soc: document.getElementById("prSoc").value, name: document.getElementById("prName").value, email: document.getElementById("prEmail").value, need: document.getElementById("prNeed").value});
+    store.set("sed_pro", reqs);
+    openModal('<h3 style="margin-bottom:10px">📨 Demande envoyée !</h3><p>Merci <b>' + esc(document.getElementById("prSoc").value) + "</b>. Notre chargé de compte professionnel vous répond sous <b>48 heures ouvrées</b> avec un devis détaillé. Référence de votre demande : <b>DEV-2026-" + String(reqs.length).padStart(3, "0") + "</b>.</p><button class=\"btn btn-primary\" style=\"margin-top:14px\" onclick=\"closeModal()\">Fermer</button>");
+    e.target.reset();
+  });
+}
+function switchPro(){ profile = "pro"; store.set("sed_profile", profile); applyProfile(); toast("💼 Mode Professionnel activé sur tout le site."); route(); }
+
+/* ---------- CONTACT ---------- */
+function renderContact(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const h = pageband("Contact & Boutique physique", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Contact", href:""}]))
+    + '<div class="container"><div class="checkout-layout"><div class="panel"><h3>📩 Écrivez-nous</h3><form id="ctForm">'
+    + '<div class="frow"><div><label>Nom complet *</label><input required id="ctName"></div><div><label>Téléphone</label><input id="ctPhone" placeholder="+228 ..."></div></div>'
+    + '<div class="frow"><div><label>Email *</label><input type="email" required id="ctEmail"></div><div><label>Sujet *</label><select id="ctSubj"><option>Question sur un produit</option><option>Suivi de commande</option><option>Service après-vente / garantie</option><option>Demande de devis professionnel</option><option>Formation SED ONG</option><option>Autre</option></select></div></div>'
+    + '<div class="frow one"><label>Message *</label><textarea required id="ctMsg" rows="5" placeholder="Votre message, avec le plus de détails possible..."></textarea></div>'
+    + '<button class="btn btn-primary btn-lg">📨 Envoyer le message</button></form></div>'
+    + '<div><div class="side-box"><h4>Coordonnées</h4><div class="in"><ul class="f-contact">'
+    + '<li><span class="ic">📍</span><span>' + esc(CONFIG.address) + "</span></li>"
+    + '<li><span class="ic">📞</span><span>' + esc(CONFIG.phone) + " / " + esc(CONFIG.phone2) + " (WhatsApp)</span></li>"
+    + '<li><span class="ic">✉️</span><span>' + esc(CONFIG.email) + "</span></li>"
+    + '<li><span class="ic">🕗</span><span>' + esc(CONFIG.hours) + "</span></li>"
+    + '<li><span class="ic">🚚</span><span>Livraison Dapaong 1-3 h · Lomé 24-48 h</span></li></ul></div></div>'
+    + '<div class="map-ph" style="margin-top:14px">🗺️<br><b>Boutique SED ONG — Dapaong</b><br><span class="small">Quartier Djon, Région des Savanes, Togo<br>(carte interactive à intégrer à la mise en ligne)</span></div>'
+    + '<div class="side-banner b2" style="margin-top:14px"><b>🟢 Réponse WhatsApp</b><span>Le canal le plus rapide : nous répondons en journée sous quelques minutes.</span><a class="btn btn-sm btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+  document.getElementById("ctForm").addEventListener("submit", e => { e.preventDefault(); toast("📨 Message envoyé ! Nous répondons sous 24 h ouvrées."); e.target.reset(); });
+}
+
+/* ---------- À PROPOS ---------- */
+function renderAbout(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const team = [["M.", "Direction & partenariats"], ["A.", "Responsable boutique"], ["K.", "Chef d’atelier technique"], ["D.", "Formations & suivi client"]];
+  const h = pageband("À propos de la Boutique SED ONG", crumbHtml([{t:"Accueil", href:"#/"}, {t:"À propos", href:""}]))
+    + '<div class="container"><div class="panel"><h2 style="margin-bottom:10px">Notre mission</h2>'
+    + "<p>La Boutique SED ONG est la branche commerciale de la SED ONG, organisation de solidarité active dans la Région des Savanes. Son objectif est double : rendre le matériel informatique neuf, fiable et abordable accessible aux familles, écoles et petites entreprises du nord Togo ; et générer les ressources qui financent les actions sociales et les formations professionnelles de l’ONG.</p>"
+    + "<p>Chaque achat soutient donc directement notre mission : les revenus de la boutique alimentent le centre de formation, l’accompagnement des groupes vulnérables et les projets communautaires. Acheter ici, c’est faire travailler une équipe locale et donner du sens à votre équipement.</p></div>"
+    + '<div class="stat-grid"><div class="stat"><b>6+</b><span>années au service du développement</span></div><div class="stat"><b>75+</b><span>références en catalogue</span></div><div class="stat"><b>48 h</b><span>pour un devis professionnel</span></div><div class="stat"><b>100 %</b><span>garanties gérées localement</span></div></div>'
+    + '<div class="val-grid">'
+    + '<div class="panel"><h3 style="margin-bottom:6px">🤝 Solidarité</h3><p class="small muted">Des prix honnêtes, des facilités pour les écoles et ONG partenaires, et un accompagnement gratuit après l’achat.</p></div>'
+    + '<div class="panel"><h3 style="margin-bottom:6px">🛡️ Confiance</h3><p class="small muted">Matériel neuf certifié original, garanties réellement honorées par notre atelier de Dapaong, conseils sans survente.</p></div>'
+    + '<div class="panel"><h3 style="margin-bottom:6px">🎓 Transmission</h3><p class="small muted">Formations bureautique et maintenance, sensibilisation des clients à l’entretien et à la sécurité numérique.</p></div></div>'
+    + '<div class="panel"><h2 style="margin-bottom:14px">Notre équipe</h2><div class="grid-products g3">'
+    + team.map(t => '<div style="text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px"><div style="width:64px;height:64px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;margin:0 auto 10px">' + t[0] + "</div><b>" + esc(t[1]) + "</b><div class=\"small muted\">Équipe SED ONG</div></div>").join("")
+    + "</div><p class=\"small muted\" style=\"margin-top:10px\">(Présentation d’équipe : remplaçez ces cartes par les noms et photos réels de vos collaborateurs.)</p></div>"
+    + '<div class="banner-promo"><div class="bpromo" style="background:linear-gradient(135deg,#12233d,#2f79c4)"><h3>Rencontrer l’équipe ?</h3><p class="small">Passez à la boutique de Dapaong : testez le matériel avant d’acheter.</p><a class="btn btn-sm" style="background:#fff;color:var(--dark)" href="#/contact">Nous trouver</a></div>'
+    + '<div class="bpromo" style="background:linear-gradient(135deg,#5e1a12,#b4391f)"><h3>Rejoindre une formation</h3><p class="small">Bureautique en 10 jours ou maintenance en 1 mois — inscriptions ouvertes.</p><a class="btn btn-sm" style="background:#fff;color:var(--primary)" href="#/categorie/logiciels-accessoires?sous=formations">Voir les formations</a></div></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+
+/* ---------- BLOG ---------- */
+function renderBlog(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const h = pageband("Blog & Actualités de la boutique", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Blog", href:""}]))
+    + '<div class="container"><div class="blog-grid">' + BLOG.map(b => blogCard(b)).join("") + "</div>"
+    + '<div class="affine" style="margin-top:22px"><b>Catégories :</b> ' + [...new Set(BLOG.map(b => b.cat))].map(c => '<a href="#/blog">' + esc(c) + "</a>").join("") + "</div></div>";
+  document.getElementById("app").innerHTML = h;
+}
+function renderArticle(id){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const b = BLOG.find(x => x.id === id);
+  if(!b){ render404(); return; }
+  const others = BLOG.filter(x => x.id !== id).slice(0, 3);
+  const h = '<div class="container" style="max-width:860px;margin-top:20px"><div class="crumb">' + crumbHtml([{t:"Accueil", href:"#/"}, {t:"Blog", href:"#/blog"}, {t:b.title.slice(0, 40) + "…", href:""}]) + "</div>"
+    + '<article class="panel"><div class="bimg" style="' + gradOf("logiciels-accessoires") + ';height:170px;border-radius:var(--radius-sm);font-size:64px">' + b.emoji + "</div>"
+    + '<div class="bmeta" style="margin:14px 0 6px"><span class="badge new">' + esc(b.cat) + '</span><span class="muted">' + dateFr(b.date) + "</span></div>"
+    + '<h1 style="font-size:clamp(20px,3vw,30px);margin-bottom:14px">' + esc(b.title) + "</h1>"
+    + b.body.map(p => '<p style="margin-bottom:12px">' + esc(p) + "</p>").join("")
+    + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/blog">← Tous les articles</a></div></article>'
+    + '<h2 class="section-title" style="margin-top:28px">À lire aussi</h2><div class="blog-grid">' + others.map(x => blogCard(x)).join("") + "</div></div>";
+  document.getElementById("app").innerHTML = h;
+}
+
+/* ---------- PAGES STATIQUES ---------- */
+function renderPage(slug){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const pg = PAGES[slug];
+  if(!pg){ render404(); return; }
+  let body;
+  if(pg.faq){
+    body = pg.faq.map(qa => '<details style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 16px;margin-bottom:10px;background:var(--card)"><summary style="font-weight:700;cursor:pointer">' + esc(qa[0]) + '</summary><p class="small" style="margin-top:8px">' + esc(qa[1]) + "</p></details>").join("");
+  } else {
+    body = pg.html.map((par, i) => "<p style=\"margin-bottom:12px\">" + (i === 0 ? "<b>" + esc(par) + "</b>" : esc(par)) + "</p>").join("");
+  }
+  const h = pageband(pg.title, crumbHtml([{t:"Accueil", href:"#/"}, {t:pg.title, href:""}]))
+    + '<div class="container" style="max-width:860px"><div class="panel"><h2 style="margin-bottom:14px">' + pg.emoji + " " + esc(pg.title) + "</h2>" + body + "</div></div>";
+  document.getElementById("app").innerHTML = h;
+}
+
+/* ---------- 404 ---------- */
+function render404(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const stock = PRODUCTS.filter(p => p.stock === "in").slice(0, 6);
+  const h = '<div class="notfound"><div class="code">404</div><h2>Page non disponible</h2><p class="muted" style="margin:8px 0 18px">La page demandée n’existe pas ou a été déplacée. Retournez à l’accueil ou parcourez nos derniers articles en stock.</p>'
+    + '<a class="btn btn-primary" href="#/">🏠 Retour à l’accueil</a> <a class="btn btn-ghost" href="#/boutique">Voir la boutique</a></div>'
+    + carousel("car404", "NOS DERNIERS ARTICLES EN STOCK", stock) + newsletterBand();
+  document.getElementById("app").innerHTML = h;
+  bindNews2();
+}
+
+/* =====================================================
+   ROUTEUR
+   ===================================================== */
+function route(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  closeModal();
+  document.getElementById("drawer").classList.remove("open");
+  document.getElementById("drawerBg").classList.remove("show");
+  const hash = location.hash.replace(/^#\/?/, "");
+  const qi = hash.indexOf("?");
+  const path = qi >= 0 ? hash.slice(0, qi) : hash;
+  const qs = qi >= 0 ? hash.slice(qi + 1) : "";
+  const parts = path.split("/").filter(Boolean);
+  updateCartUI();
+  window.scrollTo(0, 0);
+  if(parts.length === 0){ renderHome(); }
+  else if(parts[0] === "boutique"){ renderBoutique(qs); }
+  else if(parts[0] === "categorie" && parts[1]){ renderCategorie(decodeURIComponent(parts[1]), qs); }
+  else if(parts[0] === "produit" && parts[1]){ renderProduit(decodeURIComponent(parts[1])); }
+  else if(parts[0] === "panier"){ renderCart(); }
+  else if(parts[0] === "commande"){ renderCheckout(); }
+  else if(parts[0] === "commande-recue"){ renderOrderDone(parts[1] || ""); }
+  else if(parts[0] === "suivi"){ renderSuivi(qs); }
+  else if(parts[0] === "compte"){ renderAccount(qs); }
+  else if(parts[0] === "favoris"){ renderFavoris(); }
+  else if(parts[0] === "espace-pro"){ renderPro(); }
+  else if(parts[0] === "contact"){ renderContact(); }
+  else if(parts[0] === "a-propos"){ renderAbout(); }
+  else if(parts[0] === "blog" && parts[1]){ renderArticle(parts[1]); }
+  else if(parts[0] === "blog"){ renderBlog(); }
+  else if(parts[0] === "page" && parts[1]){ renderPage(parts[1]); }
+  else { render404(); }
+  updateCartUI();
+}
+
+/* ---------- initialisation ---------- */
+renderNav();
+renderDrawer();
+renderFooter();
+initSearch();
+initChrome();
+applyTheme();
+applyProfile();
+updateCartUI();
+route();
+window.addEventListener("hashchange", route);
+</script>
+</body>
+</html>

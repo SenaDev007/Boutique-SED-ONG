@@ -1,0 +1,231 @@
+<script>
+/* =====================================================
+   NOYAU — état, utilitaires, chrome (header/nav/footer), routeur
+   ===================================================== */
+const store = {
+  get(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v === null || v === undefined ? d : v; }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} },
+  del(k){ localStorage.removeItem(k); }
+};
+let cart = store.get("sed_cart", []);
+let wishlist = store.get("sed_wishlist", []);
+let orders = store.get("sed_orders", []);
+let user = store.get("sed_user", null);
+let reviews = store.get("sed_reviews", []);
+let coupon = store.get("sed_coupon", null);
+let profile = store.get("sed_profile", "public");
+let theme = store.get("sed_theme", "light");
+
+/* ---------- utilitaires ---------- */
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " CFA";
+const findProd = ref => PRODUCTS.find(p => p.id === ref || p.slug === ref);
+const catBySlug = s => CATS.find(c => c.slug === s);
+const subName = (catSlug, subSlug) => { const c = catBySlug(catSlug); if(!c || !subSlug) return ""; const s = c.subs.find(x => x.slug === subSlug); return s ? s.name : ""; };
+const discPct = p => p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
+const starsHtml = n => { let h = ""; for(let i = 1; i <= 5; i++) h += i <= n ? "★" : "☆"; return h; };
+const avgStars = pid => { const rs = allReviews(pid); if(!rs.length) return 0; return Math.round(rs.reduce((a,r)=>a+r.stars,0)/rs.length); };
+const allReviews = pid => SEED_REVIEWS.filter(r => r.prod === pid).concat(reviews.filter(r => r.prod === pid));
+const dateFr = d => { try{ return new Date(d).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}); }catch(e){ return d; } };
+
+const GRAD = {
+  "ordinateurs-portables":["#1e4d86","#2f79c4"], "ordinateurs-bureau":["#12405e","#1f6fb2"],
+  "ecrans-moniteurs":["#0f3a5e","#1c7bb8"], "imprimantes":["#5e1a12","#b4391f"],
+  "scanners":["#4a3a10","#a67c1a"], "consommables":["#4a1420","#a03252"],
+  "equipements-reseau":["#0e3a33","#1f9d6f"], "onduleurs":["#33220a","#8a641c"],
+  "video-projecteurs":["#2b1a4e","#5f43b8"], "stockage":["#14324e","#3a6ea8"],
+  "logiciels-accessoires":["#0f2a3f","#2a7a8c"]
+};
+const gradOf = slug => { const g = GRAD[slug] || ["#1e4d86","#2f79c4"]; return "background:linear-gradient(135deg," + g[0] + "," + g[1] + ")"; };
+const thumbHtml = (p, cls) => '<div class="' + (cls || "thumb") + '" style="' + gradOf(p.cat) + ';color:#fff">' + (ICONS[p.icon] || ICONS.accessory) + "</div>";
+const thumbMini = (p, size) => '<span class="thumb-mini" style="' + gradOf(p.cat) + ';color:#fff;width:' + (size||52) + 'px;height:' + (size||52) + 'px;display:inline-grid;place-items:center">' + (ICONS[p.icon] || ICONS.accessory) + "</span>";
+
+/* ---------- état panier / favoris ---------- */
+const cartCount = () => cart.reduce((a, l) => a + l.qty, 0);
+const cartSubtotal = () => cart.reduce((a, l) => { const p = findProd(l.id); return p ? a + p.price * l.qty : a; }, 0);
+const discountAmt = () => coupon ? Math.round(cartSubtotal() * coupon.rate) : 0;
+function saveCart(){ store.set("sed_cart", cart); updateCartUI(); }
+function addToCart(id, qty){
+  const p = findProd(id); if(!p) return;
+  qty = qty || 1;
+  const l = cart.find(x => x.id === id);
+  if(l) l.qty += qty; else cart.push({id, qty});
+  saveCart(); toast("🛒 " + p.name.slice(0, 40) + "... ajouté au panier");
+}
+function setQty(id, q){ const l = cart.find(x => x.id === id); if(!l) return; l.qty = Math.max(1, Math.min(99, q)); saveCart(); route(); }
+function removeFromCart(id){ cart = cart.filter(x => x.id !== id); saveCart(); route(); }
+function toggleWish(id){
+  const i = wishlist.indexOf(id);
+  if(i >= 0) wishlist.splice(i, 1); else wishlist.push(id);
+  store.set("sed_wishlist", wishlist); updateCartUI();
+  toast(i >= 0 ? "Retiré des favoris" : "❤️ Ajouté aux favoris");
+  if(location.hash.startsWith("#/favoris")) route();
+}
+function updateCartUI(){
+  const c = document.getElementById("cartCount"), t = document.getElementById("cartTotal"), w = document.getElementById("wishCount");
+  if(c) c.textContent = cartCount();
+  if(t) t.textContent = fmt(cartSubtotal());
+  if(w){ w.textContent = wishlist.length; w.classList.toggle("hide", wishlist.length === 0); }
+}
+
+/* ---------- toasts & modal ---------- */
+function toast(msg, err){
+  const z = document.getElementById("toastZone");
+  const d = document.createElement("div");
+  d.className = "toast" + (err ? " err" : "");
+  d.innerHTML = msg;
+  z.appendChild(d);
+  setTimeout(() => { d.style.opacity = "0"; d.style.transition = "opacity .4s"; setTimeout(() => d.remove(), 420); }, 2600);
+}
+function openModal(html){ document.getElementById("modalBox").innerHTML = '<button class="x" onclick="closeModal()" aria-label="Fermer">✕</button>' + html; document.getElementById("modalBg").classList.add("show"); }
+function closeModal(){ document.getElementById("modalBg").classList.remove("show"); }
+document.getElementById("modalBg").addEventListener("click", e => { if(e.target === e.currentTarget) closeModal(); });
+
+/* ---------- chrome : nav / mega menu ---------- */
+function renderNav(){
+  const icons = { "ordinateurs-portables":"💻", "ordinateurs-bureau":"🖥️", "ecrans-moniteurs":"📺", "imprimantes":"🖨️", "scanners":"📄", "consommables":"🧴", "equipements-reseau":"📡", "onduleurs":"🔋", "video-projecteurs":"📽️", "stockage":"💾", "logiciels-accessoires":"🛠️" };
+  let h = '<div class="nav-in" id="navIn">';
+  h += '<a class="nav-link" href="#/boutique">🏠 Accueil Boutique</a>';
+  CATS.forEach(c => {
+    h += '<div class="nav-item"><a class="nav-link" href="#/categorie/' + c.slug + '">' + (icons[c.slug] || "▪") + " " + esc(c.name) + (c.subs.length ? " ▾" : "") + "</a>";
+    if(c.subs.length){
+      h += '<div class="mega' + (c.subs.length >= 5 ? " wide" : "") + '"><div class="mhead">' + esc(c.name) + " — toutes les sous-catégories</div>";
+      c.subs.forEach(s => { h += '<a href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; });
+      h += '<div class="mega-promo">💡 <b>Besoin d’un conseil ?</b> Nos techniciens répondent au ' + esc(CONFIG.phone) + " ou via WhatsApp.</div></div>";
+    }
+    h += "</div>";
+  });
+  h += '<div class="nav-item"><a class="nav-link" href="#/boutique?filtre=promo" style="color:#ffb3ad">🔥 En promo</a></div>';
+  h += '<div class="nav-item"><a class="nav-link" href="#/espace-pro">💼 Espace Pro</a></div>';
+  h += '<div class="nav-item"><a class="nav-link" href="#/blog">📰 Blog</a></div>';
+  h += "</div>";
+  document.getElementById("mainNav").innerHTML = h;
+}
+
+/* ---------- chrome : drawer mobile ---------- */
+function renderDrawer(){
+  let h = "";
+  h += '<a class="dlink" href="#/boutique">🏠 Boutique</a>';
+  CATS.forEach(c => {
+    h += '<a class="dlink" href="#/categorie/' + c.slug + '">' + esc(c.name) + "</a>";
+    if(c.subs.length){ h += '<div class="dsub">'; c.subs.forEach(s => { h += '<a href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; }); h += "</div>"; }
+  });
+  h += '<a class="dlink" href="#/boutique?filtre=promo">🔥 En promo</a>';
+  h += '<a class="dlink" href="#/espace-pro">💼 Espace Pro</a>';
+  h += '<a class="dlink" href="#/suivi">📦 Suivre ma commande</a>';
+  h += '<a class="dlink" href="#/compte">👤 Mon compte</a>';
+  h += '<a class="dlink" href="#/a-propos">ℹ️ À propos de SED ONG</a>';
+  h += '<a class="dlink" href="#/contact">📞 Contact</a>';
+  document.getElementById("drawerContent").innerHTML = h;
+}
+
+/* ---------- chrome : footer ---------- */
+function renderFooter(){
+  let catsCol = "";
+  CATS.slice(0, 7).forEach(c => { catsCol += '<li><a href="#/categorie/' + c.slug + '">' + esc(c.name) + "</a></li>"; });
+  const h = '<div class="f-grid">'
+    + '<div class="f-about"><h4>Boutique SED ONG</h4>'
+    + '<p>La boutique en ligne de la SED ONG : matériel informatique neuf, imprimantes, consommables, réseau et formations, au service de la solidarité et du développement local au Togo.</p>'
+    + '<div class="socials"><a href="#" title="Facebook" aria-label="Facebook">f</a><a href="#" title="X" aria-label="X">𝕏</a><a href="https://wa.me/' + CONFIG.whatsapp + '" title="WhatsApp" aria-label="WhatsApp">🟢</a><a href="#" title="LinkedIn" aria-label="LinkedIn">in</a><a href="#/blog" title="Blog" aria-label="Blog">📰</a></div></div>'
+    + '<div><h4>Accès rapide</h4><ul>' + catsCol + "</ul></div>"
+    + '<div><h4>Plus d’accès</h4><ul>'
+    + '<li><a href="#/compte">Mon Compte</a></li><li><a href="#/suivi">Suivre ma Commande</a></li>'
+    + '<li><a href="#/espace-pro">Espace Professionnel</a></li><li><a href="#/blog">Blog / Actualités</a></li>'
+    + '<li><a href="#/favoris">Mes favoris</a></li><li><a href="#/page/faq">FAQ</a></li></ul></div>'
+    + '<div><h4>Service client</h4><ul class="f-contact">'
+    + '<li><span class="ic">📞</span><span>24/7 — ' + esc(CONFIG.phone) + "<br>" + esc(CONFIG.phone2) + "</span></li>"
+    + '<li><span class="ic">📍</span><span>' + esc(CONFIG.address) + "</span></li>"
+    + '<li><span class="ic">✉️</span><span>' + esc(CONFIG.email) + "</span></li>"
+    + '<li><span class="ic">🕗</span><span>' + esc(CONFIG.hours) + "</span></li>"
+    + '<li><span class="ic">⏱️</span><span>Livraison : ' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></li></ul>"
+    + '<h4 style="margin-top:16px">Newsletter</h4><form id="newsForm"><div style="display:flex;gap:0"><input type="email" required placeholder="Votre email" aria-label="Email newsletter"><button class="btn btn-primary" type="submit">OK</button></div></form></div>'
+    + "</div>"
+    + '<div class="f-bottom"><div class="f-bottom-in"><span>© 2022–2026 Boutique SED ONG — Tous droits réservés.</span>'
+    + '<span style="display:flex;gap:14px;flex-wrap:wrap"><a href="#/page/cgv">CGV</a><a href="#/page/confidentialite">Confidentialité</a><a href="#/page/livraison">Livraison & retours</a></span>'
+    + '<div class="paybadges"><b class="small">Nous acceptons :</b> <span>T-Money</span><span>Flooz</span><span>VISA</span><span>Mastercard</span><span>À la livraison</span></div></div></div>';
+  document.getElementById("siteFooter").innerHTML = h;
+  const nf = document.getElementById("newsForm");
+  if(nf) nf.addEventListener("submit", e => { e.preventDefault(); toast("📩 Merci ! Vous êtes abonné(e) aux nouveautés SED."); nf.reset(); });
+}
+
+/* ---------- recherche ---------- */
+function initSearch(){
+  const sel = document.getElementById("searchCat"), inp = document.getElementById("searchInput"), box = document.getElementById("suggestBox");
+  CATS.forEach(c => { const o = document.createElement("option"); o.value = c.slug; o.textContent = c.name; sel.appendChild(o); });
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim().toLowerCase();
+    if(q.length < 2){ box.classList.add("hide"); return; }
+    const res = PRODUCTS.filter(p => (p.name + " " + p.brand + " " + p.attrs).toLowerCase().includes(q)).slice(0, 6);
+    if(!res.length){ box.innerHTML = '<a href="#">Aucun article ne correspond à « ' + esc(inp.value) + ' »</a>'; box.classList.remove("hide"); return; }
+    box.innerHTML = res.map(p => '<a href="#/produit/' + p.slug + '">' + thumbMini(p, 38) + '<span style="flex:1">' + esc(p.name) + '<br><b class="small" style="color:var(--primary)">' + fmt(p.price) + "</b></span></a>").join("");
+    box.classList.remove("hide");
+  });
+  inp.addEventListener("blur", () => setTimeout(() => box.classList.add("hide"), 180));
+  document.getElementById("searchForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const q = inp.value.trim();
+    if(!q) return;
+    location.hash = "#/boutique?q=" + encodeURIComponent(q) + (sel.value ? "&cat=" + sel.value : "");
+    box.classList.add("hide");
+  });
+}
+
+/* ---------- thème / profil / flottants ---------- */
+function applyTheme(){
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+}
+function applyProfile(){
+  document.documentElement.setAttribute("data-profile", profile);
+  document.querySelectorAll("#profileSwitch button").forEach(b => b.classList.toggle("active", b.dataset.profile === profile));
+}
+function initChrome(){
+  document.querySelectorAll("#profileSwitch button").forEach(b => b.addEventListener("click", () => {
+    profile = b.dataset.profile; store.set("sed_profile", profile); applyProfile();
+    toast(profile === "pro" ? "💼 Mode Professionnel : tarifs et devis dédiés" : "🏠 Mode Grand Public");
+    route();
+  }));
+  document.getElementById("themeBtn").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; store.set("sed_theme", theme); applyTheme(); });
+  document.getElementById("toTopBtn").addEventListener("click", () => window.scrollTo({top:0, behavior:"smooth"}));
+  window.addEventListener("scroll", () => { document.getElementById("toTopBtn").style.display = window.scrollY > 500 ? "grid" : "none"; });
+  const bg = document.getElementById("drawerBg"), dr = document.getElementById("drawer");
+  const close = () => { bg.classList.remove("show"); dr.classList.remove("open"); };
+  document.getElementById("burgerBtn").addEventListener("click", () => { bg.classList.add("show"); dr.classList.add("open"); });
+  document.getElementById("drawerClose").addEventListener("click", close);
+  bg.addEventListener("click", close);
+  document.getElementById("accountIcon").addEventListener("click", () => {});
+}
+
+/* ---------- moteur de grille boutique / catégorie ---------- */
+function productCard(p, list){
+  const d = discPct(p), wl = wishlist.includes(p.id);
+  const stockBadge = p.stock === "cmd" ? '<span class="badge cmd">Sur commande</span>' : "";
+  if(list){
+    return '<div class="pcard list-row"><div class="badges">' + (d ? '<span class="badge disc">-' + d + "%</span>" : "") + (p.isNew ? '<span class="badge new">NEW</span>' : "") + stockBadge + "</div>"
+      + thumbHtml(p) + '<div class="info"><div class="attrs">' + esc(p.attrs) + "</div><h3>" + linkProd(p) + "</h3>"
+      + '<div class="small muted" style="margin-top:6px">' + esc(p.desc.slice(0, 130)) + "…</div></div>"
+      + '<div class="pfoot"><div><div class="price' + (d ? " red" : "") + '">' + fmt(p.price) + (d ? ' <span class="old-price">' + fmt(p.old) + "</span>" : "") + "</div>"
+      + '<div class="small muted">' + esc(p.brand) + "</div></div>"
+      + '<div style="display:flex;gap:8px"><button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">🛒</button>'
+      + '<a class="btn btn-sm btn-ghost" href="#/produit/' + p.slug + '">Détails</a></div></div></div>';
+  }
+  return '<div class="pcard"><div class="badges">' + (d ? '<span class="badge disc">-' + d + "%</span>" : "") + (p.isNew ? '<span class="badge new">NEW</span>' : "") + stockBadge + "</div>"
+    + '<button class="wl-btn' + (wl ? " on" : "") + '" onclick="toggleWish(\'' + p.id + '\')" title="Favoris">' + (wl ? "❤️" : "🤍") + "</button>"
+    + '<a href="#/produit/' + p.slug + '" style="display:block">' + thumbHtml(p) + "</a>"
+    + '<div class="attrs">' + esc(p.attrs) + "</div>"
+    + "<h3>" + linkProd(p) + "</h3>"
+    + '<div class="pfoot"><div class="price' + (d ? " red" : "") + '">' + fmt(p.price) + (d ? ' <span class="old-price">' + fmt(p.old) + "</span>" : "") + "</div>"
+    + '<button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">🛒</button></div></div>';
+}
+const linkProd = p => '<a href="#/produit/' + p.slug + '">' + esc(p.name) + "</a>";
+
+function sortProducts(arr, tri){
+  const a = arr.slice();
+  if(tri === "prix-croissant") a.sort((x, y) => x.price - y.price);
+  else if(tri === "prix-decroissant") a.sort((x, y) => y.price - x.price);
+  else if(tri === "nom") a.sort((x, y) => x.name.localeCompare(y.name, "fr"));
+  else if(tri === "promo") a.sort((x, y) => discPct(y) - discPct(x));
+  else a.sort((x, y) => (y.isNew ? 1 : 0) - (x.isNew ? 1 : 0) || PRODUCTS.indexOf(y) - PRODUCTS.indexOf(x));
+  return a;
+}
+</script>

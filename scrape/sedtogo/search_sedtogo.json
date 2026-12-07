@@ -1,0 +1,95 @@
+🚀 Initializing Z-AI SDK...
+🚀 Invoking function: web_search...
+[
+  {
+    "url": "https://sedtogo.org/cart-3",
+    "name": "Cart - SED-TOGO",
+    "snippet": "SED-TOGO +228 92 43 92 65 ongsedtogo@gmail.com. Your cart is currently empty. Copyright ©2022 SED-TOGO. All Rights Reserved Notifications",
+    "host_name": "sedtogo.org",
+    "rank": 0,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://sedtogo.org/donation-failed",
+    "name": "Donation Failed - SED-TOGO",
+    "snippet": "We're sorry, your donation failed to process. Donation Failed - SED-TOGO +228 92 43 92 65 ongsedtogo@gmail.com. We're sorry, your donation failed to process. ...",
+    "host_name": "sedtogo.org",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://sedtogo.org/team-details",
+    "name": "Team Details - SED-TOGO",
+    "snippet": "+228 92 43 92 65 ongsedtogo@gmail.com. Signup or Login · logo · QUI SOMMES-NOUS ? Notre vision · Notre mission · Nos membres · Les militants SED-TOGO · Les ...",
+    "host_name": "sedtogo.org",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://sedtogo.org/tag/design",
+    "name": "Design - SED-TOGO",
+    "snippet": "Inspire Design Decision With Ott Storch When Idea How To Space And Kern Punctuation. 17 March 2021 sedtogo No Comments. Nancy boy Charles down the pub get ...",
+    "host_name": "sedtogo.org",
+    "rank": 3,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://togofriends.org/programs",
+    "name": "Books2GoTOGO Project",
+    "snippet": "We will be going to Togo when that happens to visit the sites where the books have been distributed and you are invited to join us on the trip.",
+    "host_name": "togofriends.org",
+    "rank": 4,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.styleherempowered.org/copy-of-2027-uniform-fund",
+    "name": "Annual Fund",
+    "snippet": "This fund supports our student programs, employs and educates our team through Paid-to-Learn, and cares for their children on-site.",
+    "host_name": "www.styleherempowered.org",
+    "rank": 5,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.facebook.com/cnn/posts/in-togo-these-school-uniforms-are-at-the-center-of-a-movement-offering-girls-and/868775961781723",
+    "name": "In Togo, these school uniforms are at the center of a movement offering",
+    "snippet": "In Togo, these school uniforms are at the center of a movement offering girls and women a chance to build better lives.",
+    "host_name": "www.facebook.com",
+    "rank": 6,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.educationtogo.org",
+    "name": "Education Togo – Education for a better future",
+    "snippet": "Our goal is simple yet ambitious: we want to improve the education of children and young people in Togo by building schools.",
+    "host_name": "www.educationtogo.org",
+    "rank": 7,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.tenbythree.org/togo",
+    "name": "Togo | Ten by Three",
+    "snippet": "Nestled between Ghana and Benin, Togo is home to rich cultural heritage and diverse ethnic groups whose customs are preserved through craft.",
+    "host_name": "www.tenbythree.org",
+    "rank": 8,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://sedtogo.org/events/tag/event/day/2021-08-04",
+    "name": "event - SED-TOGO",
+    "snippet": "Event Views Navigation · Child Care Conference · Little Smashing Stories · Front End And Design · Benefit To Clean World · Always Helps Hopeless · Play For The ...",
+    "host_name": "sedtogo.org",
+    "rank": 9,
+    "date": "",
+    "favicon": ""
+  }
+]
+🎉 Function invocation completed!

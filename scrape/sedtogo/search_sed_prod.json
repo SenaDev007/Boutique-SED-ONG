@@ -1,0 +1,95 @@
+🚀 Initializing Z-AI SDK...
+🚀 Invoking function: web_search...
+[
+  {
+    "url": "https://www.instagram.com/cuteng2007",
+    "name": "EVERYTHING FAB BY CUTENG (@cuteng2007) - Instagram",
+    "snippet": "MY THOUGHTS This fragrance is so calming, the mint is like a soothing song to the mind, when I wear this fragrance, it feels like I can go through the day ...",
+    "host_name": "www.instagram.com",
+    "rank": 0,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.google.com/url?opi=89978449&q=CAESZAHEIkXXol0YEi4UlEOh0rvrnBlwpsdIWmtAO9Y886Ko68PbtpqmYLd-KHbfT0q4ZEpDOL05JkRqPGDQZ0-SzH1DNaXisqgRMeRUpq8wsMstJUwj7zW0XJIWnJvqfXDpirPfmlw&sa=U&uoh=3&ved=2ahUKEwjHvPy_hMKYAxVba_UHHTRdLfAQFnoECAYQAg&usg=AOvVaw0HjtrN24JNFetRMtCgmvoE",
+    "name": "Il y a bientôt un an nous vous annonçions notre déménagement sur",
+    "snippet": "Jul 3, 2022 · Il y a bientôt un an nous vous annonçions notre déménagement sur Lome, au Togo et notre désir ardent d'aller à la découverte de nouveaux ...",
+    "host_name": "www.google.com",
+    "rank": 1,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.google.com/url?opi=89978449&q=CAESZgHEIkXXgcSulLCLZkr6rk2hBjNrpP5lgK83jZtxAG_vbmRkwdXaP4x-0DyH3L_p2B23bd5FjcBMAAJVkXMZBo9DFcFerEGMy-88YsKRiwl-_OZVY3UHOXYYW30hkK9ZbqnX3hJWqg&sa=U&uoh=3&ved=2ahUKEwjHvPy_hMKYAxVba_UHHTRdLfAQFnoECAsQAg&usg=AOvVaw2pn1rUkfqea60pMButnF6l",
+    "name": "SHOPS (14) - Made in Togo",
+    "snippet": "Madeintogo.com est une plateforme de commerce électronique qui propose à ses clients, des produits typiquement togolais. La plateforme est développée par MADE ...",
+    "host_name": "www.google.com",
+    "rank": 2,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.google.com/url?opi=89978449&q=CAEScgHEIkXXxhGMwdKqbP2mLyay1biBYk8bYBpgWI0dTvHVjL79EzNaMMGmkm9zdl1magk_OzKDfmdSricDGh7p-ezdVVnKl_psXLEk8Smb22fgYOtM31OGENPUKQIiuQb9-Rcd8nrmT2F3y3M6Fj2l_yA9GA&sa=U&uoh=3&ved=2ahUKEwjHvPy_hMKYAxVba_UHHTRdLfAQFnoECBMQAg&usg=AOvVaw102BkAUMCN7qTJcdTj-te7",
+    "name": "Couture express à dapaong - Facebook",
+    "snippet": "Couture express à dapaong, Dapaong. 915 atsegite · 1 honetaz hizketan. Design & fashion. ... Dapaong, Togo. Details. +228 91 72 56 00. Contact info. Argazkiak.",
+    "host_name": "www.google.com",
+    "rank": 3,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.google.com/url?opi=89978449&q=CAESZgHEIkXX0pg4YtWD95v1u6MPW_ue-gdv8DfKr0T_67t5WVIZ8p_VTFiUkoPa2lqwz8-vy0T9RgNGvKS_Ji7uu8UlZ1eFQRJ7_fFTRkBIbGiMJoFNjZHWBx-J8IJzxL-gBL4RYoj6Fw&sa=U&uoh=3&ved=2ahUKEwjHvPy_hMKYAxVba_UHHTRdLfAQFnoECAkQAg&usg=AOvVaw0W1PMzr__e9Ouwe5RqDE5B",
+    "name": "SHOPS (20) - Made in Togo",
+    "snippet": "Madeintogo.com est une plateforme de commerce électronique qui propose à ses clients, des produits typiquement togolais. La plateforme est développée par MADE ...",
+    "host_name": "www.google.com",
+    "rank": 4,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.google.com/url?opi=89978449&q=CAESZAHEIkXX3-ZpfoQtabONScmQz_Va-9pN5kkCKBYss4BKoNMiQgGP-S1oVQSzLfgXft7f-QuI34BPzrovi7MlvgvaWrm5wjxwMzaVnSz8e2SIsstK4iL_xlouc1d2ikPoNURgIy0&sa=U&uoh=3&ved=2ahUKEwjHvPy_hMKYAxVba_UHHTRdLfAQFnoECA4QAg&usg=AOvVaw0-dgme_540jsgve32Riy2z",
+    "name": "Lome is still good to me       @la_maison_dahoe @africadou",
+    "snippet": "Jun 21, 2022 · [LAST LEARNING OF 2023] Mes dernières leçons tirées de 2023 et inspirées de mon apparition dans la 2e saison de la série togolaise     ...",
+    "host_name": "www.google.com",
+    "rank": 5,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.google.com/url?opi=89978449&q=CAESbgHEIkXXh674gRW0SbonKnc7fCdng6-1n_95yZDovlo0aWW2HkfQ0gKkLZmJEFMsxM-9rlk-iC9VNP3IyIp3FegG0rqIpJWdAlQlH3vgiwCICgdl3qKKP2ZUxcevhJZQRo3Pm_Y7eNCFeaP0Ivgg&sa=U&uoh=3&ved=2ahUKEwjHvPy_hMKYAxVba_UHHTRdLfAQFnoECAwQAg&usg=AOvVaw3EIE0tWnZUgb26IiibGgxh",
+    "name": "Disign and fashion center (@100051260816445) - Mentions",
+    "snippet": "Disign and fashion center, Lomé. 7 followers. developpement de mon secteur d'activite de Disign et la promotion de la couture togolaise.",
+    "host_name": "www.google.com",
+    "rank": 6,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.google.com/url?opi=89978449&q=CAESfAHEIkXXJvegkha0Q7-9LnfwUF_MsOkw84HyhYrI8ZjHlygKB1hs6WT48UTNQw7osRvaSLunSV-FqxczB1rTJUOpkKu4NxULZI30VsWTI7CnPej79VlYvTqzmjTIdohBqcy9GYXWXc-VBbnx1fzPcsa-wKb9wZMuZUhYtlI&sa=U&uoh=3&ved=2ahUKEwjHvPy_hMKYAxVba_UHHTRdLfAQFnoECAgQAg&usg=AOvVaw03EnrUmKquDupQu_Fh1dFz",
+    "name": "Dapaong Fashion show - Facebook",
+    "snippet": "promouvoir le textile africain à travers la mode et le style. Fashion & Style · Lomé · +228 90 90 65 90. Follow. Lomé, Togo. Dapaong ...",
+    "host_name": "www.google.com",
+    "rank": 7,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.google.com/url?opi=89978449&q=CAESgwEBxCJF15sAACoGrfZOZLKWoo3YkIT528KJoWoBnvzXtxl4fZnSKZIsn7Vo6MHa7ccrDoEEbO7a1cElUid3WflNIiFFRuZgoY0RGtR8hry50AlZ42418EoWM8HvVtShi7aeEswHKiCrfZ2wZe3C23JH-npV4roBeRW6Yt_Tz8UqZ33c2A&sa=U&uoh=3&ved=2ahUKEwjHvPy_hMKYAxVba_UHHTRdLfAQFnoECAcQAg&usg=AOvVaw3YYHEvTjaejibrK_yijk1q",
+    "name": "TOGO BOUTIQUE - Facebook",
+    "snippet": "May 31, 2025 · 🛍️TOGO BOUTIQUE. 🛍️TOGO BOUTIQUE. Prince Ayeh AgbotuiMay 31, 2025. Graceland Productions.",
+    "host_name": "www.google.com",
+    "rank": 8,
+    "date": "",
+    "favicon": ""
+  },
+  {
+    "url": "https://www.google.com/url?opi=89978449&q=CAESawHEIkXXDL0cckUzHJskiWhEDJAM_kXAHBeq3MAiQ15-TvAzxWBE_j-yb-FI6nMhEm_riwsA-LjQNa3QREhqpcVvcudOW7cKoaKC7HEcladYR2DKwXyIsI7WDx8DXQpDQMZm_Fdiyk7F-dAO&sa=U&uoh=3&ved=2ahUKEwjHvPy_hMKYAxVba_UHHTRdLfAQFnoECA0QAg&usg=AOvVaw0WNiq7YhG9UUShxAtXqEz1",
+    "name": "Disign and fashion center (@100051260816445) - About - Facebook",
+    "snippet": "Disign and fashion center, Lomé. 7 followers. developpement de mon secteur d'activite de Disign et la promotion de la couture togolaise.",
+    "host_name": "www.google.com",
+    "rank": 9,
+    "date": "",
+    "favicon": ""
+  }
+]
+🎉 Function invocation completed!
