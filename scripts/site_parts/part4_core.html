@@ -23,7 +23,8 @@ const findProd = ref => PRODUCTS.find(p => p.id === ref || p.slug === ref);
 const catBySlug = s => CATS.find(c => c.slug === s);
 const subName = (catSlug, subSlug) => { const c = catBySlug(catSlug); if(!c || !subSlug) return ""; const s = c.subs.find(x => x.slug === subSlug); return s ? s.name : ""; };
 const discPct = p => p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
-const starsHtml = n => { let h = ""; for(let i = 1; i <= 5; i++) h += i <= n ? "★" : "☆"; return h; };
+const STAR_P = "m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z";
+const starsHtml = n => { let h = '<span class="stars-in">'; for(let i = 1; i <= 5; i++) h += '<svg viewBox="0 0 24 24" class="st' + (i <= n ? " on" : "") + '" fill="currentColor"><path d="' + STAR_P + '"/></svg>'; return h + "</span>"; };
 const avgStars = pid => { const rs = allReviews(pid); if(!rs.length) return 0; return Math.round(rs.reduce((a,r)=>a+r.stars,0)/rs.length); };
 const allReviews = pid => SEED_REVIEWS.filter(r => r.prod === pid).concat(reviews.filter(r => r.prod === pid));
 const dateFr = d => { try{ return new Date(d).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}); }catch(e){ return d; } };
@@ -50,7 +51,7 @@ function addToCart(id, qty){
   qty = qty || 1;
   const l = cart.find(x => x.id === id);
   if(l) l.qty += qty; else cart.push({id, qty});
-  saveCart(); toast("🛒 " + p.name.slice(0, 40) + "... ajouté au panier");
+  saveCart(); toast('<i data-icon=cart></i> ' + p.name.slice(0, 40) + "... ajouté au panier");
 }
 function setQty(id, q){ const l = cart.find(x => x.id === id); if(!l) return; l.qty = Math.max(1, Math.min(99, q)); saveCart(); route(); }
 function removeFromCart(id){ cart = cart.filter(x => x.id !== id); saveCart(); route(); }
@@ -58,12 +59,13 @@ function toggleWish(id){
   const i = wishlist.indexOf(id);
   if(i >= 0) wishlist.splice(i, 1); else wishlist.push(id);
   store.set("sed_wishlist", wishlist); updateCartUI();
-  toast(i >= 0 ? "Retiré des favoris" : "❤️ Ajouté aux favoris");
+  toast(i >= 0 ? '<i data-icon=heart></i> Retiré des favoris' : '<i data-icon=heart class=wlon></i> Ajouté aux favoris');
   if(location.hash.startsWith("#/favoris")) route();
 }
+let _lastCartQty = null;
 function updateCartUI(){
   const c = document.getElementById("cartCount"), t = document.getElementById("cartTotal"), w = document.getElementById("wishCount");
-  if(c) c.textContent = cartCount();
+  if(c){ const n = cartCount(); if(_lastCartQty !== null && n !== _lastCartQty){ const ci = document.getElementById("cartIcon"); ci.classList.remove("pop"); void ci.offsetWidth; ci.classList.add("pop"); } _lastCartQty = n; c.textContent = n; }
   if(t) t.textContent = fmt(cartSubtotal());
   if(w){ w.textContent = wishlist.length; w.classList.toggle("hide", wishlist.length === 0); }
 }
@@ -74,30 +76,62 @@ function toast(msg, err){
   const d = document.createElement("div");
   d.className = "toast" + (err ? " err" : "");
   d.innerHTML = msg;
+  hydrateIcons(d);
   z.appendChild(d);
   setTimeout(() => { d.style.opacity = "0"; d.style.transition = "opacity .4s"; setTimeout(() => d.remove(), 420); }, 2600);
 }
-function openModal(html){ document.getElementById("modalBox").innerHTML = '<button class="x" onclick="closeModal()" aria-label="Fermer">✕</button>' + html; document.getElementById("modalBg").classList.add("show"); }
+function openModal(html){ document.getElementById("modalBox").innerHTML = '<button class="x" onclick="closeModal()" aria-label="Fermer">' + ICONS.x + "</button>" + html; hydrateIcons(document.getElementById("modalBox")); document.getElementById("modalBg").classList.add("show"); }
 function closeModal(){ document.getElementById("modalBg").classList.remove("show"); }
+
+/* ---------- hydration icônes & reveal au scroll ---------- */
+function hydrateIcons(root){
+  (root || document).querySelectorAll("i[data-icon]").forEach(n => {
+    const svg = ICONS[n.dataset.icon];
+    if(!svg) return;
+    n.outerHTML = n.className ? svg.replace("<svg", '<svg class="' + n.className + '"') : svg;
+  });
+}
+let _revIO = null;
+function initReveal(){
+  const sels = ".section-title,.pcard,.cat-tile,.bcard,.svc,.side-banner,.panel,.bpromo,.stat,.pay-opt,.newsletter,.brand-chip,.tl-step,.val-grid>*";
+  const els = document.querySelectorAll(sels);
+  if(!("IntersectionObserver" in window)){ els.forEach(el => el.classList.add("rv", "in")); return; }
+  if(_revIO) _revIO.disconnect();
+  _revIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      const el = en.target;
+      el.classList.add("in");
+      _revIO.unobserve(el);
+      setTimeout(() => { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; }, 700);
+    });
+  }, {threshold:.05, rootMargin:"0px 0px -4% 0px"});
+  els.forEach(el => {
+    if(el.classList.contains("rv")){ if(!el.classList.contains("in")) _revIO.observe(el); return; }
+    el.classList.add("rv");
+    const sibs = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+    el.style.transitionDelay = Math.min(sibs * 45, 400) + "ms";
+    _revIO.observe(el);
+  });
+}
 document.getElementById("modalBg").addEventListener("click", e => { if(e.target === e.currentTarget) closeModal(); });
 
 /* ---------- chrome : nav / mega menu ---------- */
 function renderNav(){
-  const icons = { "ordinateurs-portables":"💻", "ordinateurs-bureau":"🖥️", "ecrans-moniteurs":"📺", "imprimantes":"🖨️", "scanners":"📄", "consommables":"🧴", "equipements-reseau":"📡", "onduleurs":"🔋", "video-projecteurs":"📽️", "stockage":"💾", "logiciels-accessoires":"🛠️" };
   let h = '<div class="nav-in" id="navIn">';
-  h += '<a class="nav-link" href="#/boutique">🏠 Accueil Boutique</a>';
+  h += '<a class="nav-link" href="#/boutique">' + ICONS.home + " Accueil Boutique</a>";
   CATS.forEach(c => {
-    h += '<div class="nav-item"><a class="nav-link" href="#/categorie/' + c.slug + '">' + (icons[c.slug] || "▪") + " " + esc(c.name) + (c.subs.length ? " ▾" : "") + "</a>";
+    h += '<div class="nav-item"><a class="nav-link" href="#/categorie/' + c.slug + '">' + (ICONS[c.icon] || ICONS.accessory) + " " + esc(c.name) + (c.subs.length ? ICONS.chevdown : "") + "</a>";
     if(c.subs.length){
       h += '<div class="mega' + (c.subs.length >= 5 ? " wide" : "") + '"><div class="mhead">' + esc(c.name) + " — toutes les sous-catégories</div>";
       c.subs.forEach(s => { h += '<a href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; });
-      h += '<div class="mega-promo">💡 <b>Besoin d’un conseil ?</b> Nos techniciens répondent au ' + esc(CONFIG.phone) + " ou via WhatsApp.</div></div>";
+      h += '<div class="mega-promo">' + ICONS.bulb + " <b>Besoin d’un conseil ?</b> Nos techniciens répondent au " + esc(CONFIG.phone) + " ou via WhatsApp.</div></div>";
     }
     h += "</div>";
   });
-  h += '<div class="nav-item"><a class="nav-link" href="#/boutique?filtre=promo" style="color:#ffb3ad">🔥 En promo</a></div>';
-  h += '<div class="nav-item"><a class="nav-link" href="#/espace-pro">💼 Espace Pro</a></div>';
-  h += '<div class="nav-item"><a class="nav-link" href="#/blog">📰 Blog</a></div>';
+  h += '<div class="nav-item"><a class="nav-link" href="#/boutique?filtre=promo" style="color:#ffb3ad">' + ICONS.flame + " En promo</a></div>";
+  h += '<div class="nav-item"><a class="nav-link" href="#/espace-pro">' + ICONS.briefcase + " Espace Pro</a></div>";
+  h += '<div class="nav-item"><a class="nav-link" href="#/blog">' + ICONS.news + " Blog</a></div>";
   h += "</div>";
   document.getElementById("mainNav").innerHTML = h;
 }
@@ -105,17 +139,17 @@ function renderNav(){
 /* ---------- chrome : drawer mobile ---------- */
 function renderDrawer(){
   let h = "";
-  h += '<a class="dlink" href="#/boutique">🏠 Boutique</a>';
+  h += '<a class="dlink" href="#/boutique">' + ICONS.home + " Boutique</a>";
   CATS.forEach(c => {
     h += '<a class="dlink" href="#/categorie/' + c.slug + '">' + esc(c.name) + "</a>";
     if(c.subs.length){ h += '<div class="dsub">'; c.subs.forEach(s => { h += '<a href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; }); h += "</div>"; }
   });
-  h += '<a class="dlink" href="#/boutique?filtre=promo">🔥 En promo</a>';
-  h += '<a class="dlink" href="#/espace-pro">💼 Espace Pro</a>';
-  h += '<a class="dlink" href="#/suivi">📦 Suivre ma commande</a>';
-  h += '<a class="dlink" href="#/compte">👤 Mon compte</a>';
-  h += '<a class="dlink" href="#/a-propos">ℹ️ À propos de SED ONG</a>';
-  h += '<a class="dlink" href="#/contact">📞 Contact</a>';
+  h += '<a class="dlink" href="#/boutique?filtre=promo">' + ICONS.flame + " En promo</a>";
+  h += '<a class="dlink" href="#/espace-pro">' + ICONS.briefcase + " Espace Pro</a>";
+  h += '<a class="dlink" href="#/suivi">' + ICONS.package + " Suivre ma commande</a>";
+  h += '<a class="dlink" href="#/compte">' + ICONS.user + " Mon compte</a>";
+  h += '<a class="dlink" href="#/a-propos">' + ICONS.info + " À propos de SED ONG</a>";
+  h += '<a class="dlink" href="#/contact">' + ICONS.phone + " Contact</a>";
   document.getElementById("drawerContent").innerHTML = h;
 }
 
@@ -126,18 +160,18 @@ function renderFooter(){
   const h = '<div class="f-grid">'
     + '<div class="f-about"><h4>Boutique SED ONG</h4>'
     + '<p>La boutique en ligne de la SED ONG : matériel informatique neuf, imprimantes, consommables, réseau et formations, au service de la solidarité et du développement local au Bénin.</p>'
-    + '<div class="socials"><a href="#" title="Facebook" aria-label="Facebook">f</a><a href="#" title="X" aria-label="X">𝕏</a><a href="https://wa.me/' + CONFIG.whatsapp + '" title="WhatsApp" aria-label="WhatsApp">🟢</a><a href="#" title="LinkedIn" aria-label="LinkedIn">in</a><a href="#/blog" title="Blog" aria-label="Blog">📰</a></div></div>'
+    + '<div class="socials"><a href="#" title="Facebook" aria-label="Facebook">' + ICONS.facebook + '</a><a href="#" title="X" aria-label="X">' + ICONS.xsocial + '</a><a href="https://wa.me/' + CONFIG.whatsapp + '" title="WhatsApp" aria-label="WhatsApp">' + ICONS.whatsapp + '</a><a href="#" title="LinkedIn" aria-label="LinkedIn">' + ICONS.linkedin + '</a><a href="#" title="Instagram" aria-label="Instagram">' + ICONS.instagram + '</a><a href="#/blog" title="Blog" aria-label="Blog">' + ICONS.news + "</a></div></div>"
     + '<div><h4>Accès rapide</h4><ul>' + catsCol + "</ul></div>"
     + '<div><h4>Plus d’accès</h4><ul>'
     + '<li><a href="#/compte">Mon Compte</a></li><li><a href="#/suivi">Suivre ma Commande</a></li>'
     + '<li><a href="#/espace-pro">Espace Professionnel</a></li><li><a href="#/blog">Blog / Actualités</a></li>'
     + '<li><a href="#/favoris">Mes favoris</a></li><li><a href="#/page/faq">FAQ</a></li></ul></div>'
     + '<div><h4>Service client</h4><ul class="f-contact">'
-    + '<li><span class="ic">📞</span><span>24/7 — ' + esc(CONFIG.phone) + "<br>" + esc(CONFIG.phone2) + "</span></li>"
-    + '<li><span class="ic">📍</span><span>' + esc(CONFIG.address) + "</span></li>"
-    + '<li><span class="ic">✉️</span><span>' + esc(CONFIG.email) + "</span></li>"
-    + '<li><span class="ic">🕗</span><span>' + esc(CONFIG.hours) + "</span></li>"
-    + '<li><span class="ic">⏱️</span><span>Livraison : ' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></li></ul>"
+    + '<li><span class="ic">' + ICONS.phone + '</span><span>24/7 — ' + esc(CONFIG.phone) + "<br>" + esc(CONFIG.phone2) + "</span></li>"
+    + '<li><span class="ic">' + ICONS.pin + '</span><span>' + esc(CONFIG.address) + "</span></li>"
+    + '<li><span class="ic">' + ICONS.mail + '</span><span>' + esc(CONFIG.email) + "</span></li>"
+    + '<li><span class="ic">' + ICONS.clock + '</span><span>' + esc(CONFIG.hours) + "</span></li>"
+    + '<li><span class="ic">' + ICONS.truck + '</span><span>Livraison : ' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></li></ul>"
     + '<h4 style="margin-top:16px">Newsletter</h4><form id="newsForm"><div style="display:flex;gap:0"><input type="email" required placeholder="Votre email" aria-label="Email newsletter"><button class="btn btn-primary" type="submit">OK</button></div></form></div>'
     + "</div>"
     + '<div class="f-bottom"><div class="f-bottom-in"><span>© 2022–2026 Boutique SED ONG — Tous droits réservés.</span>'
@@ -145,7 +179,7 @@ function renderFooter(){
     + '<div class="paybadges"><b class="small">Nous acceptons :</b> <span>MTN MoMo</span><span>Moov Money</span><span>Celtiis Cash</span><span>VISA</span><span>Mastercard</span><span>À la livraison</span></div></div></div>';
   document.getElementById("siteFooter").innerHTML = h;
   const nf = document.getElementById("newsForm");
-  if(nf) nf.addEventListener("submit", e => { e.preventDefault(); toast("📩 Merci ! Vous êtes abonné(e) aux nouveautés SED."); nf.reset(); });
+  if(nf) nf.addEventListener("submit", e => { e.preventDefault(); toast('<i data-icon=send></i> Merci ! Vous êtes abonné(e) aux nouveautés SED.'); nf.reset(); });
 }
 
 /* ---------- recherche ---------- */
@@ -173,7 +207,7 @@ function initSearch(){
 /* ---------- thème / profil / flottants ---------- */
 function applyTheme(){
   document.documentElement.setAttribute("data-theme", theme);
-  document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+  document.getElementById("themeBtn").innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
 }
 function applyProfile(){
   document.documentElement.setAttribute("data-profile", profile);
@@ -182,7 +216,7 @@ function applyProfile(){
 function initChrome(){
   document.querySelectorAll("#profileSwitch button").forEach(b => b.addEventListener("click", () => {
     profile = b.dataset.profile; store.set("sed_profile", profile); applyProfile();
-    toast(profile === "pro" ? "💼 Mode Professionnel : tarifs et devis dédiés" : "🏠 Mode Grand Public");
+    toast(profile === "pro" ? '<i data-icon=briefcase></i> Mode Professionnel : tarifs et devis dédiés' : '<i data-icon=home></i> Mode Grand Public');
     route();
   }));
   document.getElementById("themeBtn").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; store.set("sed_theme", theme); applyTheme(); });
@@ -206,16 +240,16 @@ function productCard(p, list){
       + '<div class="small muted" style="margin-top:6px">' + esc(p.desc.slice(0, 130)) + "…</div></div>"
       + '<div class="pfoot"><div><div class="price' + (d ? " red" : "") + '">' + fmt(p.price) + (d ? ' <span class="old-price">' + fmt(p.old) + "</span>" : "") + "</div>"
       + '<div class="small muted">' + esc(p.brand) + "</div></div>"
-      + '<div style="display:flex;gap:8px"><button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">🛒</button>'
+      + '<div style="display:flex;gap:8px"><button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">' + ICONS.cart + "</button>"
       + '<a class="btn btn-sm btn-ghost" href="#/produit/' + p.slug + '">Détails</a></div></div></div>';
   }
   return '<div class="pcard"><div class="badges">' + (d ? '<span class="badge disc">-' + d + "%</span>" : "") + (p.isNew ? '<span class="badge new">NEW</span>' : "") + stockBadge + "</div>"
-    + '<button class="wl-btn' + (wl ? " on" : "") + '" onclick="toggleWish(\'' + p.id + '\')" title="Favoris">' + (wl ? "❤️" : "🤍") + "</button>"
+    + '<button class="wl-btn' + (wl ? " on" : "") + '" onclick="toggleWish(\'' + p.id + '\')" title="Favoris">' + ICONS.heart + "</button>"
     + '<a href="#/produit/' + p.slug + '" style="display:block">' + thumbHtml(p) + "</a>"
     + '<div class="attrs">' + esc(p.attrs) + "</div>"
     + "<h3>" + linkProd(p) + "</h3>"
     + '<div class="pfoot"><div class="price' + (d ? " red" : "") + '">' + fmt(p.price) + (d ? ' <span class="old-price">' + fmt(p.old) + "</span>" : "") + "</div>"
-    + '<button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">🛒</button></div></div>';
+    + '<button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">' + ICONS.cart + "</button></div></div>";
 }
 const linkProd = p => '<a href="#/produit/' + p.slug + '">' + esc(p.name) + "</a>";
 

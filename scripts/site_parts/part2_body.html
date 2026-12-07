@@ -6,14 +6,14 @@
       <button data-profile="pro">Professionnel</button>
     </div>
     <div class="top-links">
-      <a href="#/boutique?filtre=sur-commande" title="Produits disponibles sur commande">🛒 Sur commande</a>
-      <a href="#/suivi">📦 Suivre Ma Commande</a>
-      <a href="#/boutique">🏪 Boutique</a>
+      <a href="#/boutique?filtre=sur-commande" title="Produits disponibles sur commande"><i data-icon=cart></i> Sur commande</a>
+      <a href="#/suivi"><i data-icon=package></i> Suivre Ma Commande</a>
+      <a href="#/boutique"><i data-icon=store></i> Boutique</a>
     </div>
     <div class="top-right">
-      <a href="tel:+2290197123456" id="topPhone">📞 +229 01 97 12 34 56</a>
-      <a href="mailto:boutique@sed-ong.bj">✉️ boutique@sed-ong.bj</a>
-      <a href="#/contact">📍 Parakou, Bénin</a>
+      <a href="tel:+2290197123456" id="topPhone"><i data-icon=phone></i> +229 01 97 12 34 56</a>
+      <a href="mailto:boutique@sed-ong.bj"><i data-icon=mail></i> boutique@sed-ong.bj</a>
+      <a href="#/contact"><i data-icon=pin></i> Parakou, Bénin</a>
     </div>
   </div>
 </div>
@@ -21,7 +21,7 @@
 <!-- ================= HEADER ================= -->
 <header class="header">
   <div class="header-in">
-    <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+    <button class="burger" id="burgerBtn" aria-label="Menu"><i data-icon=menu></i></button>
     <a href="#/" class="logo" aria-label="Boutique SED ONG — accueil">
       <span class="logo-badge">SED</span>
       <span class="logo-txt"><b>Boutique SED ONG</b><span>Solidarité · Équipements · Développement</span></span>
@@ -34,12 +34,12 @@
         <input type="search" id="searchInput" placeholder="Rechercher un article (ex : HP, imprimante, toner...)" aria-label="Rechercher un article">
         <div class="suggest hide" id="suggestBox"></div>
       </div>
-      <button type="submit">🔍 <span class="lbl">OK</span></button>
+      <button type="submit"><i data-icon=search></i> <span class="lbl">OK</span></button>
     </form>
     <nav class="hicons" aria-label="Compte client">
-      <a class="hicon" href="#/compte" id="accountIcon"><span class="ico">👤</span><span class="lbl">Mon Compte</span></a>
-      <a class="hicon" href="#/favoris" id="wishIcon"><span class="ico">❤️</span><span class="lbl">Favoris</span><span class="cnt hide" id="wishCount">0</span></a>
-      <a class="hicon" href="#/panier" id="cartIcon" aria-label="Panier"><span class="ico">🛒</span><span class="lbl">Panier</span><span class="cnt" id="cartCount">0</span><span class="cart-total" id="cartTotal">0 CFA</span></a>
+      <a class="hicon" href="#/compte" id="accountIcon"><span class="ico"><i data-icon=user></i></span><span class="lbl">Mon Compte</span></a>
+      <a class="hicon" href="#/favoris" id="wishIcon"><span class="ico"><i data-icon=heart></i></span><span class="lbl">Favoris</span><span class="cnt hide" id="wishCount">0</span></a>
+      <a class="hicon" href="#/panier" id="cartIcon" aria-label="Panier"><span class="ico"><i data-icon=cart></i></span><span class="lbl">Panier</span><span class="cnt" id="cartCount">0</span><span class="cart-total" id="cartTotal">0 CFA</span></a>
     </nav>
   </div>
 </header>
@@ -52,7 +52,7 @@
 <aside class="drawer" id="drawer" aria-label="Menu mobile">
   <div class="d-head">
     <span class="b">Menu Boutique SED ONG</span>
-    <button id="drawerClose" aria-label="Fermer">✕</button>
+    <button id="drawerClose" aria-label="Fermer"><i data-icon=x></i></button>
   </div>
   <div id="drawerContent"></div>
 </aside>
@@ -65,10 +65,10 @@
 
 <!-- ================= BOUTONS FLOTTANTS ================= -->
 <div class="floats">
-  <button class="fbtn top" id="toTopBtn" title="Haut de page" style="display:none">⬆</button>
-  <button class="fbtn theme" id="themeBtn" title="Mode sombre / clair">🌙</button>
-  <a class="fbtn acc" href="#/compte" title="Mon compte">👤</a>
-  <a class="fbtn wa" href="https://wa.me/2290197123456" target="_blank" rel="noopener" title="Commander via WhatsApp">🟢</a>
+  <button class="fbtn top" id="toTopBtn" title="Haut de page" style="display:none"><i data-icon=arrowup></i></button>
+  <button class="fbtn theme" id="themeBtn" title="Mode sombre / clair"><i data-icon=moon></i></button>
+  <a class="fbtn acc" href="#/compte" title="Mon compte"><i data-icon=user></i></a>
+  <a class="fbtn wa" href="https://wa.me/2290197123456" target="_blank" rel="noopener" title="Commander via WhatsApp"><i data-icon=whatsapp></i></a>
 </div>
 
 <div class="toast-zone" id="toastZone" aria-live="polite"></div>

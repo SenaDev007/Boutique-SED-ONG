@@ -52,7 +52,9 @@ vercel --prod    # depuis la racine du dépôt
 
 ## Structure technique
 
-- Un seul fichier HTML : données (~75 produits), styles et logique inline — aucun dépendance, aucun build.
+- Un seul fichier HTML : données (~75 produits), styles et logique inline — aucune dépendance, aucun build.
+- **Icônes** : bibliothèque SVG inline maison (~80 icônes style Lucide + logos officiels Facebook, X, WhatsApp, LinkedIn, Instagram) — aucun emoji, hydratation automatique via `hydrateIcons()`.
+- **Motion design** : reveal au scroll (IntersectionObserver + stagger), marquee de marques en défilement continu, animations d'entrée du hero, pop du compteur panier, toasts/modales animées, transitions de thème — le tout désactivé si `prefers-reduced-motion`.
 - Persistance locale : `localStorage` (panier, favoris, commandes, compte démo).
 - `vercel.json` ajoute des en-têtes de sécurité (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`) et `cleanUrls`.
 

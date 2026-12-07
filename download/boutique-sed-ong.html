@@ -15,7 +15,7 @@
   --dark:#12233d; --dark2:#0b1828; --green:#1f9d55; --gold:#f5a623; --blue:#1f6fb2;
   --bg:#f4f5f9; --card:#ffffff; --text:#1f2733; --muted:#69727f; --border:#e3e6ec;
   --shadow:0 2px 10px rgba(15,35,61,.08); --shadow-lg:0 12px 34px rgba(15,35,61,.16);
-  --radius:10px; --radius-sm:7px; --maxw:1280px;
+  --radius:14px; --radius-sm:10px; --maxw:1280px;
 }
 html[data-theme="dark"]{
   --bg:#0e1521; --card:#161f2e; --text:#e7ecf3; --muted:#9aa6b6; --border:#26313f;
@@ -24,6 +24,7 @@ html[data-theme="dark"]{
 html{scroll-behavior:smooth}
 body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.55;overflow-x:hidden}
 img,svg{max-width:100%}
+svg{width:1em;height:1em;vertical-align:-.14em;flex-shrink:0}
 a{color:inherit;text-decoration:none}
 ul{list-style:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
@@ -354,11 +355,11 @@ h1,h2,h3,h4{line-height:1.25}
 .fbtn.acc{background:var(--primary)}
 .fbtn.top{background:var(--muted)}
 .toast-zone{position:fixed;top:16px;right:16px;z-index:400;display:flex;flex-direction:column;gap:8px}
-.toast{background:var(--dark);color:#fff;padding:12px 18px;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);font-size:13.5px;display:flex;gap:9px;align-items:center;animation:fadein .25s;border-left:3px solid var(--green);max-width:320px}
+.toast{background:var(--dark);color:#fff;padding:12px 18px;border-radius:var(--radius-sm);box-shadow:var(--shadow-lg);font-size:13.5px;display:flex;gap:9px;align-items:center;animation:toastIn .32s cubic-bezier(.16,1,.3,1);border-left:3px solid var(--green);max-width:320px}
 .toast.err{border-left-color:var(--primary)}
 .modal-bg{position:fixed;inset:0;background:rgba(6,12,22,.6);z-index:390;display:none;align-items:center;justify-content:center;padding:18px}
 .modal-bg.show{display:flex}
-.modal{background:var(--card);border-radius:var(--radius);max-width:480px;width:100%;padding:24px;position:relative;box-shadow:var(--shadow-lg);max-height:88vh;overflow:auto}
+.modal{background:var(--card);border-radius:var(--radius);max-width:480px;width:100%;padding:24px;position:relative;box-shadow:var(--shadow-lg);max-height:88vh;overflow:auto;animation:zoomIn .28s cubic-bezier(.16,1,.3,1)}
 .modal .x{position:absolute;top:10px;right:12px;font-size:19px;color:var(--muted)}
 /* ============ MISC ============ */
 .alert{border-radius:var(--radius-sm);padding:12px 16px;font-size:13.5px;margin-bottom:14px}
@@ -378,8 +379,9 @@ h1,h2,h3,h4{line-height:1.25}
 .notfound .code{font-size:clamp(60px,10vw,110px);font-weight:800;color:var(--primary)}
 .empty-cart{text-align:center;padding:44px 16px}
 .empty-cart .ic{font-size:52px;color:var(--muted)}
-.marquee-brands{display:flex;gap:12px;overflow-x:auto;padding:6px 2px;scrollbar-width:none}
-.marquee-brands::-webkit-scrollbar{display:none}
+.marquee-brands{display:flex;overflow:hidden;padding:6px 0}
+.marquee-track{display:flex;gap:12px;width:max-content;animation:marquee 32s linear infinite}
+.marquee-brands:hover .marquee-track{animation-play-state:paused}
 .brand-chip{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 26px;font-weight:800;font-size:15px;color:var(--muted);white-space:nowrap}
 .brand-chip:hover{color:var(--primary);border-color:var(--primary)}
 .stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
@@ -439,6 +441,35 @@ html[data-profile="pro"] .pro-flag{display:inline-block}
   .newsletter form{margin-left:0;max-width:100%}
   .f-bottom-in{justify-content:center;text-align:center}
 }
+
+/* ============ MOTION DESIGN & ICÔNES ============ */
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes marquee{to{transform:translateX(calc(-50% - 6px))}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes toastIn{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.rv.rv{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s cubic-bezier(.16,1,.3,1)}
+.rv.in{opacity:1;transform:none}
+.section-title:not(.center).rv.in::after{animation:growX .8s .15s cubic-bezier(.16,1,.3,1) both}
+.slide.on .s-txt>*{opacity:0;animation:rise .65s cubic-bezier(.16,1,.3,1) forwards}
+.slide.on .s-txt>*:nth-child(1){animation-delay:.08s}
+.slide.on .s-txt>*:nth-child(2){animation-delay:.2s}
+.slide.on .s-txt>*:nth-child(3){animation-delay:.32s}
+.pop{animation:pop .45s cubic-bezier(.16,1,.3,1)}
+.st{width:12px;height:12px;display:inline-block;color:var(--border)}
+.stars-in{display:inline-flex;gap:1px;vertical-align:middle}
+.wl-btn.on svg{fill:var(--primary);stroke:var(--primary)}
+svg.wlon{fill:var(--primary);stroke:var(--primary)}
+.btn.wl-on svg{fill:var(--primary);stroke:var(--primary)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.btn-primary{box-shadow:0 3px 14px rgba(224,43,31,.22)}
+.btn-primary:hover{box-shadow:0 6px 20px rgba(224,43,31,.34)}
+.header,.footer,.side-box,.panel,.totals,.pcard,.cat-tile,.bcard,.svc,.toolbar,.acc-menu,.drawer,.suggest,.modal,.map-ph{transition:background-color .3s ease,border-color .3s ease,color .3s ease,transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease}
+@media (prefers-reduced-motion: reduce){
+  .rv,.slide.on .s-txt>*{opacity:1!important;transform:none!important;animation:none!important}
+  .marquee-track{animation:none!important}
+}
 </style>
 </head>
 <body>
@@ -450,14 +481,14 @@ html[data-profile="pro"] .pro-flag{display:inline-block}
       <button data-profile="pro">Professionnel</button>
     </div>
     <div class="top-links">
-      <a href="#/boutique?filtre=sur-commande" title="Produits disponibles sur commande">🛒 Sur commande</a>
-      <a href="#/suivi">📦 Suivre Ma Commande</a>
-      <a href="#/boutique">🏪 Boutique</a>
+      <a href="#/boutique?filtre=sur-commande" title="Produits disponibles sur commande"><i data-icon=cart></i> Sur commande</a>
+      <a href="#/suivi"><i data-icon=package></i> Suivre Ma Commande</a>
+      <a href="#/boutique"><i data-icon=store></i> Boutique</a>
     </div>
     <div class="top-right">
-      <a href="tel:+2290197123456" id="topPhone">📞 +229 01 97 12 34 56</a>
-      <a href="mailto:boutique@sed-ong.bj">✉️ boutique@sed-ong.bj</a>
-      <a href="#/contact">📍 Parakou, Bénin</a>
+      <a href="tel:+2290197123456" id="topPhone"><i data-icon=phone></i> +229 01 97 12 34 56</a>
+      <a href="mailto:boutique@sed-ong.bj"><i data-icon=mail></i> boutique@sed-ong.bj</a>
+      <a href="#/contact"><i data-icon=pin></i> Parakou, Bénin</a>
     </div>
   </div>
 </div>
@@ -465,7 +496,7 @@ html[data-profile="pro"] .pro-flag{display:inline-block}
 <!-- ================= HEADER ================= -->
 <header class="header">
   <div class="header-in">
-    <button class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+    <button class="burger" id="burgerBtn" aria-label="Menu"><i data-icon=menu></i></button>
     <a href="#/" class="logo" aria-label="Boutique SED ONG — accueil">
       <span class="logo-badge">SED</span>
       <span class="logo-txt"><b>Boutique SED ONG</b><span>Solidarité · Équipements · Développement</span></span>
@@ -478,12 +509,12 @@ html[data-profile="pro"] .pro-flag{display:inline-block}
         <input type="search" id="searchInput" placeholder="Rechercher un article (ex : HP, imprimante, toner...)" aria-label="Rechercher un article">
         <div class="suggest hide" id="suggestBox"></div>
       </div>
-      <button type="submit">🔍 <span class="lbl">OK</span></button>
+      <button type="submit"><i data-icon=search></i> <span class="lbl">OK</span></button>
     </form>
     <nav class="hicons" aria-label="Compte client">
-      <a class="hicon" href="#/compte" id="accountIcon"><span class="ico">👤</span><span class="lbl">Mon Compte</span></a>
-      <a class="hicon" href="#/favoris" id="wishIcon"><span class="ico">❤️</span><span class="lbl">Favoris</span><span class="cnt hide" id="wishCount">0</span></a>
-      <a class="hicon" href="#/panier" id="cartIcon" aria-label="Panier"><span class="ico">🛒</span><span class="lbl">Panier</span><span class="cnt" id="cartCount">0</span><span class="cart-total" id="cartTotal">0 CFA</span></a>
+      <a class="hicon" href="#/compte" id="accountIcon"><span class="ico"><i data-icon=user></i></span><span class="lbl">Mon Compte</span></a>
+      <a class="hicon" href="#/favoris" id="wishIcon"><span class="ico"><i data-icon=heart></i></span><span class="lbl">Favoris</span><span class="cnt hide" id="wishCount">0</span></a>
+      <a class="hicon" href="#/panier" id="cartIcon" aria-label="Panier"><span class="ico"><i data-icon=cart></i></span><span class="lbl">Panier</span><span class="cnt" id="cartCount">0</span><span class="cart-total" id="cartTotal">0 CFA</span></a>
     </nav>
   </div>
 </header>
@@ -496,7 +527,7 @@ html[data-profile="pro"] .pro-flag{display:inline-block}
 <aside class="drawer" id="drawer" aria-label="Menu mobile">
   <div class="d-head">
     <span class="b">Menu Boutique SED ONG</span>
-    <button id="drawerClose" aria-label="Fermer">✕</button>
+    <button id="drawerClose" aria-label="Fermer"><i data-icon=x></i></button>
   </div>
   <div id="drawerContent"></div>
 </aside>
@@ -509,10 +540,10 @@ html[data-profile="pro"] .pro-flag{display:inline-block}
 
 <!-- ================= BOUTONS FLOTTANTS ================= -->
 <div class="floats">
-  <button class="fbtn top" id="toTopBtn" title="Haut de page" style="display:none">⬆</button>
-  <button class="fbtn theme" id="themeBtn" title="Mode sombre / clair">🌙</button>
-  <a class="fbtn acc" href="#/compte" title="Mon compte">👤</a>
-  <a class="fbtn wa" href="https://wa.me/2290197123456" target="_blank" rel="noopener" title="Commander via WhatsApp">🟢</a>
+  <button class="fbtn top" id="toTopBtn" title="Haut de page" style="display:none"><i data-icon=arrowup></i></button>
+  <button class="fbtn theme" id="themeBtn" title="Mode sombre / clair"><i data-icon=moon></i></button>
+  <a class="fbtn acc" href="#/compte" title="Mon compte"><i data-icon=user></i></a>
+  <a class="fbtn wa" href="https://wa.me/2290197123456" target="_blank" rel="noopener" title="Commander via WhatsApp"><i data-icon=whatsapp></i></a>
 </div>
 
 <div class="toast-zone" id="toastZone" aria-live="polite"></div>
@@ -554,7 +585,80 @@ const ICONS = {
   software:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M6 12l2 2 4-4"/></svg>',
   accessory:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="10" width="10" height="8" rx="4"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>',
   formation:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-4 9 4-9 4-9-4z"/><path d="M7 11v5c0 1.5 2.5 3 5 3s5-1.5 5-3v-5"/></svg>',
-  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>'
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>',
+  /* ---- icônes d'interface ---- */
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.8 12.8 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.8 12.8 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>',
+  headset:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-3a9 9 0 0 1 18 0v3"/><rect x="2" y="14" width="5" height="6" rx="1.5"/><rect x="17" y="14" width="5" height="6" rx="1.5"/><path d="M19 20v1a2 2 0 0 1-2 2h-3"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.99-5.54 10.14-7.4 11.79a1 1 0 0 1-1.2 0C8.54 20.14 3 14.99 3 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 3-6 2v16l6-2 6 2 6-2V3l-6 2-6-2z"/><path d="M9 3v16M15 5v16"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
+  userplus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>',
+  users:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7z"/></svg>',
+  pulse:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7z"/><path d="M8 11h2l1.5-2.5 2 4L15 10h1"/></svg>',
+  cart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>',
+  package:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4.27 9 5.15M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>',
+  store:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v11a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9"/><path d="M2 5h20l-1.5 4h-17z"/><path d="M9.5 21v-6a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>',
+  sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+  moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6.36 6.36 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>',
+  arrowup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+  arrowleft:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>',
+  arrowright:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>',
+  chevdown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>',
+  chevright:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
+  chevleft:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  checkcircle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',
+  xcircle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>',
+  help:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.6-3 4"/><path d="M12 17.5h.01"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg>',
+  logout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+  save:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>',
+  file:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h5M9 13h6M9 17h6"/></svg>',
+  refresh:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36L21 8"/><path d="M21 3v5h-5"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+  minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10.5 9-7.5 9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  briefcase:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2M2 13h20"/></svg>',
+  building:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18M2 22h20"/><path d="M10 6h2M14 6h2M10 10h2M14 10h2M10 14h2M14 14h2M10 18h2M14 18h2"/></svg>',
+  news:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v18zM4 22a2 2 0 0 1-2-2v-7h4"/><path d="M10 6h6M10 10h6M10 14h6M10 18h6"/></svg>',
+  flame:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+  gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/></svg>',
+  truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 17h4V5H2v12h3"/><path d="M20 17h2v-3.34a4 4 0 0 0-1.17-2.83L19 9h-5v8h3"/><circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>',
+  card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+  banknote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>',
+  landmark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21v-8M9.5 21v-8M14.5 21v-8M19 21v-8M2 9l10-6 10 6z"/></svg>',
+  smartphone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>',
+  wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>',
+  bulb:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8a6 6 0 0 0-12 0c0 1 .23 2.23 1.5 3.5.76.76 1.23 1.52 1.41 2.5"/></svg>',
+  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12.59 2.59a2 2 0 0 0-1.42-.59H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>',
+  trophy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0z"/></svg>',
+  zap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>',
+  sparkles:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.6 4.8 3.1 7.4 7.9 8-4.8.6-7.3 3.2-7.9 8-.6-4.8-3.1-7.4-7.9-8 4.8-.6 7.3-3.2 7.9-8z"/><path d="M19 2.5v3M17.5 4h3"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  timer:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4M12 14l3-3"/><circle cx="12" cy="14" r="8"/></svg>',
+  hourglass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3v3.5L12 12l5-5.5V3M7 21v-3.5L12 12l5 5.5V21"/></svg>',
+  sprout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21v-8"/><path d="M12 13c0-3.5-2.6-6-7-6 0 3.5 2.6 6 7 6z"/><path d="M12 11c0-3 2.4-5 6-5 0 3-2.4 5-6 5"/></svg>',
+  chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M8 16v-5M13 16V8M18 16v-3"/></svg>',
+  chartdown:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 3-3 3 2 5-5"/><path d="M14 8h4v4"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+  columns:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="4" height="16" rx="1"/><rect x="10" y="4" width="4" height="16" rx="1"/><rect x="17" y="4" width="4" height="16" rx="1"/></svg>',
+  list:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></svg>',
+  /* ---- logos sociaux officiels ---- */
+  whatsapp:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.246-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>',
+  facebook:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>',
+  xsocial:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932zm-1.291 19.491h2.039L6.486 3.24H4.298z"/></svg>',
+  linkedin:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>',
+  instagram:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 10.162a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>',
 };
 
 const CATS = [
@@ -825,37 +929,37 @@ const PRODUCTS = [
 const BRANDS = ["HP","Dell","Lenovo","Asus","Acer","Apple","Epson","Canon","Brother","Samsung","LG","TP-Link","APC","Kingston","SanDisk","Microsoft","Logitech","Mecer","SED ONG","Générique"];
 
 const BLOG = [
-  {id:"b1", cat:"Promotions", emoji:"🖨️", date:"2026-12-01", title:"Promotions de décembre sur les imprimantes EcoTank",
+  {id:"b1", cat:"Promotions", icon:"printer", date:"2026-12-01", title:"Promotions de décembre sur les imprimantes EcoTank",
    excerpt:"Jusqu’à la fin du mois, les EcoTank L3250, L5290 et L121 bénéficient de remises directes en boutique et en ligne. Encres offertes pour tout achat d’une imprimante + pack de bouteilles.",
    body:["La fin d’année est la saison des impressions : bulletins scolaires, programmes de cérémonies, factures de clôture. C’est pourquoi la Boutique SED ONG consacre ses promotions de décembre à la gamme EcoTank, dont le coût par page est le plus bas du marché béninois.",
    "Concrètement : l’EcoTank L3250 passe de 255 000 à 235 000 CFA, la L5290 reste à 305 000 CFA avec un jeu d’encres offert, et la L121 d’impression simple reste sous la barre des 170 000 CFA. Ces prix s’entendent hors livraison, garantie 12 mois incluse.",
    "Pour les écoles et centres de formation, notre espace professionnel propose des quotations groupées imprimante + consommables + formation d’utilisation. Demandez votre devis depuis la page Espace Pro : notre équipe répond en 48 heures ouvrées.",
    "Stock limité en boutique de Parakou ; les commandes en ligne prioritaires sont préparées le jour même. Passez à la boutique ou commandez via WhatsApp au +229 01 97 12 34 56."]},
-  {id:"b2", cat:"Nouveautés", emoji:"💻", date:"2026-11-24", title:"Nouvelle arrivée : HP ProBook 450 G9 en stock à Parakou",
+  {id:"b2", cat:"Nouveautés", icon:"laptop", date:"2026-11-24", title:"Nouvelle arrivée : HP ProBook 450 G9 en stock à Parakou",
    excerpt:"Le HP ProBook 450 G9 (Core i7 12ᵉ gén, 16 Go, SSD 512 Go) vient d’arriver en boutique. Grand écran 15,6″, garantie 12 mois : le poste mobile complet pour les gérants et consultants.",
    body:["La Boutique SED ONG renforce son rayon ordinateurs portables avec l’arrivée du HP ProBook 450 G9 en configuration Core i7 de 12ᵉ génération, 16 Go de mémoire et SSD NVMe de 512 Go.",
    "Ce modèle cible en priorité les gérants de boutiques, comptables et consultants qui manipulent de gros tableaux et plusieurs applications à la fois. L’écran 15,6″ Full HD offre un vrai confort de lecture pour les devis et rapports.",
    "Comme tout le matériel neuf vendu en boutique, il est couvert par 12 mois de garantie avec prise en charge en atelier à Parakou : diagnostic gratuit, remplacement des pièces défectueuses selon les conditions constructeur.",
    "L’appareil est visible et testable en boutique. Il est également disponible en livraison à Parakou en 1 à 3 heures, et vers Cotonou sous 24 à 48 heures."]},
-  {id:"b3", cat:"Formations", emoji:"🎓", date:"2026-11-15", title:"SED ONG ouvre les inscriptions de ses formations bureautique et maintenance",
+  {id:"b3", cat:"Formations", icon:"formation", date:"2026-11-15", title:"SED ONG ouvre les inscriptions de ses formations bureautique et maintenance",
    excerpt:"Deux parcours démarrent au centre de Parakou : bureautique (10 jours) et maintenance informatique (1 mois, théorie + pratique). Effectifs réduits, attestation délivrée à la fin.",
    body:["Le centre de formation professionnelle de la SED ONG ouvre ses nouvelles sessions : bureautique sur 10 jours et maintenance informatique sur 1 mois, encadrées par les techniciens de l’atelier de la boutique.",
    "La formation bureautique couvre Windows, Word, Excel et le courrier électronique, avec un objectif simple : rendre chaque participant autonome pour produire des documents, gérer un petit budget sur tableur et communiquer par mail.",
    "La formation maintenance va plus loin : diagnostic de pannes, assemblage, installation de Windows, réseaux de base et soudure. Elle se termine par un projet pratique réalisé sur le matériel de l’atelier, et chaque participant repart avec une attestation.",
    "Les inscriptions se font directement en boutique ou via la fiche produit dédiée dans la catégorie Formations. Les frais couvrent la formation complète ; des facilités de paiement sont possibles pour les groupes."]},
-  {id:"b4", cat:"Conseils", emoji:"🔋", date:"2026-11-08", title:"Bien choisir son onduleur avant la saison des coupures",
+  {id:"b4", cat:"Conseils", icon:"ups", date:"2026-11-08", title:"Bien choisir son onduleur avant la saison des coupures",
    excerpt:"650 VA, 1100 VA ou On-Line 3 kVA ? Le bon choix dépend de ce que vous branchez derrière. Guide simple pour dimensionner, brancher et entretenir votre onduleur.",
    body:["Chaque saison sèche, les coupures reviennent et mettent vos équipements à l’épreuve. L’onduleur est la réponse : il fournit une autonomie de secours et protège contre les micro-coupures qui abîment les alimentations.",
    "Règle simple : additionnez la puissance de ce que vous branchez. Un ordinateur de bureau + écran + box internet consomment environ 150 à 250 W : un 650 VA suffit pour sauvegarder et éteindre proprement. Pour tenir plus longtemps, visez le 1100 VA.",
    "Pour les serveurs, la boutique en ligne et les équipements médicaux, choisissez un On-Line (double conversion) : la tension reste parfaitement stable, sans aucune coupure perceptible. C’est le modèle 3 kVA disponible sur commande.",
    "Dernier conseil : ne branchez jamais imprimante laser ou climatiseur sur un onduleur — leurs pics de démarrage dépassent sa capacité. En cas de doute, passez à la boutique : nos techniciens dimensionnent gratuitement votre besoin."]},
-  {id:"b5", cat:"Conseils", emoji:"🧰", date:"2026-10-30", title:"Comment entretenir votre imprimante EcoTank (et durer des années)",
+  {id:"b5", cat:"Conseils", icon:"wrench", date:"2026-10-30", title:"Comment entretenir votre imprimante EcoTank (et durer des années)",
    excerpt:"Encres originales, impressions hebdomadaires, cartouche d’entretien changée à temps : trois réflexes simples qui évitent 90 % des pannes de têtes d’impression.",
    body:["Les EcoTank sont économiques, mais elles demandent trois réflexes d’entretien simples que nos techniciens rappellent après chaque réparation.",
    "Premier réflexe : n’utilisez que des encres originales Epson référencées 103 ou 104. Les encres de qualité douteuse bouchent les têtes et font perdre la garantie. La bouteille reste d’ailleurs plus rentable même en original.",
    "Deuxième réflexe : imprimez au moins une page couleur par semaine. Une imprimante qui dort voit ses buses sécher. Si vous partez plusieurs semaines, lancez un nettoyage de tête avant de reprendre.",
    "Troisième réflexe : remplacez la cartouche d’entretien (box d’encre) dès que le voyant le demande. C’est une pièce à quelques milliers de francs qui protège un mécanisme coûteux. Le kit est disponible en boutique, et notre atelier prend en charge les pannes persistantes."]},
-  {id:"b6", cat:"Entreprise", emoji:"🤝", date:"2026-10-21", title:"L’espace professionnel SED : équiper écoles, PME et projets",
+  {id:"b6", cat:"Entreprise", icon:"building", date:"2026-10-21", title:"L’espace professionnel SED : équiper écoles, PME et projets",
    excerpt:"Achats groupés, devis en 48 h, factures officielles, livraison et installation sur site : la Boutique SED ONG accompagne les organisations dans leurs équipements informatiques.",
    body:["Équiper une école de 20 postes, une ONG de projet ou une PME ne se fait pas au coup par coup. L’espace professionnel de la Boutique SED ONG est pensé pour ces achats structurés.",
    "Nos services pro : devis détaillé en 48 heures ouvrées, prix dégressifs selon les volumes, factures officielles pour les bailleurs, calendrier de livraison adapté et installation sur site par nos techniciens.",
@@ -875,25 +979,25 @@ const SEED_REVIEWS = [
 ];
 
 const PAGES = {
-  "cgv": {title:"Conditions Générales de Vente", emoji:"📜", html:[
+  "cgv": {title:"Conditions Générales de Vente", icon:"file", html:[
     "Les présentes conditions régissent les ventes conclues sur la boutique en ligne de la SED ONG et en boutique physique à Parakou. Toute commande implique l’acceptation pleine et entière de ces conditions.",
     "Les prix sont indiqués en francs CFA toutes taxes comprises, hors frais de livraison. La livraison est offerte à Parakou pour toute commande d’un montant supérieur ou égal à 200 000 CFA. Pour les autres localités, les frais sont confirmés avant expédition.",
     "Le paiement peut être effectué par Mobile Money (MTN MoMo, Moov Money, Celtiis Cash), par carte bancaire au comptoir, par virement bancaire, ou à la livraison à Parakou pour les montants inférieurs à 500 000 CFA.",
     "Le matériel neuf est couvert par une garantie constructeur de 6 à 12 mois selon les produits, gérée par l’atelier SED ONG. La garantie exclut les dommages liés à la surtension, à l’eau, à une chute ou à une ouverture non autorisée.",
     "Les produits disponibles sur commande sont approvisionnés sous 7 à 10 jours ouvrés après confirmation. En cas d’indisponibilité prolongée, le client est informé et remboursé intégralement sur simple demande.",
     "Conformément à la réglementation en vigueur, les ventes entre professionnels et la fourniture de services de formation suivent des modalités précisées dans le devis correspondant."]},
-  "confidentialite": {title:"Politique de confidentialité", emoji:"🔒", html:[
+  "confidentialite": {title:"Politique de confidentialité", icon:"lock", html:[
     "La SED ONG collecte uniquement les données nécessaires au traitement de vos commandes : nom, coordonnées de livraison et de contact, historique d’achat. Aucune donnée n’est vendue ni cédée à des tiers.",
     "Les identifiants de compte sont stockés de manière sécurisée. Vous pouvez demander à tout moment la consultation, la correction ou la suppression de vos données en écrivant à boutique@sed-ong.bj.",
     "Les messages envoyés via les formulaires (contact, devis professionnel, avis produits) sont conservés pour le suivi de la relation client et la qualité de service.",
     "Les paiements Mobile Money et carte bancaire sont traités par les opérateurs agréés ; la boutique ne stocke aucun code secret ni numéro complet de carte."]},
-  "livraison": {title:"Livraison & retours", emoji:"🚚", html:[
+  "livraison": {title:"Livraison & retours", icon:"truck", html:[
     "Parakou et environs : livraison en 1 à 3 heures par notre équipe, gratuite dès 200 000 CFA d’achat.",
     "Cotonou et grandes villes : expédition sous 24 à 48 heures via nos partenaires de transport, frais confirmés avant expédition selon le poids et la destination.",
     "Produits sur commande : délai d’approvisionnement de 7 à 10 jours ouvrés, communiqué avant validation de la commande.",
     "Retours : tout produit défectueux à réception est échangé ou remboursé sous 7 jours, dans son emballage d’origine. Le matériel sous garantie est pris en charge par l’atelier SED ONG, diagnostic gratuit.",
     "Les licences logicielles installées et les formations ne sont pas échangeables après activation ou démarrage de la session."]},
-  "faq": {title:"Foire aux questions", emoji:"❓", faq:[
+  "faq": {title:"Foire aux questions", icon:"help", faq:[
     ["Livrez-vous en dehors de Parakou ?","Oui : Cotonou et les grandes villes sous 24 à 48 heures, et l’ensemble du Bénin via nos partenaires transport. Les frais vous sont confirmés avant expédition."],
     ["Puis-je payer à la livraison ?","Oui, à Parakou, pour les commandes inférieures à 500 000 CFA. Au-delà, ou pour les autres villes, nous acceptons MTN MoMo, Moov Money, Celtiis Cash, virement bancaire et carte au comptoir."],
     ["Que signifie « Sur commande » ?","Ces articles ne sont pas stockés en boutique mais approvisionnés auprès de nos fournisseurs en 7 à 10 jours ouvrés. Vous validez le prix avant commande ferme."],
@@ -927,7 +1031,8 @@ const findProd = ref => PRODUCTS.find(p => p.id === ref || p.slug === ref);
 const catBySlug = s => CATS.find(c => c.slug === s);
 const subName = (catSlug, subSlug) => { const c = catBySlug(catSlug); if(!c || !subSlug) return ""; const s = c.subs.find(x => x.slug === subSlug); return s ? s.name : ""; };
 const discPct = p => p.old ? Math.round((1 - p.price / p.old) * 100) : 0;
-const starsHtml = n => { let h = ""; for(let i = 1; i <= 5; i++) h += i <= n ? "★" : "☆"; return h; };
+const STAR_P = "m12 2.5 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z";
+const starsHtml = n => { let h = '<span class="stars-in">'; for(let i = 1; i <= 5; i++) h += '<svg viewBox="0 0 24 24" class="st' + (i <= n ? " on" : "") + '" fill="currentColor"><path d="' + STAR_P + '"/></svg>'; return h + "</span>"; };
 const avgStars = pid => { const rs = allReviews(pid); if(!rs.length) return 0; return Math.round(rs.reduce((a,r)=>a+r.stars,0)/rs.length); };
 const allReviews = pid => SEED_REVIEWS.filter(r => r.prod === pid).concat(reviews.filter(r => r.prod === pid));
 const dateFr = d => { try{ return new Date(d).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}); }catch(e){ return d; } };
@@ -954,7 +1059,7 @@ function addToCart(id, qty){
   qty = qty || 1;
   const l = cart.find(x => x.id === id);
   if(l) l.qty += qty; else cart.push({id, qty});
-  saveCart(); toast("🛒 " + p.name.slice(0, 40) + "... ajouté au panier");
+  saveCart(); toast('<i data-icon=cart></i> ' + p.name.slice(0, 40) + "... ajouté au panier");
 }
 function setQty(id, q){ const l = cart.find(x => x.id === id); if(!l) return; l.qty = Math.max(1, Math.min(99, q)); saveCart(); route(); }
 function removeFromCart(id){ cart = cart.filter(x => x.id !== id); saveCart(); route(); }
@@ -962,12 +1067,13 @@ function toggleWish(id){
   const i = wishlist.indexOf(id);
   if(i >= 0) wishlist.splice(i, 1); else wishlist.push(id);
   store.set("sed_wishlist", wishlist); updateCartUI();
-  toast(i >= 0 ? "Retiré des favoris" : "❤️ Ajouté aux favoris");
+  toast(i >= 0 ? '<i data-icon=heart></i> Retiré des favoris' : '<i data-icon=heart class=wlon></i> Ajouté aux favoris');
   if(location.hash.startsWith("#/favoris")) route();
 }
+let _lastCartQty = null;
 function updateCartUI(){
   const c = document.getElementById("cartCount"), t = document.getElementById("cartTotal"), w = document.getElementById("wishCount");
-  if(c) c.textContent = cartCount();
+  if(c){ const n = cartCount(); if(_lastCartQty !== null && n !== _lastCartQty){ const ci = document.getElementById("cartIcon"); ci.classList.remove("pop"); void ci.offsetWidth; ci.classList.add("pop"); } _lastCartQty = n; c.textContent = n; }
   if(t) t.textContent = fmt(cartSubtotal());
   if(w){ w.textContent = wishlist.length; w.classList.toggle("hide", wishlist.length === 0); }
 }
@@ -978,30 +1084,62 @@ function toast(msg, err){
   const d = document.createElement("div");
   d.className = "toast" + (err ? " err" : "");
   d.innerHTML = msg;
+  hydrateIcons(d);
   z.appendChild(d);
   setTimeout(() => { d.style.opacity = "0"; d.style.transition = "opacity .4s"; setTimeout(() => d.remove(), 420); }, 2600);
 }
-function openModal(html){ document.getElementById("modalBox").innerHTML = '<button class="x" onclick="closeModal()" aria-label="Fermer">✕</button>' + html; document.getElementById("modalBg").classList.add("show"); }
+function openModal(html){ document.getElementById("modalBox").innerHTML = '<button class="x" onclick="closeModal()" aria-label="Fermer">' + ICONS.x + "</button>" + html; hydrateIcons(document.getElementById("modalBox")); document.getElementById("modalBg").classList.add("show"); }
 function closeModal(){ document.getElementById("modalBg").classList.remove("show"); }
+
+/* ---------- hydration icônes & reveal au scroll ---------- */
+function hydrateIcons(root){
+  (root || document).querySelectorAll("i[data-icon]").forEach(n => {
+    const svg = ICONS[n.dataset.icon];
+    if(!svg) return;
+    n.outerHTML = n.className ? svg.replace("<svg", '<svg class="' + n.className + '"') : svg;
+  });
+}
+let _revIO = null;
+function initReveal(){
+  const sels = ".section-title,.pcard,.cat-tile,.bcard,.svc,.side-banner,.panel,.bpromo,.stat,.pay-opt,.newsletter,.brand-chip,.tl-step,.val-grid>*";
+  const els = document.querySelectorAll(sels);
+  if(!("IntersectionObserver" in window)){ els.forEach(el => el.classList.add("rv", "in")); return; }
+  if(_revIO) _revIO.disconnect();
+  _revIO = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if(!en.isIntersecting) return;
+      const el = en.target;
+      el.classList.add("in");
+      _revIO.unobserve(el);
+      setTimeout(() => { el.classList.remove("rv", "in"); el.style.transitionDelay = ""; }, 700);
+    });
+  }, {threshold:.05, rootMargin:"0px 0px -4% 0px"});
+  els.forEach(el => {
+    if(el.classList.contains("rv")){ if(!el.classList.contains("in")) _revIO.observe(el); return; }
+    el.classList.add("rv");
+    const sibs = el.parentNode ? Array.prototype.indexOf.call(el.parentNode.children, el) : 0;
+    el.style.transitionDelay = Math.min(sibs * 45, 400) + "ms";
+    _revIO.observe(el);
+  });
+}
 document.getElementById("modalBg").addEventListener("click", e => { if(e.target === e.currentTarget) closeModal(); });
 
 /* ---------- chrome : nav / mega menu ---------- */
 function renderNav(){
-  const icons = { "ordinateurs-portables":"💻", "ordinateurs-bureau":"🖥️", "ecrans-moniteurs":"📺", "imprimantes":"🖨️", "scanners":"📄", "consommables":"🧴", "equipements-reseau":"📡", "onduleurs":"🔋", "video-projecteurs":"📽️", "stockage":"💾", "logiciels-accessoires":"🛠️" };
   let h = '<div class="nav-in" id="navIn">';
-  h += '<a class="nav-link" href="#/boutique">🏠 Accueil Boutique</a>';
+  h += '<a class="nav-link" href="#/boutique">' + ICONS.home + " Accueil Boutique</a>";
   CATS.forEach(c => {
-    h += '<div class="nav-item"><a class="nav-link" href="#/categorie/' + c.slug + '">' + (icons[c.slug] || "▪") + " " + esc(c.name) + (c.subs.length ? " ▾" : "") + "</a>";
+    h += '<div class="nav-item"><a class="nav-link" href="#/categorie/' + c.slug + '">' + (ICONS[c.icon] || ICONS.accessory) + " " + esc(c.name) + (c.subs.length ? ICONS.chevdown : "") + "</a>";
     if(c.subs.length){
       h += '<div class="mega' + (c.subs.length >= 5 ? " wide" : "") + '"><div class="mhead">' + esc(c.name) + " — toutes les sous-catégories</div>";
       c.subs.forEach(s => { h += '<a href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; });
-      h += '<div class="mega-promo">💡 <b>Besoin d’un conseil ?</b> Nos techniciens répondent au ' + esc(CONFIG.phone) + " ou via WhatsApp.</div></div>";
+      h += '<div class="mega-promo">' + ICONS.bulb + " <b>Besoin d’un conseil ?</b> Nos techniciens répondent au " + esc(CONFIG.phone) + " ou via WhatsApp.</div></div>";
     }
     h += "</div>";
   });
-  h += '<div class="nav-item"><a class="nav-link" href="#/boutique?filtre=promo" style="color:#ffb3ad">🔥 En promo</a></div>';
-  h += '<div class="nav-item"><a class="nav-link" href="#/espace-pro">💼 Espace Pro</a></div>';
-  h += '<div class="nav-item"><a class="nav-link" href="#/blog">📰 Blog</a></div>';
+  h += '<div class="nav-item"><a class="nav-link" href="#/boutique?filtre=promo" style="color:#ffb3ad">' + ICONS.flame + " En promo</a></div>";
+  h += '<div class="nav-item"><a class="nav-link" href="#/espace-pro">' + ICONS.briefcase + " Espace Pro</a></div>";
+  h += '<div class="nav-item"><a class="nav-link" href="#/blog">' + ICONS.news + " Blog</a></div>";
   h += "</div>";
   document.getElementById("mainNav").innerHTML = h;
 }
@@ -1009,17 +1147,17 @@ function renderNav(){
 /* ---------- chrome : drawer mobile ---------- */
 function renderDrawer(){
   let h = "";
-  h += '<a class="dlink" href="#/boutique">🏠 Boutique</a>';
+  h += '<a class="dlink" href="#/boutique">' + ICONS.home + " Boutique</a>";
   CATS.forEach(c => {
     h += '<a class="dlink" href="#/categorie/' + c.slug + '">' + esc(c.name) + "</a>";
     if(c.subs.length){ h += '<div class="dsub">'; c.subs.forEach(s => { h += '<a href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; }); h += "</div>"; }
   });
-  h += '<a class="dlink" href="#/boutique?filtre=promo">🔥 En promo</a>';
-  h += '<a class="dlink" href="#/espace-pro">💼 Espace Pro</a>';
-  h += '<a class="dlink" href="#/suivi">📦 Suivre ma commande</a>';
-  h += '<a class="dlink" href="#/compte">👤 Mon compte</a>';
-  h += '<a class="dlink" href="#/a-propos">ℹ️ À propos de SED ONG</a>';
-  h += '<a class="dlink" href="#/contact">📞 Contact</a>';
+  h += '<a class="dlink" href="#/boutique?filtre=promo">' + ICONS.flame + " En promo</a>";
+  h += '<a class="dlink" href="#/espace-pro">' + ICONS.briefcase + " Espace Pro</a>";
+  h += '<a class="dlink" href="#/suivi">' + ICONS.package + " Suivre ma commande</a>";
+  h += '<a class="dlink" href="#/compte">' + ICONS.user + " Mon compte</a>";
+  h += '<a class="dlink" href="#/a-propos">' + ICONS.info + " À propos de SED ONG</a>";
+  h += '<a class="dlink" href="#/contact">' + ICONS.phone + " Contact</a>";
   document.getElementById("drawerContent").innerHTML = h;
 }
 
@@ -1030,18 +1168,18 @@ function renderFooter(){
   const h = '<div class="f-grid">'
     + '<div class="f-about"><h4>Boutique SED ONG</h4>'
     + '<p>La boutique en ligne de la SED ONG : matériel informatique neuf, imprimantes, consommables, réseau et formations, au service de la solidarité et du développement local au Bénin.</p>'
-    + '<div class="socials"><a href="#" title="Facebook" aria-label="Facebook">f</a><a href="#" title="X" aria-label="X">𝕏</a><a href="https://wa.me/' + CONFIG.whatsapp + '" title="WhatsApp" aria-label="WhatsApp">🟢</a><a href="#" title="LinkedIn" aria-label="LinkedIn">in</a><a href="#/blog" title="Blog" aria-label="Blog">📰</a></div></div>'
+    + '<div class="socials"><a href="#" title="Facebook" aria-label="Facebook">' + ICONS.facebook + '</a><a href="#" title="X" aria-label="X">' + ICONS.xsocial + '</a><a href="https://wa.me/' + CONFIG.whatsapp + '" title="WhatsApp" aria-label="WhatsApp">' + ICONS.whatsapp + '</a><a href="#" title="LinkedIn" aria-label="LinkedIn">' + ICONS.linkedin + '</a><a href="#" title="Instagram" aria-label="Instagram">' + ICONS.instagram + '</a><a href="#/blog" title="Blog" aria-label="Blog">' + ICONS.news + "</a></div></div>"
     + '<div><h4>Accès rapide</h4><ul>' + catsCol + "</ul></div>"
     + '<div><h4>Plus d’accès</h4><ul>'
     + '<li><a href="#/compte">Mon Compte</a></li><li><a href="#/suivi">Suivre ma Commande</a></li>'
     + '<li><a href="#/espace-pro">Espace Professionnel</a></li><li><a href="#/blog">Blog / Actualités</a></li>'
     + '<li><a href="#/favoris">Mes favoris</a></li><li><a href="#/page/faq">FAQ</a></li></ul></div>'
     + '<div><h4>Service client</h4><ul class="f-contact">'
-    + '<li><span class="ic">📞</span><span>24/7 — ' + esc(CONFIG.phone) + "<br>" + esc(CONFIG.phone2) + "</span></li>"
-    + '<li><span class="ic">📍</span><span>' + esc(CONFIG.address) + "</span></li>"
-    + '<li><span class="ic">✉️</span><span>' + esc(CONFIG.email) + "</span></li>"
-    + '<li><span class="ic">🕗</span><span>' + esc(CONFIG.hours) + "</span></li>"
-    + '<li><span class="ic">⏱️</span><span>Livraison : ' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></li></ul>"
+    + '<li><span class="ic">' + ICONS.phone + '</span><span>24/7 — ' + esc(CONFIG.phone) + "<br>" + esc(CONFIG.phone2) + "</span></li>"
+    + '<li><span class="ic">' + ICONS.pin + '</span><span>' + esc(CONFIG.address) + "</span></li>"
+    + '<li><span class="ic">' + ICONS.mail + '</span><span>' + esc(CONFIG.email) + "</span></li>"
+    + '<li><span class="ic">' + ICONS.clock + '</span><span>' + esc(CONFIG.hours) + "</span></li>"
+    + '<li><span class="ic">' + ICONS.truck + '</span><span>Livraison : ' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></li></ul>"
     + '<h4 style="margin-top:16px">Newsletter</h4><form id="newsForm"><div style="display:flex;gap:0"><input type="email" required placeholder="Votre email" aria-label="Email newsletter"><button class="btn btn-primary" type="submit">OK</button></div></form></div>'
     + "</div>"
     + '<div class="f-bottom"><div class="f-bottom-in"><span>© 2022–2026 Boutique SED ONG — Tous droits réservés.</span>'
@@ -1049,7 +1187,7 @@ function renderFooter(){
     + '<div class="paybadges"><b class="small">Nous acceptons :</b> <span>MTN MoMo</span><span>Moov Money</span><span>Celtiis Cash</span><span>VISA</span><span>Mastercard</span><span>À la livraison</span></div></div></div>';
   document.getElementById("siteFooter").innerHTML = h;
   const nf = document.getElementById("newsForm");
-  if(nf) nf.addEventListener("submit", e => { e.preventDefault(); toast("📩 Merci ! Vous êtes abonné(e) aux nouveautés SED."); nf.reset(); });
+  if(nf) nf.addEventListener("submit", e => { e.preventDefault(); toast('<i data-icon=send></i> Merci ! Vous êtes abonné(e) aux nouveautés SED.'); nf.reset(); });
 }
 
 /* ---------- recherche ---------- */
@@ -1077,7 +1215,7 @@ function initSearch(){
 /* ---------- thème / profil / flottants ---------- */
 function applyTheme(){
   document.documentElement.setAttribute("data-theme", theme);
-  document.getElementById("themeBtn").textContent = theme === "dark" ? "☀️" : "🌙";
+  document.getElementById("themeBtn").innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
 }
 function applyProfile(){
   document.documentElement.setAttribute("data-profile", profile);
@@ -1086,7 +1224,7 @@ function applyProfile(){
 function initChrome(){
   document.querySelectorAll("#profileSwitch button").forEach(b => b.addEventListener("click", () => {
     profile = b.dataset.profile; store.set("sed_profile", profile); applyProfile();
-    toast(profile === "pro" ? "💼 Mode Professionnel : tarifs et devis dédiés" : "🏠 Mode Grand Public");
+    toast(profile === "pro" ? '<i data-icon=briefcase></i> Mode Professionnel : tarifs et devis dédiés' : '<i data-icon=home></i> Mode Grand Public');
     route();
   }));
   document.getElementById("themeBtn").addEventListener("click", () => { theme = theme === "dark" ? "light" : "dark"; store.set("sed_theme", theme); applyTheme(); });
@@ -1110,16 +1248,16 @@ function productCard(p, list){
       + '<div class="small muted" style="margin-top:6px">' + esc(p.desc.slice(0, 130)) + "…</div></div>"
       + '<div class="pfoot"><div><div class="price' + (d ? " red" : "") + '">' + fmt(p.price) + (d ? ' <span class="old-price">' + fmt(p.old) + "</span>" : "") + "</div>"
       + '<div class="small muted">' + esc(p.brand) + "</div></div>"
-      + '<div style="display:flex;gap:8px"><button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">🛒</button>'
+      + '<div style="display:flex;gap:8px"><button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">' + ICONS.cart + "</button>"
       + '<a class="btn btn-sm btn-ghost" href="#/produit/' + p.slug + '">Détails</a></div></div></div>';
   }
   return '<div class="pcard"><div class="badges">' + (d ? '<span class="badge disc">-' + d + "%</span>" : "") + (p.isNew ? '<span class="badge new">NEW</span>' : "") + stockBadge + "</div>"
-    + '<button class="wl-btn' + (wl ? " on" : "") + '" onclick="toggleWish(\'' + p.id + '\')" title="Favoris">' + (wl ? "❤️" : "🤍") + "</button>"
+    + '<button class="wl-btn' + (wl ? " on" : "") + '" onclick="toggleWish(\'' + p.id + '\')" title="Favoris">' + ICONS.heart + "</button>"
     + '<a href="#/produit/' + p.slug + '" style="display:block">' + thumbHtml(p) + "</a>"
     + '<div class="attrs">' + esc(p.attrs) + "</div>"
     + "<h3>" + linkProd(p) + "</h3>"
     + '<div class="pfoot"><div class="price' + (d ? " red" : "") + '">' + fmt(p.price) + (d ? ' <span class="old-price">' + fmt(p.old) + "</span>" : "") + "</div>"
-    + '<button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">🛒</button></div></div>';
+    + '<button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">' + ICONS.cart + "</button></div></div>";
 }
 const linkProd = p => '<a href="#/produit/' + p.slug + '">' + esc(p.name) + "</a>";
 
@@ -1153,19 +1291,19 @@ function widgetsRow(){
     + list.map(p => '<a href="#/produit/' + p.slug + '" style="display:flex;gap:10px;align-items:center">' + thumbMini(p, 44)
       + '<span style="flex:1;min-width:0"><span style="display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(p.name) + "</span>"
       + '<b class="price' + (p.old ? " red" : "") + '" style="font-size:13px">' + fmt(p.price) + (p.old ? ' <s class="old-price">' + fmt(p.old) + "</s>" : "") + "</b></span></a>").join("")
-    + '<a href="#/boutique" class="btn btn-sm btn-ghost" style="margin-top:8px">Voir tout →</a></div></div>';
-  return '<div class="grid-products" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">' + wcol("Produits Discount", discounted, "🏷️") + wcol("Les plus vendus ce mois", best, "🏆") + wcol("Deals de la semaine", deals, "⚡") + "</div>";
+    + '<a href="#/boutique" class="btn btn-sm btn-ghost" style="margin-top:8px">Voir tout <i data-icon=arrowright></i></a></div></div>';
+  return '<div class="grid-products" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:16px">' + wcol("Produits Discount", discounted, ICONS.tag) + wcol("Les plus vendus ce mois", best, ICONS.trophy) + wcol("Deals de la semaine", deals, ICONS.zap) + "</div>";
 }
 
 function carousel(id, title, list){
-  return '<div class="container" style="margin-top:34px"><h2 class="section-title">{ ' + esc(title) + " }</h2>"
-    + '<div class="carousel"><div class="car-nav"><button onclick="carScroll(\'' + id + '\',-1)" aria-label="Précédent">←</button><button onclick="carScroll(\'' + id + '\',1)" aria-label="Suivant">→</button></div>'
+  return '<div class="container" style="margin-top:34px"><h2 class="section-title">' + esc(title) + "</h2>"
+    + '<div class="carousel"><div class="car-nav"><button onclick="carScroll(\'' + id + '\',-1)" aria-label="Précédent"><i data-icon=arrowleft></i></button><button onclick="carScroll(\'' + id + '\',1)" aria-label="Suivant"><i data-icon=arrowright></i></button></div>'
     + '<div class="car-track" id="' + id + '">' + list.map(p => productCard(p)).join("") + "</div></div></div>";
 }
 function carScroll(id, dir){ const t = document.getElementById(id); if(t) t.scrollBy({left: dir * 480, behavior:"smooth"}); }
 
 function newsletterBand(){
-  return '<div class="container"><div class="newsletter"><span class="ic">✈️</span><div><h3>Recevez nos articles en stock en avant-première</h3><p>Nouveautés, promotions et conseils techniques de nos techniciens, une fois par semaine.</p></div>'
+  return '<div class="container"><div class="newsletter"><span class="ic"><i data-icon=send></i></span><div><h3>Recevez nos articles en stock en avant-première</h3><p>Nouveautés, promotions et conseils techniques de nos techniciens, une fois par semaine.</p></div>'
     + '<form id="newsForm2"><input type="email" required placeholder="Votre adresse email" aria-label="Email"><button type="submit">S’inscrire</button></form></div></div>';
 }
 
@@ -1187,27 +1325,27 @@ function renderHome(){
     + '</div><div class="hero-arrows"><button class="prev" onclick="slideGo(-1)" aria-label="Diapositive précédente">‹</button><button class="next" onclick="slideGo(1)" aria-label="Diapositive suivante">›</button></div>'
     + '<div class="hero-dots">' + slides.map((_, i) => '<button onclick="slideSet(' + i + ')" class="' + (i === 0 ? "on" : "") + '" aria-label="Diapositive ' + (i + 1) + '"></button>').join("") + "</div></section>"
     + '<div class="services">'
-    + '<div class="svc"><span class="ic">🚚</span><div><b>Livraison rapide</b><span>' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></div></div>"
-    + '<div class="svc"><span class="ic">🛡️</span><div><b>Garantie 6 – 12 mois</b><span>Atelier de réparation local à Parakou</span></div></div>'
-    + '<div class="svc"><span class="ic">💳</span><div><b>Paiement flexible</b><span>MTN MoMo · Moov Money · Celtiis Cash · à la livraison</span></div></div>'
-    + '<div class="svc"><span class="ic">☎️</span><div><b>Support 24/7</b><span>' + esc(CONFIG.phone) + " · WhatsApp</span></div></div></div>"
+    + '<div class="svc"><span class="ic"><i data-icon=truck></i></span><div><b>Livraison rapide</b><span>' + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</span></div></div>"
+    + '<div class="svc"><span class="ic"><i data-icon=shield></i></span><div><b>Garantie 6 – 12 mois</b><span>Atelier de réparation local à Parakou</span></div></div>'
+    + '<div class="svc"><span class="ic"><i data-icon=card></i></span><div><b>Paiement flexible</b><span>MTN MoMo · Moov Money · Celtiis Cash · à la livraison</span></div></div>'
+    + '<div class="svc"><span class="ic"><i data-icon=headset></i></span><div><b>Support 24/7</b><span>' + esc(CONFIG.phone) + " · WhatsApp</span></div></div></div>"
     + '<h2 class="section-title">Nos catégories phares</h2>'
     + '<div class="cat-grid">' + CATS.slice(0, 10).map(c => '<a class="cat-tile" href="#/categorie/' + c.slug + '"><span class="ci">' + (ICONS[c.icon] || ICONS.accessory) + "</span><b>" + esc(c.name) + "</b><span>" + PRODUCTS.filter(p => p.cat === c.slug).length + " articles</span></a>").join("") + "</div>"
     + '</div>'
-    + carousel("carFlash", "EN PROMO ACTUELLEMENT", flash).replace("{ EN PROMO ACTUELLEMENT }", "En promo actuellement")
+    + carousel("carFlash", "En promo actuellement", flash)
     + '<div class="container" style="margin-top:10px"><h2 class="section-title">Ventes flash de la journée</h2>'
-    + '<div class="banner-promo"><div class="bpromo" style="background:linear-gradient(135deg,#5e1a12,#b4391f)"><h3>⚡ Remises jusqu’à -20 %</h3><p class="small">Toners, encres et imprimantes sélectionnées — offre valable aujourd’hui.</p>'
+    + '<div class="banner-promo"><div class="bpromo" style="background:linear-gradient(135deg,#5e1a12,#b4391f)"><h3><i data-icon=zap></i> Remises jusqu’à -20 %</h3><p class="small">Toners, encres et imprimantes sélectionnées — offre valable aujourd’hui.</p>'
     + '<div class="count-flash" id="flashCount"></div><a class="btn btn-sm" style="background:#fff;color:var(--primary)" href="#/boutique?filtre=promo">Profiter des remises</a></div>'
-    + '<div class="bpromo" style="background:linear-gradient(135deg,#0c3324,#1f9d55)"><h3>💼 Offre professionnelle</h3><p class="small">Équipement d’écoles, ONG et PME : devis en 48 h, prix dégressifs, facture officielle.</p><a class="btn btn-sm" style="background:#fff;color:var(--green)" href="#/espace-pro">Demander un devis</a></div></div></div>'
-    + carousel("carBest", "LES PLUS VENDUS CE MOIS", best)
+    + '<div class="bpromo" style="background:linear-gradient(135deg,#0c3324,#1f9d55)"><h3><i data-icon=briefcase></i> Offre professionnelle</h3><p class="small">Équipement d’écoles, ONG et PME : devis en 48 h, prix dégressifs, facture officielle.</p><a class="btn btn-sm" style="background:#fff;color:var(--green)" href="#/espace-pro">Demander un devis</a></div></div></div>'
+    + carousel("carBest", "Les plus vendus ce mois", best)
     + '<div class="container" style="margin-top:34px"><h2 class="section-title">Nouveautés en boutique</h2><div class="grid-products">' + news.map(p => productCard(p)).join("") + "</div>"
-    + '<div style="text-align:center;margin-top:20px"><a class="btn btn-dark" href="#/boutique">Voir tous les produits →</a></div></div>'
+    + '<div style="text-align:center;margin-top:20px"><a class="btn btn-dark" href="#/boutique">Voir tous les produits <i data-icon=arrowright></i></a></div></div>'
     + widgetsRow()
-    + carousel("carDeals", "DEALS DE LA SEMAINE", deals)
-    + '<div class="container" style="margin-top:30px"><h2 class="section-title center">Nos marques</h2><div class="marquee-brands">' + BRANDS.map(b => '<span class="brand-chip">' + esc(b) + "</span>").join("") + "</div></div>"
+    + carousel("carDeals", "Deals de la semaine", deals)
+    + '<div class="container" style="margin-top:30px"><h2 class="section-title center">Nos marques</h2><div class="marquee-brands"><div class="marquee-track">' + (function(){ var c = BRANDS.map(b => '<span class="brand-chip">' + esc(b) + "</span>").join(""); return c + c; })() + "</div></div></div>"
     + '<div class="container" style="margin-top:30px"><h2 class="section-title">Actualités de la boutique</h2><div class="blog-grid">'
     + BLOG.slice(0, 3).map(b => blogCard(b)).join("")
-    + '</div><div style="text-align:center;margin-top:18px"><a class="btn btn-ghost" href="#/blog">Tous les articles →</a></div></div>'
+    + '</div><div style="text-align:center;margin-top:18px"><a class="btn btn-ghost" href="#/blog">Tous les articles <i data-icon=arrowright></i></a></div></div>'
     + newsletterBand();
   document.getElementById("app").innerHTML = h;
   bindNews2();
@@ -1233,14 +1371,14 @@ function tickFlash(){
   el.innerHTML = '<div class="cfw"><b>' + String(hh).padStart(2, "0") + "</b><span>heures</span></div><div class=\"cfw\"><b>" + String(mm).padStart(2, "0") + "</b><span>min</span></div><div class=\"cfw\"><b>" + String(ss).padStart(2, "0") + "</b><span>sec</span></div>";
 }
 function blogCard(b){
-  return '<article class="bcard"><div class="bimg" style="' + gradOf("logiciels-accessoires") + '">' + b.emoji + "</div><div class=\"bin\">"
+  return '<article class="bcard"><div class="bimg" style="' + gradOf("logiciels-accessoires") + '">' + ICONS[b.icon] + "</div><div class=\"bin\">"
     + '<div class="bmeta"><span>' + esc(b.cat) + "</span><span>" + dateFr(b.date) + "</span></div>"
     + '<h3><a href="#/blog/' + b.id + '">' + esc(b.title) + "</a></h3><p>" + esc(b.excerpt) + "</p>"
-    + '<a href="#/blog/' + b.id + '" class="btn btn-sm btn-ghost" style="margin-top:10px">Lire l’article →</a></div></article>';
+    + '<a href="#/blog/' + b.id + '" class="btn btn-sm btn-ghost" style="margin-top:10px">Lire l’article <i data-icon=arrowright></i></a></div></article>';
 }
 function bindNews2(){
   const f = document.getElementById("newsForm2");
-  if(f) f.addEventListener("submit", e => { e.preventDefault(); toast("📩 Merci ! Vous êtes abonné(e) aux nouveautés SED."); f.reset(); });
+  if(f) f.addEventListener("submit", e => { e.preventDefault(); toast('<i data-icon=send></i> Merci ! Vous êtes abonné(e) aux nouveautés SED.'); f.reset(); });
 }
 
 /* ================= BOUTIQUE / CATÉGORIE : moteur de grille ================= */
@@ -1269,12 +1407,12 @@ function gridEngine(params, title, crumbParts, baseHref){
 
   /* sidebar */
   let side = '<aside class="sidebar">';
-  side += '<div class="side-banner"><b>🎁 Carte fidélité SED</b><span>1 point par 1 000 CFA : échangez vos points contre des consommables.</span><a class="btn btn-sm" style="background:#fff;color:var(--primary)" href="#/page/faq">Comment ça marche</a></div>';
-  side += '<div class="side-banner b2"><b>📞 Besoin d’un conseil ?</b><span>Nos techniciens vous orientent avant l’achat.</span><a class="btn btn-sm btn-green" href="tel:' + CONFIG.phone.replace(/\s/g, "") + '">' + esc(CONFIG.phone) + "</a></div>";
+  side += '<div class="side-banner"><b><i data-icon=gift></i> Carte fidélité SED</b><span>1 point par 1 000 CFA : échangez vos points contre des consommables.</span><a class="btn btn-sm" style="background:#fff;color:var(--primary)" href="#/page/faq">Comment ça marche</a></div>';
+  side += '<div class="side-banner b2"><b><i data-icon=phone></i> Besoin d’un conseil ?</b><span>Nos techniciens vous orientent avant l’achat.</span><a class="btn btn-sm btn-green" href="tel:' + CONFIG.phone.replace(/\s/g, "") + '">' + esc(CONFIG.phone) + "</a></div>";
   side += '<div class="side-box"><h4>Catégories</h4><div class="in">';
   CATS.forEach(c => {
     const on = params.cat === c.slug;
-    side += '<a class="' + (on ? "b" : "") + '" style="' + (on ? "color:var(--primary)" : "") + '" href="#/categorie/' + c.slug + '">' + (on ? "▾ " : "▸ ") + esc(c.name) + " (" + PRODUCTS.filter(p => p.cat === c.slug).length + ")</a>";
+    side += '<a class="' + (on ? "b" : "") + '" style="' + (on ? "color:var(--primary)" : "") + '" href="#/categorie/' + c.slug + '">' + (on ? ICONS.chevdown + " " : ICONS.chevright + " ") + esc(c.name) + " (" + PRODUCTS.filter(p => p.cat === c.slug).length + ")</a>";
     if(on && c.subs.length) c.subs.forEach(s => { side += '<a class="sub' + (params.sous === s.slug ? " b" : "") + '" style="' + (params.sous === s.slug ? "color:var(--primary)" : "") + '" href="#/categorie/' + c.slug + "?sous=" + s.slug + '">' + esc(s.name) + "</a>"; });
   });
   side += "</div></div>";
@@ -1282,10 +1420,10 @@ function gridEngine(params, title, crumbParts, baseHref){
   side += '<div class="side-box"><h4>Articles remisés</h4><div class="in">' + remises.map(p => '<a href="#/produit/' + p.slug + '" style="display:flex;gap:9px;align-items:center">' + thumbMini(p, 40)
     + '<span style="flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(p.name) + "</span><b style=\"color:var(--primary);font-size:12px\">" + fmt(p.price) + "</b></a>").join("") + "</div></div>";
   side += '<div class="side-box"><h4>Filtres rapides</h4><div class="in">'
-    + '<a href="' + qUrl({filtre:"promo"}) + '" style="' + (params.filtre === "promo" ? "color:var(--primary)" : "") + '">🔥 En promo</a>'
-    + '<a href="' + qUrl({filtre:"nouveau"}) + '" style="' + (params.filtre === "nouveau" ? "color:var(--primary)" : "") + '">✨ Nouveautés</a>'
-    + '<a href="' + qUrl({filtre:"sur-commande"}) + '" style="' + (params.filtre === "sur-commande" ? "color:var(--primary)" : "") + '">🛒 Sur commande (7-10 j)</a>'
-    + '<a href="' + baseHref + '">♻️ Réinitialiser les filtres</a></div></div>';
+    + '<a href="' + qUrl({filtre:"promo"}) + '" style="' + (params.filtre === "promo" ? "color:var(--primary)" : "") + '"><i data-icon=flame></i> En promo</a>'
+    + '<a href="' + qUrl({filtre:"nouveau"}) + '" style="' + (params.filtre === "nouveau" ? "color:var(--primary)" : "") + '"><i data-icon=sparkles></i> Nouveautés</a>'
+    + '<a href="' + qUrl({filtre:"sur-commande"}) + '" style="' + (params.filtre === "sur-commande" ? "color:var(--primary)" : "") + '"><i data-icon=cart></i> Sur commande (7-10 j)</a>'
+    + '<a href="' + baseHref + '"><i data-icon=refresh></i> Réinitialiser les filtres</a></div></div>';
   side += "</aside>";
 
   /* affinez */
@@ -1300,9 +1438,9 @@ function gridEngine(params, title, crumbParts, baseHref){
 
   /* toolbar */
   const toolbar = '<div class="toolbar">'
-    + '<button class="view-ic ' + (view === "g4" ? "on" : "") + '" onclick="setView(\'g4\')" title="Grille 4 colonnes">▦</button>'
-    + '<button class="view-ic ' + (view === "g3" ? "on" : "") + '" onclick="setView(\'g3\')" title="Grille 3 colonnes">▤</button>'
-    + '<button class="view-ic ' + (view === "list" ? "on" : "") + '" onclick="setView(\'list\')" title="Liste">☰</button>'
+    + '<button class="view-ic ' + (view === "g4" ? "on" : "") + '" onclick="setView(\'g4\')" title="Grille 4 colonnes"><i data-icon=grid></i></button>'
+    + '<button class="view-ic ' + (view === "g3" ? "on" : "") + '" onclick="setView(\'g3\')" title="Grille 3 colonnes"><i data-icon=columns></i></button>'
+    + '<button class="view-ic ' + (view === "list" ? "on" : "") + '" onclick="setView(\'list\')" title="Liste"><i data-icon=list></i></button>'
     + '<select onchange="setParam(\'tri\', this.value)" aria-label="Trier par">'
     + [["defaut","Trier : plus récents d’abord"],["prix-croissant","Prix croissant"],["prix-decroissant","Prix décroissant"],["nom","Ordre alphabétique"],["promo","Meilleures remises"]].map(o => '<option value="' + o[0] + '"' + ((params.tri || "defaut") === o[0] ? " selected" : "") + ">" + o[1] + "</option>").join("")
     + "</select>"
@@ -1313,12 +1451,12 @@ function gridEngine(params, title, crumbParts, baseHref){
 
   const gridCls = view === "list" ? "" : view === "g3" ? " g3" : "";
   let grid = "";
-  if(!slice.length) grid = '<div class="empty-cart" style="grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic">🔍</div><h3>Aucun article ne correspond</h3><p class="muted">Essayez d’élargir vos filtres ou <a href="' + baseHref + '" style="color:var(--primary)">réinitialisez la recherche</a>.</p></div>';
+  if(!slice.length) grid = '<div class="empty-cart" style="grid-column:1/-1;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic"><i data-icon=search></i></div><h3>Aucun article ne correspond</h3><p class="muted">Essayez d’élargir vos filtres ou <a href="' + baseHref + '" style="color:var(--primary)">réinitialisez la recherche</a>.</p></div>';
   else grid = slice.map(p => productCard(p, view === "list")).join("");
 
   const pagTop = '<div class="pagetop"><span>Page ' + page + " sur " + pages + "</span>"
-    + '<span><a href="' + qUrl({page: Math.max(1, page - 1)}) + '" class="btn btn-sm btn-ghost" style="pointer-events:' + (page > 1 ? "auto" : "none") + ";opacity:" + (page > 1 ? 1 : .4) + '">← Précédent</a> '
-    + '<a href="' + qUrl({page: Math.min(pages, page + 1)}) + '" class="btn btn-sm btn-ghost" style="pointer-events:' + (page < pages ? "auto" : "none") + ";opacity:" + (page < pages ? 1 : .4) + '">Suivant →</a></span></div>';
+    + '<span><a href="' + qUrl({page: Math.max(1, page - 1)}) + '" class="btn btn-sm btn-ghost" style="pointer-events:' + (page > 1 ? "auto" : "none") + ";opacity:" + (page > 1 ? 1 : .4) + '"><i data-icon=arrowleft></i> Précédent</a> '
+    + '<a href="' + qUrl({page: Math.min(pages, page + 1)}) + '" class="btn btn-sm btn-ghost" style="pointer-events:' + (page < pages ? "auto" : "none") + ";opacity:" + (page < pages ? 1 : .4) + '">Suivant <i data-icon=arrowright></i></a></span></div>';
   let pagBottom = '<div class="pagination">';
   for(let i = 1; i <= pages; i++){
     if(pages > 9 && i > 3 && i < pages - 1 && Math.abs(i - page) > 1){ if(i === 4) pagBottom += "<span class='muted' style='align-self:center'>…</span>"; continue; }
@@ -1326,7 +1464,7 @@ function gridEngine(params, title, crumbParts, baseHref){
   }
   pagBottom += "</div>";
 
-  const promoCar = carousel("carCat", "EN PROMO ACTUELLEMENT", PRODUCTS.filter(p => p.old).slice(0, 8));
+  const promoCar = carousel("carCat", "En promo actuellement", PRODUCTS.filter(p => p.old).slice(0, 8));
   return '<div class="container">' + '<h1 class="section-title" style="margin-top:16px">' + title + "</h1>"
     + '<div class="shop-layout">' + side + "<div>" + affine + toolbar + pagTop
     + '<div class="grid-products' + gridCls + '">' + grid + "</div>" + pagBottom + "</div></div></div>"
@@ -1346,13 +1484,13 @@ function renderBoutique(q){
   const o = {q: p.get("q") || "", filtre: p.get("filtre") || "", tri: p.get("tri") || "", nb: p.get("nb") || "", page: p.get("page") || "", brand: p.get("brand") || "", cat: p.get("cat") || ""};
   let title = "Boutique — tous nos articles";
   if(o.q) title = "Résultats pour « " + o.q + " »";
-  if(o.filtre === "promo") title = "🔥 Articles en promo";
-  if(o.filtre === "sur-commande") title = "🛒 Articles disponibles sur commande";
-  if(o.filtre === "nouveau") title = "✨ Nouveautés";
+  if(o.filtre === "promo") title = "<i data-icon=flame></i> Articles en promo";
+  if(o.filtre === "sur-commande") title = "<i data-icon=cart></i> Articles disponibles sur commande";
+  if(o.filtre === "nouveau") title = "<i data-icon=sparkles></i> Nouveautés";
   const crumb = crumbHtml([{t:"Accueil", href:"#/"}, {t:"Boutique", href:"#/" === "#/boutique" ? "#/boutique" : "#/boutique"}, {t:o.q ? "Recherche : " + o.q : (o.filtre ? "Filtre : " + o.filtre : "Catalogue", "")}]);
   const landing = '<div class="container"><h1 class="section-title" style="margin-top:16px">Bienvenue à la Boutique SED ONG</h1>'
     + '<p class="muted" style="max-width:900px">Matériel informatique neuf et certifié, consommables, réseau, onduleurs et formations. Livraison à Parakou en 1-3 h, expédition vers Cotonou en 24-48 h, garantie gérée localement. Filtrez le catalogue complet ci-dessous ou passez par les catégories.</p>'
-    + '<div class="affine" style="margin-top:12px"><b>Accès directs :</b> <a href="#/boutique?filtre=promo">🔥 En promo</a><a href="#/boutique?filtre=nouveau">✨ Nouveautés</a><a href="#/boutique?filtre=sur-commande">🛒 Sur commande</a><a href="#/espace-pro">💼 Espace Pro / devis</a><a href="#/suivi">📦 Suivre une commande</a></div>'
+    + '<div class="affine" style="margin-top:12px"><b>Accès directs :</b> <a href="#/boutique?filtre=promo"><i data-icon=flame></i> En promo</a><a href="#/boutique?filtre=nouveau"><i data-icon=sparkles></i> Nouveautés</a><a href="#/boutique?filtre=sur-commande"><i data-icon=cart></i> Sur commande</a><a href="#/espace-pro"><i data-icon=briefcase></i> Espace Pro / devis</a><a href="#/suivi"><i data-icon=package></i> Suivre une commande</a></div>'
     + widgetsRow() + "</div>";
   document.getElementById("app").innerHTML = landing + gridEngine(o, title, crumb, "#/boutique");
 }
@@ -1381,28 +1519,28 @@ function renderProduit(ref){
   const grads = [gradOf(p.cat), "background:linear-gradient(135deg,#0f2a3f,#2a7a8c)", "background:linear-gradient(135deg,#33220a,#8a641c)", "background:linear-gradient(135deg,#2b1a4e,#5f43b8)"];
   const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id).slice(0, 8);
   const stockLine = p.stock === "in"
-    ? '<div class="stock-line in">✔ En stock en boutique — ' + esc(CONFIG.shipDelayNear) + ", " + esc(CONFIG.shipDelayFar) + "</div>"
-    : '<div class="stock-line cmd">⏳ Disponible sur commande — livré en 7 à 10 jours ouvrés</div>';
+    ? '<div class="stock-line in"><i data-icon=check></i> En stock en boutique — ' + esc(CONFIG.shipDelayNear) + ", " + esc(CONFIG.shipDelayFar) + "</div>"
+    : '<div class="stock-line cmd"><i data-icon=hourglass></i> Disponible sur commande — livré en 7 à 10 jours ouvrés</div>';
   let h = '<div class="container"><div class="crumb">' + crumbHtml([{t:"Accueil", href:"#/"}, {t:"Boutique", href:"#/boutique"}, {t:cat.name, href:"#/categorie/" + p.cat}].concat(sub ? [{t:sub, href:"#/categorie/" + p.cat + "?sous=" + p.sub}] : []).concat([{t:p.name.slice(0, 42) + "…", href:""}])) + "</div>"
-    + '<div class="prod-layout"><div><div class="side-banner"><b>🎁 Garantie locale</b><span>Réparation et suivi dans notre atelier de Parakou.</span></div>'
+    + '<div class="prod-layout"><div><div class="side-banner"><b><i data-icon=gift></i> Garantie locale</b><span>Réparation et suivi dans notre atelier de Parakou.</span></div>'
     + '<div class="side-box" style="margin-top:14px"><h4>Articles remisés</h4><div class="in">' + PRODUCTS.filter(x => x.old && x.id !== p.id).slice(0, 4).map(x => '<a href="#/produit/' + x.slug + '" style="display:flex;gap:9px;align-items:center">' + thumbMini(x, 40)
       + '<span style="flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name) + "</span><b style=\"color:var(--primary);font-size:12px\">" + fmt(x.price) + "</b></a>").join("") + "</div></div></div>"
     + '<div><div class="prod-main">'
-    + '<div class="gallery"><div class="gmain" id="gmain" style="' + grads[0] + ';color:#fff">' + ICONS[p.icon] + '<span class="zoom-hint">🔍 survolez pour zoomer</span></div>'
+    + '<div class="gallery"><div class="gmain" id="gmain" style="' + grads[0] + ';color:#fff">' + ICONS[p.icon] + '<span class="zoom-hint"><i data-icon=search></i> survolez pour zoomer</span></div>'
     + '<div class="gthumbs">' + grads.map((g, i) => '<button class="gt' + (i === 0 ? " on" : "") + '" style="' + g + ';color:#fff" onclick="gSelect(this)" aria-label="Vue ' + (i + 1) + '">' + ICONS[p.icon] + "</button>").join("") + "</div></div>"
     + '<div><div class="p-cats"><a href="#/categorie/' + p.cat + '">' + esc(cat.name) + "</a>" + (sub ? " › " + esc(sub) : "") + " · Marque : <a href=\"#/boutique?brand=" + encodeURIComponent(p.brand) + '">' + esc(p.brand) + "</a></div>"
     + '<h1 class="p-title">' + esc(p.name) + "</h1>"
-    + '<div class="infobox"><b style="color:#ffd76e">📦 État : équipement neuf, certifié 100 % original</b><ul style="margin-top:6px">'
-    + "<li>🚚 Livraison offerte à Parakou dès " + fmt(CONFIG.freeShipFrom) + " d’achat</li>"
-    + "<li>⏱️ Délai : " + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</li>"
-    + "<li>🛡️ " + esc(CONFIG.warranty) + " (atelier local)</li>"
+    + '<div class="infobox"><b style="color:#ffd76e"><i data-icon=package></i> État : équipement neuf, certifié 100 % original</b><ul style="margin-top:6px">'
+    + "<li><i data-icon=truck></i> Livraison offerte à Parakou dès " + fmt(CONFIG.freeShipFrom) + " d’achat</li>"
+    + "<li><i data-icon=timer></i> Délai : " + esc(CONFIG.shipDelayNear) + " · " + esc(CONFIG.shipDelayFar) + "</li>"
+    + "<li><i data-icon=shield></i> " + esc(CONFIG.warranty) + " (atelier local)</li>"
     + '<li class="pay"><b>Nos moyens de paiement :</b> <span class="pay-chip">MTN MoMo</span><span class="pay-chip">Moov Money</span><span class="pay-chip">Celtiis Cash</span><span class="pay-chip">VISA</span><span class="pay-chip">Mastercard</span><span class="pay-chip">À la livraison</span></li></ul></div>'
     + stockLine
     + '<div class="p-price">' + fmt(p.price) + (d ? '<span class="old-price" style="font-size:16px">' + fmt(p.old) + "</span><span class=\"badge disc\">-" + d + "%</span>" : "") + '<span class="pro-flag">Tarif pro — devis HT disponible</span></div>'
     + '<div class="buyrow"><span class="qty"><button onclick="qtyStep(-1)" aria-label="Diminuer">−</button><input id="qtyIn" value="1" inputmode="numeric" aria-label="Quantité"><button onclick="qtyStep(1)" aria-label="Augmenter">+</button></span>'
-    + '<button class="btn btn-primary btn-lg" onclick="addToCart(\'' + p.id + '\', +document.getElementById(\'qtyIn\').value || 1)">🛒 Ajouter au panier</button>'
-    + '<button class="btn btn-ghost btn-lg" onclick="toggleWish(\'' + p.id + '\')">' + (wl ? "❤️ Favori" : "🤍 Favoris") + "</button></div>"
-    + '<a class="btn btn-green btn-lg btn-block" href="https://wa.me/' + CONFIG.whatsapp + "?text=" + waTxt + '" target="_blank" rel="noopener">🟢 ACHETER CET ARTICLE VIA WHATSAPP</a>'
+    + '<button class="btn btn-primary btn-lg" onclick="addToCart(\'' + p.id + '\', +document.getElementById(\'qtyIn\').value || 1)"><i data-icon=cart></i> Ajouter au panier</button>'
+    + '<button class="btn btn-ghost btn-lg" onclick="toggleWish(\'' + p.id + '\')">' + (wl ? '<i data-icon=heart class=wlon></i> Favori' : '<i data-icon=heart></i> Favoris') + "</button></div>"
+    + '<a class="btn btn-green btn-lg btn-block" href="https://wa.me/' + CONFIG.whatsapp + "?text=" + waTxt + '" target="_blank" rel="noopener"><i data-icon=whatsapp></i> ACHETER CET ARTICLE VIA WHATSAPP</a>'
     + '<table class="spec-table">' + p.specs.map(s => "<tr><td>" + esc(s[0]) + "</td><td>" + esc(s[1]) + "</td></tr>").join("") + "</table>"
     + '<div class="small muted">Catégories : <a style="color:var(--blue)" href="#/categorie/' + p.cat + '">' + esc(cat.name) + (sub ? " › " + esc(sub) : "") + "</a> · Marque : " + esc(p.brand) + " · Réf. " + p.id.toUpperCase() + "</div>"
     + "</div></div>"
@@ -1412,7 +1550,7 @@ function renderProduit(ref){
     + '<p><b>Livraison :</b> ' + esc(CONFIG.shipDelayNear) + ", " + esc(CONFIG.shipDelayFar) + ". <b>Garantie :</b> " + esc(CONFIG.warranty) + ". <b>Paiement :</b> MTN MoMo, Moov Money, carte bancaire, virement ou à la livraison à Parakou.</p></div>"
     + '<div class="tab-body hide" id="t-avis">'
     + (rs.length ? rs.map(r => '<div class="review"><div class="stars">' + starsHtml(r.stars) + "</div><b>" + esc(r.user) + '</b> <span class="small muted">' + dateFr(r.date) + "</span><p class=\"small\" style=\"margin-top:4px\">" + esc(r.text) + "</p></div>").join("") : '<p class="muted">Aucun avis pour cet article. Soyez le premier à donner votre avis !</p>')
-    + (user ? '<h4 style="margin:16px 0 10px">Laisser un avis</h4><form id="revForm"><div class="frow"><div><label>Votre note</label><select id="revStars"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Très bien</option><option value="3">★★★ Correct</option><option value="2">★★ Passable</option><option value="1">★ Insuffisant</option></select></div>'
+    + (user ? '<h4 style="margin:16px 0 10px">Laisser un avis</h4><form id="revForm"><div class="frow"><div><label>Votre note</label><select id="revStars"><option value="5">Excellent</option><option value="4">Très bien</option><option value="3">Correct</option><option value="2">Passable</option><option value="1">Insuffisant</option></select></div>'
       + '<div style="align-self:end"><label>&nbsp;</label><button class="btn btn-primary">Publier mon avis</button></div></div>'
       + '<div class="frow one"><textarea id="revText" rows="3" required placeholder="Partagez votre expérience avec cet article..." aria-label="Votre avis"></textarea></div></form>'
       : '<div class="alert info" style="margin-top:14px"><a href="#/compte" style="color:inherit;font-weight:700">Connectez-vous à votre compte</a> pour publier un avis sur cet article.</div>')
@@ -1426,7 +1564,7 @@ function renderProduit(ref){
   if(rf) rf.addEventListener("submit", e => {
     e.preventDefault();
     reviews.push({prod: p.id, user: user.name, stars: +document.getElementById("revStars").value, date: new Date().toISOString(), text: document.getElementById("revText").value.trim()});
-    store.set("sed_reviews", reviews); toast("✅ Merci ! Votre avis est publié."); renderProduit(ref);
+    store.set("sed_reviews", reviews); toast("<i data-icon=checkcircle></i> Merci ! Votre avis est publié."); renderProduit(ref);
   });
 }
 function qtyStep(d){ const i = document.getElementById("qtyIn"); i.value = Math.max(1, Math.min(99, (+i.value || 1) + d)); }
@@ -1452,7 +1590,7 @@ function renderCart(){
   clearInterval(flashTimer); clearInterval(slideTimer);
   let h = pageband("Mon panier", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Panier", href:""}]));
   if(!cart.length){
-    h += '<div class="container"><div class="empty-cart" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic">🛒</div><h2>Votre panier est actuellement vide</h2><p class="muted" style="margin:8px 0 16px">Parcourez le catalogue et ajoutez vos articles, ou retrouvez vos favoris.</p>'
+    h += '<div class="container"><div class="empty-cart" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic"><i data-icon=cart></i></div><h2>Votre panier est actuellement vide</h2><p class="muted" style="margin:8px 0 16px">Parcourez le catalogue et ajoutez vos articles, ou retrouvez vos favoris.</p>'
       + '<a class="btn btn-primary" href="#/boutique">Retourner à la boutique</a> <a class="btn btn-ghost" href="#/favoris">Voir mes favoris</a></div></div>';
     document.getElementById("app").innerHTML = h; return;
   }
@@ -1467,22 +1605,22 @@ function renderCart(){
   h += '<div class="container">'
     + '<div class="table-wrap"><table class="cart-table"><thead><tr><th>Produit</th><th>Prix</th><th>Quantité</th><th>Sous-total</th><th></th></tr></thead><tbody>' + rows + "</tbody></table></div>"
     + '<div class="cart-coll"><div>'
-    + '<div class="alert info">🚚 Livraison offerte à Parakou dès ' + fmt(CONFIG.freeShipFrom) + " d’achat — sinon 2 000 CFA (Parakou), frais confirmés avant expédition pour les autres villes.</div>"
-    + '<a class="btn btn-ghost" href="#/boutique">← Continuer mes achats</a> <button class="btn btn-dark" onclick="route();toast(\'🔄 Panier mis à jour\')">Mettre à jour le panier</button></div>'
+    + '<div class="alert info"><i data-icon=truck></i> Livraison offerte à Parakou dès ' + fmt(CONFIG.freeShipFrom) + " d’achat — sinon 2 000 CFA (Parakou), frais confirmés avant expédition pour les autres villes.</div>"
+    + '<a class="btn btn-ghost" href="#/boutique"><i data-icon=arrowleft></i> Continuer mes achats</a> <button class="btn btn-dark" onclick="route();toast(\'<i data-icon=refresh></i> Panier mis à jour\')">Mettre à jour le panier</button></div>'
     + '<div class="totals"><h3 style="margin-bottom:10px">Totaux du panier</h3>'
     + '<div class="row"><span>Sous-total</span><b>' + fmt(sub) + "</b></div>"
     + (disc ? '<div class="row" style="color:var(--green)"><span>Coupon ' + coupon.code.toUpperCase() + " (-" + Math.round(coupon.rate * 100) + "%)</span><b>- " + fmt(disc) + "</b></div>" : "")
-    + '<div class="row"><span>Livraison</span><b>' + (ship ? fmt(ship) : "Offerte ✅") + "</b></div>"
+    + '<div class="row"><span>Livraison</span><b>' + (ship ? fmt(ship) : "Offerte") + "</b></div>"
     + '<div class="row total"><span>Total</span><span style="color:var(--primary)">' + fmt(sub - disc + ship) + "</span></div>"
     + '<div class="coupon-row"><input id="couponIn" placeholder="Code promo (ex : SED10)" aria-label="Code promo"><button class="btn btn-dark" onclick="applyCoupon()">Appliquer</button></div>'
-    + '<a class="btn btn-primary btn-block btn-lg" style="margin-top:14px" href="#/commande">Passer à la caisse →</a>'
+    + '<a class="btn btn-primary btn-block btn-lg" style="margin-top:14px" href="#/commande">Passer à la caisse <i data-icon=arrowright></i></a>'
     + '<p class="small muted" style="margin-top:10px">Paiement MTN MoMo, Moov Money, Celtiis Cash, carte, virement ou à la livraison à Parakou.</p></div></div></div>';
   document.getElementById("app").innerHTML = h;
 }
 function applyCoupon(){
   const v = (document.getElementById("couponIn").value || "").trim().toUpperCase();
   if(!v){ toast("Entrez un code promo.", true); return; }
-  if(v === CONFIG.coupon.code){ coupon = {code: v, rate: CONFIG.coupon.rate}; store.set("sed_coupon", coupon); toast("✅ Coupon appliqué : -10 % sur le sous-total"); }
+  if(v === CONFIG.coupon.code){ coupon = {code: v, rate: CONFIG.coupon.rate}; store.set("sed_coupon", coupon); toast("<i data-icon=checkcircle></i> Coupon appliqué : -10 % sur le sous-total"); }
   else { coupon = null; store.del("sed_coupon"); toast("Code promo invalide.", true); }
   route();
 }
@@ -1499,24 +1637,24 @@ function renderCheckout(){
     + '<div class="panel"><h3>1. Facturation & livraison</h3><form id="coForm">'
     + '<div class="frow"><div><label>Prénom *</label><input required value="' + esc(u.first || "") + '" id="coFirst"></div><div><label>Nom *</label><input required value="' + esc(u.last || "") + '" id="coLast"></div></div>'
     + '<div class="frow"><div><label>Téléphone * (ex : +229 ...)</label><input required id="coPhone" placeholder="+229 90 00 00 00"></div><div><label>Email *</label><input type="email" required value="' + esc(u.email || "") + '" id="coEmail"></div></div>'
-    + '<div class="frow"><div><label>Société / ONG (optionnel)</label><input id="coSoc"></div><div><label>Pays</label><select disabled><option>Bénin 🇧🇯</option></select></div></div>'
+    + '<div class="frow"><div><label>Société / ONG (optionnel)</label><input id="coSoc"></div><div><label>Pays</label><select disabled><option>Bénin</option></select></div></div>'
     + '<div class="frow"><div><label>Ville *</label><input required id="coCity" placeholder="Parakou, Cotonou..."></div><div><label>Quartier / adresse *</label><input required id="coAddr"></div></div>'
     + '<div class="frow one"><label>Notes de commande (optionnel)</label><textarea id="coNotes" rows="2" placeholder="Repère, horaire de livraison souhaité..."></textarea></div>'
     + (user ? "" : '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:4px"><input type="checkbox" id="coCreate" style="width:auto;margin-top:3px"> Créer un compte avec ces informations (recommandé pour le suivi)</label>')
     + "</form></div>"
     + '<div class="panel"><h3>2. Moyen de paiement</h3>'
-    + '<label class="pay-opt"><input type="radio" name="pay" value="Mobile Money (MTN MoMo / Moov Money / Celtiis Cash)" checked><span><b>📱 Mobile Money — MTN MoMo / Moov Money</b><span>Paiement sécurisé, numéro confirmé après la commande.</span></span></label>'
-    + '<label class="pay-opt"><input type="radio" name="pay" value="Paiement à la livraison"><span><b>💵 Paiement à la livraison</b><span>À Parakou uniquement, pour les commandes de moins de 500 000 CFA.</span></span></label>'
-    + '<label class="pay-opt"><input type="radio" name="pay" value="Virement bancaire"><span><b>🏦 Virement bancaire</b><span>RIB envoyé avec la confirmation de commande.</span></span></label>'
-    + '<label class="pay-opt"><input type="radio" name="pay" value="Carte bancaire au comptoir"><span><b>💳 Carte bancaire (TPE au comptoir)</b><span>À régler lors du retrait en boutique à Parakou.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Mobile Money (MTN MoMo / Moov Money / Celtiis Cash)" checked><span><b><i data-icon=smartphone></i> Mobile Money — MTN MoMo / Moov Money</b><span>Paiement sécurisé, numéro confirmé après la commande.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Paiement à la livraison"><span><b><i data-icon=banknote></i> Paiement à la livraison</b><span>À Parakou uniquement, pour les commandes de moins de 500 000 CFA.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Virement bancaire"><span><b><i data-icon=landmark></i> Virement bancaire</b><span>RIB envoyé avec la confirmation de commande.</span></span></label>'
+    + '<label class="pay-opt"><input type="radio" name="pay" value="Carte bancaire au comptoir"><span><b><i data-icon=card></i> Carte bancaire (TPE au comptoir)</b><span>À régler lors du retrait en boutique à Parakou.</span></span></label>'
     + '<label style="display:flex;gap:8px;align-items:flex-start;font-weight:500;margin-top:8px"><input type="checkbox" id="coCgv" required style="width:auto;margin-top:3px"> J’ai lu et j’accepte les <a href="#/page/cgv" style="color:var(--primary)">conditions générales de vente</a> *</label>'
     + '</div></div>'
     + '<div><div class="totals" style="position:sticky;top:130px"><h3>Votre commande</h3>' + lines
     + '<div class="row" style="margin-top:8px"><span>Sous-total</span><b>' + fmt(sub) + "</b></div>"
     + (disc ? '<div class="row" style="color:var(--green)"><span>Coupon ' + coupon.code + "</span><b>- " + fmt(disc) + "</b></div>" : "")
-    + '<div class="row"><span>Livraison</span><b>' + (ship ? fmt(ship) : "Offerte ✅") + "</b></div>"
+    + '<div class="row"><span>Livraison</span><b>' + (ship ? fmt(ship) : "Offerte") + "</b></div>"
     + '<div class="row total"><span>Total</span><span style="color:var(--primary)">' + fmt(sub - disc + ship) + "</span></div>"
-    + '<button class="btn btn-primary btn-block btn-lg" style="margin-top:14px" onclick="placeOrder()">✅ Valider la commande</button>'
+    + '<button class="btn btn-primary btn-block btn-lg" style="margin-top:14px" onclick="placeOrder()"><i data-icon=checkcircle></i> Valider la commande</button>'
     + '<p class="small muted" style="margin-top:10px">Un numéro de commande vous sera attribué (ex. SED-2026-0001) pour le suivi.</p></div></div></div></div>';
   document.getElementById("app").innerHTML = h;
 }
@@ -1542,7 +1680,7 @@ function renderOrderDone(num){
   const o = orders.find(x => x.num === num);
   if(!o){ location.hash = "#/"; return; }
   const h = '<div class="container" style="max-width:820px"><div class="panel" style="text-align:center;margin-top:26px">'
-    + '<div style="font-size:56px">✅</div><h2 style="margin:8px 0">Merci ! Votre commande est enregistrée</h2>'
+    + '<div style="font-size:56px"><i data-icon=checkcircle></i></div><h2 style="margin:8px 0">Merci ! Votre commande est enregistrée</h2>'
     + '<p class="muted">Conservez précieusement votre numéro de commande pour le suivi :</p>'
     + '<div class="b" style="font-size:26px;color:var(--primary);margin:10px 0">' + o.num + "</div>"
     + '<span class="status-chip st-en-attente">' + esc(o.status) + "</span>"
@@ -1553,14 +1691,14 @@ function renderOrderDone(num){
     + '<div class="orderline total"><span><b>Total</b></span><b style="color:var(--primary)">' + fmt(o.total) + "</b></div>"
     + '<p class="small muted" style="margin-top:10px">Paiement : ' + esc(o.payment) + " · Livraison : " + esc(o.client.city) + ", " + esc(o.client.addr) + "</p></div>"
     + '<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">'
-    + '<button class="btn btn-green" onclick="simulatePay(\'' + o.num + '\')">📱 Simuler le paiement Mobile Money</button>'
-    + '<a class="btn btn-dark" href="#/suivi?num=' + o.num + "&email=" + encodeURIComponent(o.client.email) + '">📦 Suivre ma commande</a>'
+    + '<button class="btn btn-green" onclick="simulatePay(\'' + o.num + '\')"><i data-icon=smartphone></i> Simuler le paiement Mobile Money</button>'
+    + '<a class="btn btn-dark" href="#/suivi?num=' + o.num + "&email=" + encodeURIComponent(o.client.email) + '"><i data-icon=package></i> Suivre ma commande</a>'
     + '<a class="btn btn-ghost" href="#/boutique">Continuer mes achats</a></div></div></div>';
   document.getElementById("app").innerHTML = h;
 }
 function simulatePay(num){
   const o = orders.find(x => x.num === num);
-  if(o){ o.status = "En traitement"; store.set("sed_orders", orders); toast("💳 Paiement confirmé (démo) : commande en traitement."); route(); }
+  if(o){ o.status = "En traitement"; store.set("sed_orders", orders); toast("<i data-icon=card></i> Paiement confirmé (démo) : commande en traitement."); route(); }
 }
 
 /* ---------- SUIVI ---------- */
@@ -1572,23 +1710,23 @@ function renderSuivi(qs){
   if(num && email){
     const o = orders.find(x => x.num.toLowerCase() === num.trim().toLowerCase() && x.client.email.toLowerCase() === email.trim().toLowerCase());
     if(o){
-      const steps = [["Commande reçue", dateFr(o.date)], ["Paiement confirmé", o.status !== "En attente de paiement" ? "Validé ✅" : "En attente"], ["Préparation & expédition", o.status === "Livrée" ? "Terminée" : (o.status === "En traitement" ? "En cours" : "À venir")], ["Livraison", o.status === "Livrée" ? "Livrée ✅" : (o.client.city.toLowerCase().includes("parakou") ? "1-3 h à Parakou" : "24-48 h vers " + o.client.city)]];
+      const steps = [["Commande reçue", dateFr(o.date)], ["Paiement confirmé", o.status !== "En attente de paiement" ? "Validé" : "En attente"], ["Préparation & expédition", o.status === "Livrée" ? "Terminée" : (o.status === "En traitement" ? "En cours" : "À venir")], ["Livraison", o.status === "Livrée" ? "Livrée" : (o.client.city.toLowerCase().includes("parakou") ? "1-3 h à Parakou" : "24-48 h vers " + o.client.city)]];
       const doneN = o.status === "Livrée" ? 4 : (o.status === "En traitement" ? 2 : 1);
       result = '<div class="panel"><h3>Commande ' + esc(o.num) + ' <span class="status-chip ' + (o.status === "En attente de paiement" ? "st-en-attente" : "st-traitement") + '" style="margin-left:8px">' + esc(o.status) + "</span></h3>"
         + o.items.map(i => '<div class="orderline"><span>' + esc(i.name) + " × " + i.qty + "</span><b>" + fmt(i.price * i.qty) + "</b></div>").join("")
         + '<div class="orderline"><span>Total</span><b style="color:var(--primary)">' + fmt(o.total) + "</b></div>"
         + '<div class="timeline">' + steps.map((s, i) => '<div class="tl-step ' + (i < doneN ? "done" : "") + '"><span class="dot"></span><b>' + s[0] + '</b><span>' + esc(s[1]) + "</span></div>").join("") + "</div>"
-        + (o.status === "En attente de paiement" ? '<button class="btn btn-green" onclick="simulatePay(\'' + o.num + '\')">📱 Confirmer le paiement (démo)</button>' : "");
+        + (o.status === "En attente de paiement" ? '<button class="btn btn-green" onclick="simulatePay(\'' + o.num + '\')"><i data-icon=smartphone></i> Confirmer le paiement (démo)</button>' : "");
       result += "</div>";
     } else {
-      result = '<div class="alert err">❌ Aucune commande trouvée avec ce numéro et cet email. Vérifiez la saisie, ou contactez-nous au ' + esc(CONFIG.phone) + ".</div>";
+      result = '<div class="alert err"><i data-icon=xcircle></i> Aucune commande trouvée avec ce numéro et cet email. Vérifiez la saisie, ou contactez-nous au ' + esc(CONFIG.phone) + ".</div>";
     }
   }
   const h = pageband("Suivre ma commande", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Suivi de commande", href:""}]))
     + '<div class="container" style="max-width:760px"><div class="panel"><h3>Statut de votre commande</h3>'
     + '<form id="trackForm"><div class="frow"><div><label>Numéro de commande *</label><input required id="tNum" placeholder="SED-2026-0001" value="' + esc(num) + '"></div>'
     + '<div><label>Email de facturation *</label><input type="email" required id="tEmail" placeholder="vous@exemple.com" value="' + esc(email) + '"></div></div>'
-    + '<button class="btn btn-primary">📦 Suivre ma commande</button></form></div>' + result + "</div>";
+    + '<button class="btn btn-primary"><i data-icon=package></i> Suivre ma commande</button></form></div>' + result + "</div>";
   document.getElementById("app").innerHTML = h;
   const f = document.getElementById("trackForm");
   if(f) f.addEventListener("submit", e => { e.preventDefault(); location.hash = "#/suivi?num=" + encodeURIComponent(document.getElementById("tNum").value) + "&email=" + encodeURIComponent(document.getElementById("tEmail").value); });
@@ -1601,13 +1739,13 @@ function renderAccount(qs){
   clearInterval(flashTimer); clearInterval(slideTimer);
   if(!user){
     const h = pageband("Mon compte", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Mon compte", href:""}]))
-      + '<div class="container"><div class="auth-grid"><div class="panel"><h3>🔐 Connexion</h3><form id="loginForm">'
+      + '<div class="container"><div class="auth-grid"><div class="panel"><h3><i data-icon=lock></i> Connexion</h3><form id="loginForm">'
       + '<div class="frow one"><label>Email ou identifiant *</label><input type="email" required id="liEmail" placeholder="vous@exemple.com"></div>'
       + '<div class="frow one"><label>Mot de passe *</label><input type="password" required id="liPass" minlength="4" placeholder="••••••"></div>'
       + '<label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" checked style="width:auto"> Se souvenir de moi</label>'
       + '<button class="btn btn-primary btn-block" style="margin-top:10px">Se connecter</button>'
       + '<p class="small muted" style="margin-top:8px">Compte de démonstration : n’importe quel email + mot de passe (4 caractères min.) fonctionne.</p></form></div>'
-      + '<div class="panel"><h3>🆕 Inscription</h3><form id="regForm">'
+      + '<div class="panel"><h3><i data-icon=userplus></i> Inscription</h3><form id="regForm">'
       + '<div class="frow"><div><label>Prénom *</label><input required id="rgFirst"></div><div><label>Nom *</label><input required id="rgLast"></div></div>'
       + '<div class="frow one"><label>Email *</label><input type="email" required id="rgEmail"></div>'
       + '<div class="frow one"><label>Mot de passe * (4 caractères min.)</label><input type="password" required minlength="4" id="rgPass"></div>'
@@ -1618,61 +1756,61 @@ function renderAccount(qs){
       e.preventDefault();
       const email = document.getElementById("liEmail").value.trim();
       user = {first: email.split("@")[0].replace(/\W/g, " ") || "Client", last: "", email}; store.set("sed_user", user);
-      toast("👋 Bienvenue ! Vous êtes connecté(e)."); route();
+      toast("<i data-icon=sparkles></i> Bienvenue ! Vous êtes connecté(e)."); route();
     });
     document.getElementById("regForm").addEventListener("submit", e => {
       e.preventDefault();
       user = {first: document.getElementById("rgFirst").value, last: document.getElementById("rgLast").value, email: document.getElementById("rgEmail").value};
-      store.set("sed_user", user); toast("✅ Compte créé ! Vous êtes connecté(e)."); route();
+      store.set("sed_user", user); toast("<i data-icon=checkcircle></i> Compte créé ! Vous êtes connecté(e)."); route();
     });
     return;
   }
   const p = new URLSearchParams(qs || "");
   const tab = p.get("tab") || "dashboard";
   const my = orders.filter(o => o.client.email.toLowerCase() === user.email.toLowerCase());
-  const menu = '<div class="acc-menu"><a href="#/compte" class="' + (tab === "dashboard" ? "on" : "") + '">📊 Tableau de bord</a>'
-    + '<a href="#/compte?tab=commandes" class="' + (tab === "commandes" ? "on" : "") + '">📦 Commandes (' + my.length + ")</a>"
-    + '<a href="#/compte?tab=adresses" class="' + (tab === "adresses" ? "on" : "") + '">🏠 Adresses</a>'
-    + '<a href="#/compte?tab=details" class="' + (tab === "details" ? "on" : "") + '">⚙️ Détails du compte</a>'
-    + '<a href="#" onclick="logout();return false" style="color:var(--primary)">🚪 Déconnexion</a></div>';
+  const menu = '<div class="acc-menu"><a href="#/compte" class="' + (tab === "dashboard" ? "on" : "") + '"><i data-icon=chart></i> Tableau de bord</a>'
+    + '<a href="#/compte?tab=commandes" class="' + (tab === "commandes" ? "on" : "") + '"><i data-icon=package></i> Commandes (' + my.length + ")</a>"
+    + '<a href="#/compte?tab=adresses" class="' + (tab === "adresses" ? "on" : "") + '"><i data-icon=home></i> Adresses</a>'
+    + '<a href="#/compte?tab=details" class="' + (tab === "details" ? "on" : "") + '"><i data-icon=gear></i> Détails du compte</a>'
+    + '<a href="#" onclick="logout();return false" style="color:var(--primary)"><i data-icon=logout></i> Déconnexion</a></div>';
   let body = "";
   if(tab === "commandes"){
     body = '<div class="panel"><h3>Mes commandes</h3>' + (my.length ? '<div class="table-wrap"><table class="cart-table"><thead><tr><th>N° commande</th><th>Date</th><th>Total</th><th>Statut</th><th></th></tr></thead><tbody>'
-      + my.map(o => "<tr><td class=\"b\">" + o.num + "</td><td>" + dateFr(o.date) + "</td><td>" + fmt(o.total) + '</td><td><span class="status-chip ' + (o.status === "En attente de paiement" ? "st-en-attente" : "st-traitement") + '">' + esc(o.status) + '</span></td><td><a class="btn btn-sm btn-ghost" href="#/suivi?num=' + o.num + "&email=" + encodeURIComponent(o.client.email) + '">Suivre →</a></td></tr>').join("") + "</tbody></table></div>"
-      : '<p class="muted">Aucune commande pour le moment. <a href="#/boutique" style="color:var(--primary)">Découvrir la boutique →</a></p>') + "</div>";
+      + my.map(o => "<tr><td class=\"b\">" + o.num + "</td><td>" + dateFr(o.date) + "</td><td>" + fmt(o.total) + '</td><td><span class="status-chip ' + (o.status === "En attente de paiement" ? "st-en-attente" : "st-traitement") + '">' + esc(o.status) + '</span></td><td><a class="btn btn-sm btn-ghost" href="#/suivi?num=' + o.num + "&email=" + encodeURIComponent(o.client.email) + '">Suivre <i data-icon=arrowright></i></a></td></tr>').join("") + "</tbody></table></div>"
+      : '<p class="muted">Aucune commande pour le moment. <a href="#/boutique" style="color:var(--primary)">Découvrir la boutique <i data-icon=arrowright></i></a></p>') + "</div>";
   } else if(tab === "adresses"){
     const ad = store.get("sed_addresses", {});
     body = '<div class="panel"><h3>Adresse de facturation & livraison</h3><form id="addrForm">'
       + '<div class="frow"><div><label>Prénom</label><input value="' + esc(ad.first || user.first || "") + '"></div><div><label>Nom</label><input value="' + esc(ad.last || user.last || "") + '"></div></div>'
       + '<div class="frow"><div><label>Ville</label><input id="adCity" value="' + esc(ad.city || "") + '" placeholder="Parakou"></div><div><label>Quartier / adresse</label><input id="adAddr" value="' + esc(ad.addr || "") + '"></div></div>'
       + '<div class="frow"><div><label>Téléphone</label><input id="adPhone" value="' + esc(ad.phone || "") + '"></div><div><label>Repère (optionnel)</label><input id="adNote" value="' + esc(ad.note || "") + '"></div></div>'
-      + '<button class="btn btn-primary">💾 Enregistrer l’adresse</button></form></div>';
+      + '<button class="btn btn-primary"><i data-icon=save></i> Enregistrer l’adresse</button></form></div>';
   } else if(tab === "details"){
     body = '<div class="panel"><h3>Détails du compte</h3><form id="detForm">'
       + '<div class="frow"><div><label>Prénom</label><input id="dtFirst" value="' + esc(user.first || "") + '"></div><div><label>Nom</label><input id="dtLast" value="' + esc(user.last || "") + '"></div></div>'
       + '<div class="frow one"><label>Email (identifiant)</label><input value="' + esc(user.email) + '" disabled></div>'
       + '<div class="frow"><div><label>Nouveau mot de passe</label><input type="password" id="dtPass" minlength="4" placeholder="••••••"></div><div><label>Confirmer</label><input type="password" id="dtPass2" placeholder="••••••"></div></div>'
-      + '<button class="btn btn-primary">💾 Enregistrer les modifications</button></form></div>';
+      + '<button class="btn btn-primary"><i data-icon=save></i> Enregistrer les modifications</button></form></div>';
   } else {
     const last = my[0];
-    body = '<div class="panel"><h3>📊 Bonjour ' + esc((user.first || "Client") + (user.last ? " " + user.last : "")) + " 👋</h3>"
+    body = '<div class="panel"><h3><i data-icon=chart></i> Bonjour ' + esc((user.first || "Client") + (user.last ? " " + user.last : "")) + " <i data-icon=sparkles></i></h3>"
       + '<div class="stat-grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><b>' + my.length + "</b><span>commandes passées</span></div>"
       + "<div class=\"stat\"><b>" + wishlist.length + "</b><span>articles en favoris</span></div>"
       + '<div class="stat"><b>' + fmt(my.reduce((a, o) => a + o.total, 0)) + "</b><span>total dépensé</span></div></div>"
-      + (last ? '<p>Dernière commande : <b>' + last.num + "</b> (" + dateFr(last.date) + ") — <a href=\"#/suivi?num=" + last.num + "&email=" + encodeURIComponent(last.client.email) + '" style="color:var(--primary)">suivre →</a></p>' : '<p class="muted">Vous n’avez pas encore commandé. <a href="#/boutique" style="color:var(--primary)">Parcourir le catalogue →</a></p>')
+      + (last ? '<p>Dernière commande : <b>' + last.num + "</b> (" + dateFr(last.date) + ") — <a href=\"#/suivi?num=" + last.num + "&email=" + encodeURIComponent(last.client.email) + '" style="color:var(--primary)">suivre <i data-icon=arrowright></i></a></p>' : '<p class="muted">Vous n’avez pas encore commandé. <a href="#/boutique" style="color:var(--primary)">Parcourir le catalogue <i data-icon=arrowright></i></a></p>')
       + "</div>";
   }
   const h = pageband("Mon compte", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Mon compte", href:""}]))
     + '<div class="container"><div class="acc-layout">' + menu + "<div>" + body + "</div></div></div>";
   document.getElementById("app").innerHTML = h;
   const af = document.getElementById("addrForm");
-  if(af) af.addEventListener("submit", e => { e.preventDefault(); store.set("sed_addresses", {first: user.first, last: user.last, city: document.getElementById("adCity").value, addr: document.getElementById("adAddr").value, phone: document.getElementById("adPhone").value, note: document.getElementById("adNote").value}); toast("✅ Adresse enregistrée."); });
+  if(af) af.addEventListener("submit", e => { e.preventDefault(); store.set("sed_addresses", {first: user.first, last: user.last, city: document.getElementById("adCity").value, addr: document.getElementById("adAddr").value, phone: document.getElementById("adPhone").value, note: document.getElementById("adNote").value}); toast("<i data-icon=checkcircle></i> Adresse enregistrée."); });
   const df = document.getElementById("detForm");
   if(df) df.addEventListener("submit", e => { e.preventDefault();
     const p1 = document.getElementById("dtPass").value, p2 = document.getElementById("dtPass2").value;
     if(p1 && p1 !== p2){ toast("Les mots de passe ne correspondent pas.", true); return; }
     user.first = document.getElementById("dtFirst").value; user.last = document.getElementById("dtLast").value; store.set("sed_user", user);
-    toast(p1 ? "✅ Profil et mot de passe mis à jour (démo)." : "✅ Profil mis à jour."); route();
+    toast(p1 ? "<i data-icon=checkcircle></i> Profil et mot de passe mis à jour (démo)." : "<i data-icon=checkcircle></i> Profil mis à jour."); route();
   });
 }
 function logout(){ user = null; store.del("sed_user"); toast("Vous êtes déconnecté(e)."); location.hash = "#/"; route(); }
@@ -1683,7 +1821,7 @@ function renderFavoris(){
   const list = wishlist.map(findProd).filter(Boolean);
   const h = pageband("Mes favoris", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Favoris", href:""}]))
     + '<div class="container">' + (list.length ? '<div class="grid-products">' + list.map(p => productCard(p)).join("") + "</div>"
-      : '<div class="empty-cart" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic">🤍</div><h2>Aucun favori pour l’instant</h2><p class="muted" style="margin:8px 0 16px">Cliquez sur le cœur d’un article pour le retrouver ici.</p><a class="btn btn-primary" href="#/boutique">Parcourir la boutique</a></div>') + "</div>";
+      : '<div class="empty-cart" style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius)"><div class="ic"><i data-icon=heart></i></div><h2>Aucun favori pour l’instant</h2><p class="muted" style="margin:8px 0 16px">Cliquez sur le cœur d’un article pour le retrouver ici.</p><a class="btn btn-primary" href="#/boutique">Parcourir la boutique</a></div>') + "</div>";
   document.getElementById("app").innerHTML = h;
 }
 
@@ -1693,11 +1831,11 @@ function renderPro(){
   const h = pageband("Espace Professionnel", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Espace Pro", href:""}]))
     + '<div class="container"><div class="pro-hero"><h1>Équipez vos écoles, ONG et entreprises avec SED</h1>'
     + "<p style=\"max-width:760px\">Achats groupés, prix dégressifs, devis officiel en 48 h, factures conformes pour vos bailleurs, livraison et installation sur site par nos techniciens. Basculez le site en <b>mode Professionnel</b> (barre rouge en haut) pour activer l’affichage pro partout.</p>"
-    + '<div style="margin-top:14px"><button class="btn" style="background:#fff;color:var(--green)" onclick="switchPro()">💼 Passer en mode Professionnel</button></div></div>'
+    + '<div style="margin-top:14px"><button class="btn" style="background:#fff;color:var(--green)" onclick="switchPro()"><i data-icon=briefcase></i> Passer en mode Professionnel</button></div></div>'
     + '<div class="pro-adv">'
-    + '<div class="panel"><div class="ic">📄</div><h3 style="margin:8px 0">Devis en 48 h</h3><p class="small muted">Documentation complète : description, quantités, prix unitaires, délais — prête pour vos dossiers de financement.</p></div>'
-    + '<div class="panel"><div class="ic">📉</div><h3 style="margin:8px 0">Prix dégressifs</h3><p class="small muted">À partir de 5 unités, les tarifs descendent. Pour les lots de 20+ postes, contactez-nous pour une offre dédiée.</p></div>'
-    + '<div class="panel"><div class="ic">🔧</div><h3 style="margin:8px 0">Suivi & maintenance</h3><p class="small muted">Contrats d’entretien annuels, garantie gérée localement, fourniture planifiée des consommables.</p></div></div>'
+    + '<div class="panel"><div class="ic"><i data-icon=file></i></div><h3 style="margin:8px 0">Devis en 48 h</h3><p class="small muted">Documentation complète : description, quantités, prix unitaires, délais — prête pour vos dossiers de financement.</p></div>'
+    + '<div class="panel"><div class="ic"><i data-icon=chartdown></i></div><h3 style="margin:8px 0">Prix dégressifs</h3><p class="small muted">À partir de 5 unités, les tarifs descendent. Pour les lots de 20+ postes, contactez-nous pour une offre dédiée.</p></div>'
+    + '<div class="panel"><div class="ic"><i data-icon=wrench></i></div><h3 style="margin:8px 0">Suivi & maintenance</h3><p class="small muted">Contrats d’entretien annuels, garantie gérée localement, fourniture planifiée des consommables.</p></div></div>'
     + '<div class="checkout-layout" style="grid-template-columns:minmax(0,1fr) 340px"><div class="panel"><h3>Demande de devis professionnel</h3><form id="proForm">'
     + '<div class="frow"><div><label>Société / ONG / Établissement *</label><input required id="prSoc"></div><div><label>NIF / ICE (optionnel)</label><input id="prNif"></div></div>'
     + '<div class="frow"><div><label>Personne de contact *</label><input required id="prName"></div><div><label>Téléphone *</label><input required id="prPhone"></div></div>'
@@ -1705,43 +1843,43 @@ function renderPro(){
     + '<div class="frow"><div><label>Besoin principal *</label><select id="prNeed" required><option>Ordinateurs portables</option><option>Ordinateurs de bureau</option><option>Imprimantes & consommables</option><option>Réseau & WiFi</option><option>Onduleurs / énergie</option><option>Vidéoprojecteurs</option><option>Formation professionnelle</option><option>Équipement complet (mixte)</option></select></div>'
     + '<div><label>Quantité estimée</label><input id="prQty" placeholder="ex : 20 postes"></div></div>'
     + '<div class="frow one"><label>Détails du projet *</label><textarea required id="prMsg" rows="4" placeholder="Décrivez votre besoin : usage, délais souhaités, budget indicatif..."></textarea></div>'
-    + '<button class="btn btn-green btn-lg">📨 Envoyer la demande de devis</button></form></div>'
+    + '<button class="btn btn-green btn-lg"><i data-icon=send></i> Envoyer la demande de devis</button></form></div>'
     + '<div><div class="side-box"><h4>Nos références</h4><div class="in">'
-    + "<p class=\"small\">🏫 Écoles et collèges : salles informatiques équipées et entretenues.</p><p class=\"small\">🏥 Centres de santé : postes de saisie et imprimantes de reçus.</p>"
-    + "<p class=\"small\">🌾 Projets agricoles : équipements de terrain et formation des agents.</p><p class=\"small\">🏪 PME et boutiques : caisses, WiFi, vidéosurveillance.</p>"
+    + "<p class=\"small\"><i data-icon=formation></i> Écoles et collèges : salles informatiques équipées et entretenues.</p><p class=\"small\"><i data-icon=pulse></i> Centres de santé : postes de saisie et imprimantes de reçus.</p>"
+    + "<p class=\"small\"><i data-icon=sprout></i> Projets agricoles : équipements de terrain et formation des agents.</p><p class=\"small\"><i data-icon=store></i> PME et boutiques : caisses, WiFi, vidéosurveillance.</p>"
     + '<p class="small muted" style="margin-top:8px">Réponse : 48 h ouvrées · ' + esc(CONFIG.email) + " · " + esc(CONFIG.phone) + "</p></div></div>"
-    + '<div class="side-banner" style="margin-top:14px"><b>📞 Parler à un chargé de compte</b><span>Directement par WhatsApp, du lundi au samedi.</span><a class="btn btn-sm btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">WhatsApp Pro</a></div></div></div></div>';
+    + '<div class="side-banner" style="margin-top:14px"><b><i data-icon=phone></i> Parler à un chargé de compte</b><span>Directement par WhatsApp, du lundi au samedi.</span><a class="btn btn-sm btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">WhatsApp Pro</a></div></div></div></div>';
   document.getElementById("app").innerHTML = h;
   document.getElementById("proForm").addEventListener("submit", e => {
     e.preventDefault();
     const reqs = store.get("sed_pro", []);
     reqs.push({date: new Date().toISOString(), soc: document.getElementById("prSoc").value, name: document.getElementById("prName").value, email: document.getElementById("prEmail").value, need: document.getElementById("prNeed").value});
     store.set("sed_pro", reqs);
-    openModal('<h3 style="margin-bottom:10px">📨 Demande envoyée !</h3><p>Merci <b>' + esc(document.getElementById("prSoc").value) + "</b>. Notre chargé de compte professionnel vous répond sous <b>48 heures ouvrées</b> avec un devis détaillé. Référence de votre demande : <b>DEV-2026-" + String(reqs.length).padStart(3, "0") + "</b>.</p><button class=\"btn btn-primary\" style=\"margin-top:14px\" onclick=\"closeModal()\">Fermer</button>");
+    openModal('<h3 style="margin-bottom:10px"><i data-icon=send></i> Demande envoyée !</h3><p>Merci <b>' + esc(document.getElementById("prSoc").value) + "</b>. Notre chargé de compte professionnel vous répond sous <b>48 heures ouvrées</b> avec un devis détaillé. Référence de votre demande : <b>DEV-2026-" + String(reqs.length).padStart(3, "0") + "</b>.</p><button class=\"btn btn-primary\" style=\"margin-top:14px\" onclick=\"closeModal()\">Fermer</button>");
     e.target.reset();
   });
 }
-function switchPro(){ profile = "pro"; store.set("sed_profile", profile); applyProfile(); toast("💼 Mode Professionnel activé sur tout le site."); route(); }
+function switchPro(){ profile = "pro"; store.set("sed_profile", profile); applyProfile(); toast("<i data-icon=briefcase></i> Mode Professionnel activé sur tout le site."); route(); }
 
 /* ---------- CONTACT ---------- */
 function renderContact(){
   clearInterval(flashTimer); clearInterval(slideTimer);
   const h = pageband("Contact & Boutique physique", crumbHtml([{t:"Accueil", href:"#/"}, {t:"Contact", href:""}]))
-    + '<div class="container"><div class="checkout-layout"><div class="panel"><h3>📩 Écrivez-nous</h3><form id="ctForm">'
+    + '<div class="container"><div class="checkout-layout"><div class="panel"><h3><i data-icon=send></i> Écrivez-nous</h3><form id="ctForm">'
     + '<div class="frow"><div><label>Nom complet *</label><input required id="ctName"></div><div><label>Téléphone</label><input id="ctPhone" placeholder="+229 ..."></div></div>'
     + '<div class="frow"><div><label>Email *</label><input type="email" required id="ctEmail"></div><div><label>Sujet *</label><select id="ctSubj"><option>Question sur un produit</option><option>Suivi de commande</option><option>Service après-vente / garantie</option><option>Demande de devis professionnel</option><option>Formation SED ONG</option><option>Autre</option></select></div></div>'
     + '<div class="frow one"><label>Message *</label><textarea required id="ctMsg" rows="5" placeholder="Votre message, avec le plus de détails possible..."></textarea></div>'
-    + '<button class="btn btn-primary btn-lg">📨 Envoyer le message</button></form></div>'
+    + '<button class="btn btn-primary btn-lg"><i data-icon=send></i> Envoyer le message</button></form></div>'
     + '<div><div class="side-box"><h4>Coordonnées</h4><div class="in"><ul class="f-contact">'
-    + '<li><span class="ic">📍</span><span>' + esc(CONFIG.address) + "</span></li>"
-    + '<li><span class="ic">📞</span><span>' + esc(CONFIG.phone) + " / " + esc(CONFIG.phone2) + " (WhatsApp)</span></li>"
-    + '<li><span class="ic">✉️</span><span>' + esc(CONFIG.email) + "</span></li>"
-    + '<li><span class="ic">🕗</span><span>' + esc(CONFIG.hours) + "</span></li>"
-    + '<li><span class="ic">🚚</span><span>Livraison Parakou 1-3 h · Cotonou 24-48 h</span></li></ul></div></div>'
-    + '<div class="map-ph" style="margin-top:14px">🗺️<br><b>Boutique SED ONG — Parakou</b><br><span class="small">Quartier Albarika, département du Borgou, Bénin<br>(carte interactive à intégrer à la mise en ligne)</span></div>'
-    + '<div class="side-banner b2" style="margin-top:14px"><b>🟢 Réponse WhatsApp</b><span>Le canal le plus rapide : nous répondons en journée sous quelques minutes.</span><a class="btn btn-sm btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div></div></div></div>';
+    + '<li><span class="ic"><i data-icon=pin></i></span><span>' + esc(CONFIG.address) + "</span></li>"
+    + '<li><span class="ic"><i data-icon=phone></i></span><span>' + esc(CONFIG.phone) + " / " + esc(CONFIG.phone2) + " (WhatsApp)</span></li>"
+    + '<li><span class="ic"><i data-icon=mail></i></span><span>' + esc(CONFIG.email) + "</span></li>"
+    + '<li><span class="ic"><i data-icon=clock></i></span><span>' + esc(CONFIG.hours) + "</span></li>"
+    + '<li><span class="ic"><i data-icon=truck></i></span><span>Livraison Parakou 1-3 h · Cotonou 24-48 h</span></li></ul></div></div>'
+    + '<div class="map-ph" style="margin-top:14px"><i data-icon=map></i><br><b>Boutique SED ONG — Parakou</b><br><span class="small">Quartier Albarika, département du Borgou, Bénin<br>(carte interactive à intégrer à la mise en ligne)</span></div>'
+    + '<div class="side-banner b2" style="margin-top:14px"><b><i data-icon=whatsapp></i> Réponse WhatsApp</b><span>Le canal le plus rapide : nous répondons en journée sous quelques minutes.</span><a class="btn btn-sm btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">Ouvrir WhatsApp</a></div></div></div></div>';
   document.getElementById("app").innerHTML = h;
-  document.getElementById("ctForm").addEventListener("submit", e => { e.preventDefault(); toast("📨 Message envoyé ! Nous répondons sous 24 h ouvrées."); e.target.reset(); });
+  document.getElementById("ctForm").addEventListener("submit", e => { e.preventDefault(); toast("<i data-icon=send></i> Message envoyé ! Nous répondons sous 24 h ouvrées."); e.target.reset(); });
 }
 
 /* ---------- À PROPOS ---------- */
@@ -1754,9 +1892,9 @@ function renderAbout(){
     + "<p>Chaque achat soutient donc directement notre mission : les revenus de la boutique alimentent le centre de formation, l’accompagnement des groupes vulnérables et les projets communautaires. Acheter ici, c’est faire travailler une équipe locale et donner du sens à votre équipement.</p></div>"
     + '<div class="stat-grid"><div class="stat"><b>6+</b><span>années au service du développement</span></div><div class="stat"><b>75+</b><span>références en catalogue</span></div><div class="stat"><b>48 h</b><span>pour un devis professionnel</span></div><div class="stat"><b>100 %</b><span>garanties gérées localement</span></div></div>'
     + '<div class="val-grid">'
-    + '<div class="panel"><h3 style="margin-bottom:6px">🤝 Solidarité</h3><p class="small muted">Des prix honnêtes, des facilités pour les écoles et ONG partenaires, et un accompagnement gratuit après l’achat.</p></div>'
-    + '<div class="panel"><h3 style="margin-bottom:6px">🛡️ Confiance</h3><p class="small muted">Matériel neuf certifié original, garanties réellement honorées par notre atelier de Parakou, conseils sans survente.</p></div>'
-    + '<div class="panel"><h3 style="margin-bottom:6px">🎓 Transmission</h3><p class="small muted">Formations bureautique et maintenance, sensibilisation des clients à l’entretien et à la sécurité numérique.</p></div></div>'
+    + '<div class="panel"><h3 style="margin-bottom:6px"><i data-icon=users></i> Solidarité</h3><p class="small muted">Des prix honnêtes, des facilités pour les écoles et ONG partenaires, et un accompagnement gratuit après l’achat.</p></div>'
+    + '<div class="panel"><h3 style="margin-bottom:6px"><i data-icon=shield></i> Confiance</h3><p class="small muted">Matériel neuf certifié original, garanties réellement honorées par notre atelier de Parakou, conseils sans survente.</p></div>'
+    + '<div class="panel"><h3 style="margin-bottom:6px"><i data-icon=formation></i> Transmission</h3><p class="small muted">Formations bureautique et maintenance, sensibilisation des clients à l’entretien et à la sécurité numérique.</p></div></div>'
     + '<div class="panel"><h2 style="margin-bottom:14px">Notre équipe</h2><div class="grid-products g3">'
     + team.map(t => '<div style="text-align:center;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px"><div style="width:64px;height:64px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;margin:0 auto 10px">' + t[0] + "</div><b>" + esc(t[1]) + "</b><div class=\"small muted\">Équipe SED ONG</div></div>").join("")
     + "</div><p class=\"small muted\" style=\"margin-top:10px\">(Présentation d’équipe : remplaçez ces cartes par les noms et photos réels de vos collaborateurs.)</p></div>"
@@ -1779,11 +1917,11 @@ function renderArticle(id){
   if(!b){ render404(); return; }
   const others = BLOG.filter(x => x.id !== id).slice(0, 3);
   const h = '<div class="container" style="max-width:860px;margin-top:20px"><div class="crumb">' + crumbHtml([{t:"Accueil", href:"#/"}, {t:"Blog", href:"#/blog"}, {t:b.title.slice(0, 40) + "…", href:""}]) + "</div>"
-    + '<article class="panel"><div class="bimg" style="' + gradOf("logiciels-accessoires") + ';height:170px;border-radius:var(--radius-sm);font-size:64px">' + b.emoji + "</div>"
+    + '<article class="panel"><div class="bimg" style="' + gradOf("logiciels-accessoires") + ';height:170px;border-radius:var(--radius-sm);font-size:64px">' + ICONS[b.icon] + "</div>"
     + '<div class="bmeta" style="margin:14px 0 6px"><span class="badge new">' + esc(b.cat) + '</span><span class="muted">' + dateFr(b.date) + "</span></div>"
     + '<h1 style="font-size:clamp(20px,3vw,30px);margin-bottom:14px">' + esc(b.title) + "</h1>"
     + b.body.map(p => '<p style="margin-bottom:12px">' + esc(p) + "</p>").join("")
-    + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/blog">← Tous les articles</a></div></article>'
+    + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/blog"><i data-icon=arrowleft></i> Tous les articles</a></div></article>'
     + '<h2 class="section-title" style="margin-top:28px">À lire aussi</h2><div class="blog-grid">' + others.map(x => blogCard(x)).join("") + "</div></div>";
   document.getElementById("app").innerHTML = h;
 }
@@ -1800,7 +1938,7 @@ function renderPage(slug){
     body = pg.html.map((par, i) => "<p style=\"margin-bottom:12px\">" + (i === 0 ? "<b>" + esc(par) + "</b>" : esc(par)) + "</p>").join("");
   }
   const h = pageband(pg.title, crumbHtml([{t:"Accueil", href:"#/"}, {t:pg.title, href:""}]))
-    + '<div class="container" style="max-width:860px"><div class="panel"><h2 style="margin-bottom:14px">' + pg.emoji + " " + esc(pg.title) + "</h2>" + body + "</div></div>";
+    + '<div class="container" style="max-width:860px"><div class="panel"><h2 style="margin-bottom:14px">' + ICONS[pg.icon] + " " + esc(pg.title) + "</h2>" + body + "</div></div>";
   document.getElementById("app").innerHTML = h;
 }
 
@@ -1809,7 +1947,7 @@ function render404(){
   clearInterval(flashTimer); clearInterval(slideTimer);
   const stock = PRODUCTS.filter(p => p.stock === "in").slice(0, 6);
   const h = '<div class="notfound"><div class="code">404</div><h2>Page non disponible</h2><p class="muted" style="margin:8px 0 18px">La page demandée n’existe pas ou a été déplacée. Retournez à l’accueil ou parcourez nos derniers articles en stock.</p>'
-    + '<a class="btn btn-primary" href="#/">🏠 Retour à l’accueil</a> <a class="btn btn-ghost" href="#/boutique">Voir la boutique</a></div>'
+    + '<a class="btn btn-primary" href="#/"><i data-icon=home></i> Retour à l’accueil</a> <a class="btn btn-ghost" href="#/boutique">Voir la boutique</a></div>'
     + carousel("car404", "NOS DERNIERS ARTICLES EN STOCK", stock) + newsletterBand();
   document.getElementById("app").innerHTML = h;
   bindNews2();
@@ -1847,6 +1985,8 @@ function route(){
   else if(parts[0] === "blog"){ renderBlog(); }
   else if(parts[0] === "page" && parts[1]){ renderPage(parts[1]); }
   else { render404(); }
+  hydrateIcons(document.getElementById("app"));
+  initReveal();
   updateCartUI();
 }
 
@@ -1860,6 +2000,7 @@ applyTheme();
 applyProfile();
 updateCartUI();
 route();
+hydrateIcons(document);
 window.addEventListener("hashchange", route);
 </script>
 </body>
