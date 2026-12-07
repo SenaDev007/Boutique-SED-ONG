@@ -38,8 +38,9 @@ const GRAD = {
   "logiciels-accessoires":["#0f2a3f","#2a7a8c"]
 };
 const gradOf = slug => { const g = GRAD[slug] || ["#1e4d86","#2f79c4"]; return "background:linear-gradient(135deg," + g[0] + "," + g[1] + ")"; };
-const thumbHtml = (p, cls) => '<div class="' + (cls || "thumb") + '" style="' + gradOf(p.cat) + ';color:#fff">' + (ICONS[p.icon] || ICONS.accessory) + "</div>";
-const thumbMini = (p, size) => '<span class="thumb-mini" style="' + gradOf(p.cat) + ';color:#fff;width:' + (size||52) + 'px;height:' + (size||52) + 'px;display:inline-grid;place-items:center">' + (ICONS[p.icon] || ICONS.accessory) + "</span>";
+const imgFor = p => { const pool = (IMG.cat && IMG.cat[p.cat]) || []; return pool.length ? pool[(p.id.charCodeAt(p.id.length - 1) + p.id.length * 7) % pool.length] : ""; };
+const thumbHtml = (p, cls) => '<div class="' + (cls || "thumb") + '" style="' + gradOf(p.cat) + ';color:#fff">' + (imgFor(p) ? '<img class="timg" src="' + imgFor(p) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">' : "") + (ICONS[p.icon] || ICONS.accessory) + "</div>";
+const thumbMini = (p, size) => '<span class="thumb-mini" style="position:relative;overflow:hidden;' + gradOf(p.cat) + ';color:#fff;width:' + (size||52) + 'px;height:' + (size||52) + 'px;display:inline-grid;place-items:center">' + (imgFor(p) ? '<img class="timg" src="' + imgFor(p) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + (ICONS[p.icon] || ICONS.accessory) + "</span>";
 
 /* ---------- état panier / favoris ---------- */
 const cartCount = () => cart.reduce((a, l) => a + l.qty, 0);
@@ -132,6 +133,13 @@ function renderNav(){
   h += '<div class="nav-item"><a class="nav-link" href="#/boutique?filtre=promo" style="color:#ffb3ad">' + ICONS.flame + " En promo</a></div>";
   h += '<div class="nav-item"><a class="nav-link" href="#/espace-pro">' + ICONS.briefcase + " Espace Pro</a></div>";
   h += '<div class="nav-item"><a class="nav-link" href="#/blog">' + ICONS.news + " Blog</a></div>";
+  h += '<div class="nav-item"><a class="nav-link" href="#/services">' + ICONS.wrench + " Services" + ICONS.chevdown + '</a>';
+  h += '<div class="mega"><div class="mhead">Services & accompagnement</div>';
+  h += '<a href="#/services">Atelier & services</a><a href="#/formations">Formations</a><a href="#/espace-pro">Devis entreprise</a><a href="#/suivi">Suivi de commande</a>';
+  h += '<div class="mega-promo">' + ICONS.bulb + " <b>Intervention à Parakou</b> Devis gratuit au " + esc(CONFIG.phone) + ".</div></div></div>";
+  h += '<div class="nav-item"><a class="nav-link" href="#/page/faq">' + ICONS.info + " Informations" + ICONS.chevdown + '</a>';
+  h += '<div class="mega"><div class="mhead">Aide & informations</div>';
+  h += '<a href="#/page/faq">FAQ</a><a href="#/page/livraison">Livraison & retours</a><a href="#/page/cgv">CGV</a><a href="#/page/confidentialite">Confidentialité</a><a href="#/contact">Contact & localisation</a></div></div>';
   h += "</div>";
   document.getElementById("mainNav").innerHTML = h;
 }
@@ -146,6 +154,8 @@ function renderDrawer(){
   });
   h += '<a class="dlink" href="#/boutique?filtre=promo">' + ICONS.flame + " En promo</a>";
   h += '<a class="dlink" href="#/espace-pro">' + ICONS.briefcase + " Espace Pro</a>";
+  h += '<a class="dlink" href="#/services">' + ICONS.wrench + " Services & Atelier</a>";
+  h += '<a class="dlink" href="#/formations">' + ICONS.formation + " Formations</a>";
   h += '<a class="dlink" href="#/suivi">' + ICONS.package + " Suivre ma commande</a>";
   h += '<a class="dlink" href="#/compte">' + ICONS.user + " Mon compte</a>";
   h += '<a class="dlink" href="#/a-propos">' + ICONS.info + " À propos de SED ONG</a>";
@@ -164,7 +174,7 @@ function renderFooter(){
     + '<div><h4>Accès rapide</h4><ul>' + catsCol + "</ul></div>"
     + '<div><h4>Plus d’accès</h4><ul>'
     + '<li><a href="#/compte">Mon Compte</a></li><li><a href="#/suivi">Suivre ma Commande</a></li>'
-    + '<li><a href="#/espace-pro">Espace Professionnel</a></li><li><a href="#/blog">Blog / Actualités</a></li>'
+    + '<li><a href="#/espace-pro">Espace Professionnel</a></li><li><a href="#/services">Services & Atelier</a></li><li><a href="#/formations">Formations</a></li><li><a href="#/blog">Blog / Actualités</a></li><li><a href="#/a-propos">À propos de SED ONG</a></li>'
     + '<li><a href="#/favoris">Mes favoris</a></li><li><a href="#/page/faq">FAQ</a></li></ul></div>'
     + '<div><h4>Service client</h4><ul class="f-contact">'
     + '<li><span class="ic">' + ICONS.phone + '</span><span>24/7 — ' + esc(CONFIG.phone) + "<br>" + esc(CONFIG.phone2) + "</span></li>"
@@ -252,6 +262,87 @@ function productCard(p, list){
     + '<button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">' + ICONS.cart + "</button></div></div>";
 }
 const linkProd = p => '<a href="#/produit/' + p.slug + '">' + esc(p.name) + "</a>";
+/* ================= SERVICES & INGÉNIERIES ================= */
+function bookingModal(kind, titre, extra){
+  openModal('<h3 style="margin:0 0 4px;font-size:18px">' + esc(titre) + '</h3><p class="small muted">Réponse garantie sous 24 h ouvrées — Parakou et Borgou.</p>'
+    + '<form id="bkForm" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">'
+    + '<label class="small"><b>Nom complet</b><input id="bkNom" required style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)"></label>'
+    + '<label class="small"><b>Téléphone / WhatsApp</b><input id="bkTel" type="tel" required placeholder="+229 01 ..." style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)"></label>'
+    + (extra || "")
+    + '<label class="small"><b>Décrire le besoin</b><textarea id="bkTxt" rows="3" required style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg);resize:vertical"></textarea></label>'
+    + '<button class="btn btn-primary" type="submit">Envoyer la demande</button></form>');
+  document.getElementById("bkForm").addEventListener("submit", e => {
+    e.preventDefault(); closeModal();
+    toast('<i data-icon=checkcircle></i> Demande enregistrée ! ' + (kind === "svc" ? "Un technicien" : "L'équipe formations") + ' SED vous rappelle sous 24 h.');
+  });
+}
+function svcBook(id){
+  const s = SERVICES.find(x => x.id === id); if(!s) return;
+  bookingModal("svc", s.titre, '<label class="small"><b>Quartier / localisation</b><input id="bkLieu" required placeholder="Ex : Banikanni, derrière le marché" style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)"></label>');
+}
+function fmBook(id){
+  const f = FORMATIONS.find(x => x.id === id); if(!f) return;
+  const ses = FORMATIONS.map(x => '<option value="' + x.id + '"' + (x.id === id ? " selected" : "") + ">" + esc(x.titre) + " — " + esc(x.next) + "</option>").join("");
+  bookingModal("fm", "Inscription : " + f.titre, '<label class="small"><b>Session souhaitée</b><select id="bkSes" style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)">' + ses + "</select></label>");
+}
+function renderServices(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const band = '<div class="imgband" style="background-image:linear-gradient(100deg,rgba(10,22,44,.88) 30%,rgba(10,22,44,.5)),url(' + IMG.svc[2] + ')">'
+    + '<span class="chip g">Techniciens certifiés — Parakou</span><h2>Vos équipements installés, maintenus et sécurisés</h2>'
+    + '<p style="max-width:560px;opacity:.92">De la prise en main à l\'infrastructure complète : nos équipes interviennent sur site pour les écoles, ONG, PME et administrations du Borgou.</p>'
+    + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-primary" href="#/espace-pro">Demander un devis ' + ICONS.arrowright + '</a>'
+    + '<a class="btn btn-ghost" href="tel:' + CONFIG.phone.replace(/\s/g, "") + '">' + ICONS.phone + " " + esc(CONFIG.phone) + '</a></div></div>';
+  const cards = SERVICES.map((s, i) => '<div class="svcard"><div class="svimg" style="background-image:url(' + IMG.svc[i % IMG.svc.length] + ')"></div>'
+    + '<div class="svb"><div class="svtitle">' + ICONS[s.ic] + "<b>" + esc(s.titre) + "</b></div>"
+    + '<p class="small muted">' + esc(s.d) + "</p>"
+    + '<div class="svpts">' + s.pts.map(pt => ICONS.check + "<span>" + esc(pt) + "</span>").join("") + "</div>"
+    + '<div class="svchips"><span class="chip">' + esc(s.prix) + '</span><span class="chip g">' + esc(s.delai) + "</span></div>"
+    + '<div class="svbtns"><button class="btn btn-sm btn-primary" onclick="svcBook(\'' + s.id + '\')">Réserver</button>'
+    + '<a class="btn btn-sm btn-ghost" href="#/espace-pro">Devis</a></div></div></div>').join("");
+  const steps = [["phone", "Vous appelez ou écrivez", "Diagnostic initial sans frais"], ["file", "Devis clair et fixe", "Vous validez avant toute intervention"], ["wrench", "Intervention sur site", "Nos techniciens viennent avec le matériel requis"], ["checkcircle", "Garantie & suivi", "Chaque intervention est garantie et documentée"]]
+    .map((st, i) => '<div class="step"><span class="n">' + (i + 1) + "</span>" + ICONS[st[0]] + "<b>" + st[1] + '</b><span class="small muted">' + st[2] + "</span></div>").join("");
+  const h = pageband("Services & Ingénieries", crumbHtml([{t: "Accueil", href: "#/"}, {t: "Services", href: ""}]))
+    + '<div class="container">' + band
+    + '<h2 class="section-title">Nos interventions</h2><div class="svc-grid">' + cards + "</div>"
+    + '<h2 class="section-title" style="margin-top:34px">Comment ça se passe</h2><div class="steps">' + steps + "</div>"
+    + '<div class="panel" style="margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 6px">Un besoin spécifique ? Parlons-en.</h3><p class="small muted">Audit gratuit pour les écoles, ONG et PME du Borgou — engagement sans surprise, paiement après service.</p></div>'
+    + '<a class="btn btn-primary" href="#/contact">Nous contacter</a><a class="btn btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">' + ICONS.whatsapp + " WhatsApp</a></div></div>";
+  document.getElementById("app").innerHTML = h;
+}
+function renderFormations(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const band = '<div class="imgband" style="background-image:linear-gradient(100deg,rgba(8,24,20,.9) 30%,rgba(8,24,20,.5)),url(' + IMG.formations[0] + ')">'
+    + '<span class="chip g">Effectifs réduits — attestation délivrée</span><h2>Formez-vous avec les techniciens SED</h2>'
+    + '<p style="max-width:560px;opacity:.92">Bureautique, gestion, maintenance, réseaux ou infographie : des parcours courts et pratiques, pensés pour les étudiants, professionnels et jeunes du Borgou.</p>'
+    + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-primary" onclick="document.getElementById(\'fm-planning\').scrollIntoView({behavior:\'smooth\'})">Voir le planning</button>'
+    + '<a class="btn btn-ghost" href="#/contact">Nous écrire</a></div></div>';
+  const cards = FORMATIONS.map((f, i) => '<div class="fmcard"><div class="fmimg" style="background-image:url(' + IMG.formations[i % IMG.formations.length] + ')"></div>'
+    + '<div class="svb"><div class="svtitle">' + ICONS.formation + "<b>" + esc(f.titre) + "</b></div>"
+    + '<div class="svchips"><span class="chip">' + esc(f.niveau) + '</span><span class="chip">' + esc(f.duree) + '</span><span class="chip g">' + esc(f.tarif) + "</span></div>"
+    + '<p class="small muted">' + esc(f.d) + "</p>"
+    + '<div class="svpts">' + f.prog.map(pt => ICONS.check + "<span>" + esc(pt) + "</span>").join("") + "</div>"
+    + '<div class="svbtns"><button class="btn btn-sm btn-primary" onclick="fmBook(\'' + f.id + '\')">S\'inscrire</button><span class="small muted" style="align-self:center">Session : ' + esc(f.next) + "</span></div></div></div>").join("");
+  const rows = FORMATIONS.map(f => "<tr><td><b>" + esc(f.titre) + "</b><br><span class='small muted'>" + esc(f.niveau) + "</span></td><td>" + esc(f.next) + "</td><td>Centre SED ONG, Parakou</td><td><span class='chip g'>12 places</span></td></tr>").join("");
+  const h = pageband("Formations SED ONG", crumbHtml([{t: "Accueil", href: "#/"}, {t: "Formations", href: ""}]))
+    + '<div class="container">' + band
+    + '<h2 class="section-title">Nos parcours de formation</h2><div class="fm-grid">' + cards + "</div>"
+    + '<h2 class="section-title" id="fm-planning" style="margin-top:34px">Prochaines sessions</h2><div class="table-wrap"><table class="cart-table"><thead><tr><th>Formation</th><th>Début</th><th>Lieu</th><th>Places</th></tr></thead><tbody>' + rows + "</tbody></table></div>"
+    + '<div class="panel" style="margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 6px">Formations pour écoles, ONG et entreprises</h3><p class="small muted">Sessions dédiées sur mesure, sur votre site ou dans notre centre de Parakou : programme, effectif et horaires adaptés à votre équipe.</p></div>'
+    + '<a class="btn btn-primary" href="#/espace-pro">Demander une session dédiée</a></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+function homeServicesBand(){
+  const pick = [SERVICES[0], SERVICES[2], SERVICES[3]];
+  return '<div class="container" style="margin-top:36px"><div class="home-svc">'
+    + '<div><h2 class="section-title">Services & ingénieries</h2>'
+    + '<p class="muted" style="max-width:520px">Installation, maintenance, réseaux et sécurité : nos techniciens interviennent à Parakou et dans tout le Borgou, avec devis clair et garantie.</p>'
+    + pick.map(s => '<a class="hsvc" href="#/services"><span class="hsvc-ic">' + ICONS[s.ic] + '</span><span style="flex:1;min-width:0"><b>' + esc(s.titre) + '</b><br><span class="small muted">' + esc(s.prix) + '</span></span>' + ICONS.arrowright + '</a>').join("")
+    + '<a class="btn btn-ghost" style="margin-top:14px" href="#/services">Tous les services ' + ICONS.arrowright + '</a></div>'
+    + '<a class="fm-teaser" href="#/formations" style="background-image:linear-gradient(160deg,rgba(8,20,38,.82),rgba(8,20,38,.38)),url(' + IMG.formations[0] + ')">'
+    + '<span class="fchip">Prochaine session : ' + esc(FORMATIONS[0].next) + '</span>'
+    + '<h3>Formations SED ONG</h3><p>Bureautique, Excel, maintenance, réseaux, infographie — effectifs réduits, attestation délivrée.</p>'
+    + '<span class="btn btn-primary">Voir le programme ' + ICONS.arrowright + '</span></a></div></div>';
+}
 
 function sortProducts(arr, tri){
   const a = arr.slice();

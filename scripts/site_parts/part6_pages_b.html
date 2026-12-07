@@ -335,7 +335,7 @@ function renderArticle(id){
   if(!b){ render404(); return; }
   const others = BLOG.filter(x => x.id !== id).slice(0, 3);
   const h = '<div class="container" style="max-width:860px;margin-top:20px"><div class="crumb">' + crumbHtml([{t:"Accueil", href:"#/"}, {t:"Blog", href:"#/blog"}, {t:b.title.slice(0, 40) + "…", href:""}]) + "</div>"
-    + '<article class="panel"><div class="bimg" style="' + gradOf("logiciels-accessoires") + ';height:170px;border-radius:var(--radius-sm);font-size:64px">' + ICONS[b.icon] + "</div>"
+    + '<article class="panel"><div class="bimg" style="' + gradOf("logiciels-accessoires") + ';height:170px;border-radius:var(--radius-sm);font-size:64px">' + ICONS[b.icon] + '<span class="bimg-in" style="background-image:url(' + (IMG.blog[b.id] || "") + ')"></span>' + "</div>"
     + '<div class="bmeta" style="margin:14px 0 6px"><span class="badge new">' + esc(b.cat) + '</span><span class="muted">' + dateFr(b.date) + "</span></div>"
     + '<h1 style="font-size:clamp(20px,3vw,30px);margin-bottom:14px">' + esc(b.title) + "</h1>"
     + b.body.map(p => '<p style="margin-bottom:12px">' + esc(p) + "</p>").join("")
@@ -399,6 +399,8 @@ function route(){
   else if(parts[0] === "espace-pro"){ renderPro(); }
   else if(parts[0] === "contact"){ renderContact(); }
   else if(parts[0] === "a-propos"){ renderAbout(); }
+  else if(parts[0] === "services"){ renderServices(); }
+  else if(parts[0] === "formations"){ renderFormations(); }
   else if(parts[0] === "blog" && parts[1]){ renderArticle(parts[1]); }
   else if(parts[0] === "blog"){ renderBlog(); }
   else if(parts[0] === "page" && parts[1]){ renderPage(parts[1]); }

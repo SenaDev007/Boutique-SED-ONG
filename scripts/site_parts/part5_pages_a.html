@@ -37,9 +37,9 @@ function newsletterBand(){
 /* ================= ACCUEIL ================= */
 function renderHome(){
   const slides = [
-    {cls:"s1", t:"Équipez-vous avec la Boutique SED ONG", p:"Ordinateurs, imprimantes, réseau et consommables — matériel neuf certifié, prix CFA honnêtes, service après-vente local à Parakou.", cta:'<a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/espace-pro">Espace Pro</a>'},
-    {cls:"s2", t:"Promotions de décembre : imprimantes EcoTank", p:"Le coût par page le plus bas du marché. Encres offertes pour tout achat d’imprimante + pack de bouteilles, jusqu’à la fin du mois.", cta:'<a class="btn btn-primary" href="#/categorie/imprimantes">Voir les imprimantes</a><a class="btn btn-ghost" href="#/blog/b1">En savoir plus</a>'},
-    {cls:"s3", t:"Formations SED ONG : bureautique & maintenance", p:"Devenez autonome sur ordinateur en 10 jours, ou apprenez un métier en 1 mois. Effectifs réduits, attestation délivrée.", cta:'<a class="btn btn-green" href="#/categorie/logiciels-accessoires?sous=formations">Voir les formations</a><a class="btn btn-ghost" href="#/blog/b3">Le programme</a>'}
+    {cls:"s1", bg:IMG.hero.s1, t:"Équipez-vous avec la Boutique SED ONG", p:"Ordinateurs, imprimantes, réseau et consommables — matériel neuf certifié, prix CFA honnêtes, service après-vente local à Parakou.", cta:'<a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/espace-pro">Espace Pro</a>'},
+    {cls:"s2", bg:IMG.hero.s2, t:"Promotions de décembre : imprimantes EcoTank", p:"Le coût par page le plus bas du marché. Encres offertes pour tout achat d’imprimante + pack de bouteilles, jusqu’à la fin du mois.", cta:'<a class="btn btn-primary" href="#/categorie/imprimantes">Voir les imprimantes</a><a class="btn btn-ghost" href="#/blog/b1">En savoir plus</a>'},
+    {cls:"s3", bg:IMG.hero.s3, t:"Formations SED ONG : bureautique & maintenance", p:"Devenez autonome sur ordinateur en 10 jours, ou apprenez un métier en 1 mois. Effectifs réduits, attestation délivrée.", cta:'<a class="btn btn-green" href="#/categorie/logiciels-accessoires?sous=formations">Voir les formations</a><a class="btn btn-ghost" href="#/blog/b3">Le programme</a>'}
   ];
   const flash = PRODUCTS.filter(p => p.old).sort((a, b) => discPct(b) - discPct(a)).slice(0, 8);
   const news = PRODUCTS.filter(p => p.isNew).slice(0, 8);
@@ -48,7 +48,7 @@ function renderHome(){
   const deals = sortProducts(PRODUCTS, "promo").slice(0, 8);
   let h = '<div class="container">'
     + '<section class="hero"><div class="slides" id="slides">'
-    + slides.map((s, i) => '<div class="slide ' + s.cls + (i === 0 ? " on" : "") + '"><div class="s-txt"><h2>' + s.t + "</h2><p>" + s.p + "</p><div>" + s.cta + "</div></div></div>").join("")
+    + slides.map((s, i) => '<div class="slide ' + s.cls + (i === 0 ? " on" : "") + '">' + (s.bg ? '<span class="sbg" style="background-image:url(' + s.bg + ')"></span>' : "") + '<div class="s-txt"><h2>' + s.t + "</h2><p>" + s.p + "</p><div>" + s.cta + "</div></div></div>").join("")
     + '</div><div class="hero-arrows"><button class="prev" onclick="slideGo(-1)" aria-label="Diapositive précédente">‹</button><button class="next" onclick="slideGo(1)" aria-label="Diapositive suivante">›</button></div>'
     + '<div class="hero-dots">' + slides.map((_, i) => '<button onclick="slideSet(' + i + ')" class="' + (i === 0 ? "on" : "") + '" aria-label="Diapositive ' + (i + 1) + '"></button>').join("") + "</div></section>"
     + '<div class="services">'
@@ -57,7 +57,7 @@ function renderHome(){
     + '<div class="svc"><span class="ic"><i data-icon=card></i></span><div><b>Paiement flexible</b><span>MTN MoMo · Moov Money · Celtiis Cash · à la livraison</span></div></div>'
     + '<div class="svc"><span class="ic"><i data-icon=headset></i></span><div><b>Support 24/7</b><span>' + esc(CONFIG.phone) + " · WhatsApp</span></div></div></div>"
     + '<h2 class="section-title">Nos catégories phares</h2>'
-    + '<div class="cat-grid">' + CATS.slice(0, 10).map(c => '<a class="cat-tile" href="#/categorie/' + c.slug + '"><span class="ci">' + (ICONS[c.icon] || ICONS.accessory) + "</span><b>" + esc(c.name) + "</b><span>" + PRODUCTS.filter(p => p.cat === c.slug).length + " articles</span></a>").join("") + "</div>"
+    + '<div class="cat-grid">' + CATS.slice(0, 10).map(c => '<a class="cat-tile" href="#/categorie/' + c.slug + '"><span class="cimg">' + (ICONS[c.icon] || ICONS.accessory) + '<img src="' + ((IMG.cat[c.slug] || [])[0] || "") + '" alt="" loading="lazy" onerror="this.remove()">' + "</span><b>" + esc(c.name) + "</b><span>" + PRODUCTS.filter(p => p.cat === c.slug).length + " articles</span></a>").join("") + "</div>"
     + '</div>'
     + carousel("carFlash", "En promo actuellement", flash)
     + '<div class="container" style="margin-top:10px"><h2 class="section-title">Ventes flash de la journée</h2>'
@@ -73,6 +73,7 @@ function renderHome(){
     + '<div class="container" style="margin-top:30px"><h2 class="section-title">Actualités de la boutique</h2><div class="blog-grid">'
     + BLOG.slice(0, 3).map(b => blogCard(b)).join("")
     + '</div><div style="text-align:center;margin-top:18px"><a class="btn btn-ghost" href="#/blog">Tous les articles <i data-icon=arrowright></i></a></div></div>'
+    + homeServicesBand()
     + newsletterBand();
   document.getElementById("app").innerHTML = h;
   bindNews2();
@@ -98,7 +99,7 @@ function tickFlash(){
   el.innerHTML = '<div class="cfw"><b>' + String(hh).padStart(2, "0") + "</b><span>heures</span></div><div class=\"cfw\"><b>" + String(mm).padStart(2, "0") + "</b><span>min</span></div><div class=\"cfw\"><b>" + String(ss).padStart(2, "0") + "</b><span>sec</span></div>";
 }
 function blogCard(b){
-  return '<article class="bcard"><div class="bimg" style="' + gradOf("logiciels-accessoires") + '">' + ICONS[b.icon] + "</div><div class=\"bin\">"
+  return '<article class="bcard"><div class="bimg" style="' + gradOf("logiciels-accessoires") + '">' + ICONS[b.icon] + '<span class="bimg-in" style="background-image:url(' + (IMG.blog[b.id] || "") + ')"></span>' + "</div><div class=\"bin\">"
     + '<div class="bmeta"><span>' + esc(b.cat) + "</span><span>" + dateFr(b.date) + "</span></div>"
     + '<h3><a href="#/blog/' + b.id + '">' + esc(b.title) + "</a></h3><p>" + esc(b.excerpt) + "</p>"
     + '<a href="#/blog/' + b.id + '" class="btn btn-sm btn-ghost" style="margin-top:10px">Lire l’article <i data-icon=arrowright></i></a></div></article>';
@@ -253,7 +254,7 @@ function renderProduit(ref){
     + '<div class="side-box" style="margin-top:14px"><h4>Articles remisés</h4><div class="in">' + PRODUCTS.filter(x => x.old && x.id !== p.id).slice(0, 4).map(x => '<a href="#/produit/' + x.slug + '" style="display:flex;gap:9px;align-items:center">' + thumbMini(x, 40)
       + '<span style="flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name) + "</span><b style=\"color:var(--primary);font-size:12px\">" + fmt(x.price) + "</b></a>").join("") + "</div></div></div>"
     + '<div><div class="prod-main">'
-    + '<div class="gallery"><div class="gmain" id="gmain" style="' + grads[0] + ';color:#fff">' + ICONS[p.icon] + '<span class="zoom-hint"><i data-icon=search></i> survolez pour zoomer</span></div>'
+    + '<div class="gallery"><div class="gmain" id="gmain" style="' + grads[0] + ';color:#fff">' + (imgFor(p) ? '<img class="gimg" src="' + imgFor(p) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">' : "") + ICONS[p.icon] + '<span class="zoom-hint"><i data-icon=search></i> survolez pour zoomer</span></div>'
     + '<div class="gthumbs">' + grads.map((g, i) => '<button class="gt' + (i === 0 ? " on" : "") + '" style="' + g + ';color:#fff" onclick="gSelect(this)" aria-label="Vue ' + (i + 1) + '">' + ICONS[p.icon] + "</button>").join("") + "</div></div>"
     + '<div><div class="p-cats"><a href="#/categorie/' + p.cat + '">' + esc(cat.name) + "</a>" + (sub ? " › " + esc(sub) : "") + " · Marque : <a href=\"#/boutique?brand=" + encodeURIComponent(p.brand) + '">' + esc(p.brand) + "</a></div>"
     + '<h1 class="p-title">' + esc(p.name) + "</h1>"

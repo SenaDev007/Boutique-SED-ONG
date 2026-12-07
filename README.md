@@ -53,8 +53,10 @@ vercel --prod    # depuis la racine du dépôt
 ## Structure technique
 
 - Un seul fichier HTML : données (~75 produits), styles et logique inline — aucune dépendance, aucun build.
+- **Images** : photographies professionnelles réelles (recherche web, hébergées OSS `z-cdn.chatglm.cn`) sur tous les niveaux — hero avec effet Ken Burns, tuiles catégories, vignettes produits, galerie produit, couvertures blog, pages Services/Formations — avec repli automatique sur l'art dégradé + icône en cas d'échec de chargement.
 - **Icônes** : bibliothèque SVG inline maison (~80 icônes style Lucide + logos officiels Facebook, X, WhatsApp, LinkedIn, Instagram) — aucun emoji, hydratation automatique via `hydrateIcons()`.
 - **Motion design** : reveal au scroll (IntersectionObserver + stagger), marquee de marques en défilement continu, animations d'entrée du hero, pop du compteur panier, toasts/modales animées, transitions de thème — le tout désactivé si `prefers-reduced-motion`.
+- **Pages** : boutique, catégories & sous-catégories (mega-menu), fiches produit, panier, caisse, confirmation, suivi, compte (auth + dashboard), favoris, espace pro/devis, contact, à propos, blog + articles, pages CGV/Confidentialité/Livraison/FAQ, et **Services & Ingénieries** (6 prestations avec réservation) et **Formations** (5 parcours, planning, inscription) accessibles via les menus déroulants.
 - Persistance locale : `localStorage` (panier, favoris, commandes, compte démo).
 - `vercel.json` ajoute des en-têtes de sécurité (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`) et `cleanUrls`.
 

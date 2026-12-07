@@ -2,6 +2,163 @@
 /* =====================================================
    DONNEES — Boutique SED ONG (catalogue d'exemple, facilement modifiable)
    ===================================================== */
+/* ---- images professionnelles (recherche web, hébergées OSS) ---- */
+const IMG = {
+  hero: { s1: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/781e7d755015.jpg", s2: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b0613ceb56f6.jpg", s3: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/559898c7a511.jpg" },
+  cat: {
+    "ordinateurs-portables": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5aec5fecbbc1.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/43d6d7bdac83.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/db084200e62c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b55cdb753720.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/118359ad5e56.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d60c5554bef9.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7e91c579bd1c.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0bebcba7ffd8.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/866024074182.webp" ],
+    "ordinateurs-bureau": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/100aa302d708.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b2ac4d63689c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ccf8b683c424.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab607e582b32.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bb6c4757f16b.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b3d9e4f137ec.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/61147e7f2dee.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7491db25c54d.jpg" ],
+    "ecrans-moniteurs": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7d1e6dfd1757.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/879ce4a61076.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d54db96660c9.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d9c0720e586b.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/598689be5d22.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f57f185a18ab.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3ffde92fabe4.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4b2ccc3ed0f2.png" ],
+    "imprimantes": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b0613ceb56f6.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4b2b38070f2a.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dddae13d3d22.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3b74e923a152.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/306d776556ad.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0c3a288ac613.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fe9d9fbf6b71.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/325755b0b62d.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f171bc9b5fd1.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c51919c7f471.jpg" ],
+    "scanners": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3e2dfd09bdbb.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/aed3f2448c12.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0b2f460d8bbe.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7f28b29841c1.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/97b8243b1b10.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b046d64bb3aa.jpg" ],
+    "consommables": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/876cca0e1843.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/981d6a57714f.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b4ffafb30993.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/77f7c38648b0.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2c5f62817480.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8e2a8221c759.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e0d55f74cf94.webp",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9db43587f128.jpg" ],
+    "equipements-reseau": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/200c7b129b1a.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bfb1b9c426ff.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c6cea9e50c73.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6ea84de1139f.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7bf09a3c1edd.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ede88e33f09f.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8f374c990c67.jpg" ],
+    "onduleurs": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9372b94181b6.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/548232957b4c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2005611b64d9.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ba94c1b6282b.webp",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a6defab35130.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f14010fa91f5.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f0c960282a00.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/eddd3ca10a63.jpeg" ],
+    "video-projecteurs": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d0289a24058e.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8cbf5126c8ef.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/934277befe9d.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b6e0f616e4c7.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ead98250e312.webp",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8fb9b15332e9.jpg" ],
+    "stockage": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/66133b436a98.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3edc4195f27b.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/020625f2851c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/96f9e416d771.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/139a1bc1d85f.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7123a0656d60.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/73a54a749978.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6e0f2924106a.jpg" ],
+    "logiciels-accessoires": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3d8211b3321e.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/68f79002d292.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b421ec759147.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f4cc70c91132.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9554193c92e3.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0d9163b96000.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0b0127daba4b.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/abd2ecf5823a.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6886dd1ca1a5.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b5a4638f2385.jpg" ]
+  },
+  svc: ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cfb57ee24c2c.jpg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/608a2f61efc8.jpeg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/51bf406eda23.jpg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/863494323e0a.jpg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9372b94181b6.png", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/66133b436a98.jpg"],
+  formations: [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e31db8d7c4cb.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7067c6b7cf9c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ddddca4bbd.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/06dbaa3ea5b9.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d3a0401595e1.jpg" ],
+  about: ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/466c605bb5cf.png", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/855a0e6a80e9.jpg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3c8c925e9530.jpg"],
+  pro: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1696aa5c27b2.png",
+  blog: { b1: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dddae13d3d22.jpg", b2: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/43d6d7bdac83.jpg", b3: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/559898c7a511.jpg", b4: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/548232957b4c.jpg", b5: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3ac6546cb21e.jpg", b6: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a435104846cd.jpg" }
+};
+
+/* ---- services & ingénieries SED ---- */
+const SERVICES = [
+  { id:"installation", ic:"wrench", titre:"Installation & mise en service", prix:"À partir de 25 000 CFA", delai:"Sous 48 h",
+    d:"Installation de postes de travail, imprimantes et logiciels, configuration complète et mise en service sur site, à Parakou comme sur l'ensemble du Borgou.",
+    pts:["Configuration matérielle et logicielle","Migration et récupération de données","Tests complets + formation express des utilisateurs"] },
+  { id:"maintenance", ic:"gear", titre:"Maintenance & contrat SAV", prix:"À partir de 15 000 CFA / mois", delai:"Contrat annuel",
+    d:"Contrats de maintenance préventive et curative pour écoles, ONG, PME et administrations : visites périodiques, assistance prioritaire, pièces en stock local.",
+    pts:["Visites mensuelles planifiées","Hotline technique dédiée","Pièces de rechange disponibles à Parakou"] },
+  { id:"reseaux", ic:"router", titre:"Réseaux & WiFi d'entreprise", prix:"Devis après visite technique", delai:"3 à 10 jours",
+    d:"Câblage structuré, baies de brassage, WiFi professionnel multi-zones, partage Internet sécurisé et supervision pour bureaux, écoles et hôtels.",
+    pts:["Étude technique et plan d'exécution","Câblage Cat6 certifié","Sécurisation, VLAN et supervision"] },
+  { id:"securite", ic:"shield", titre:"Sécurité & vidéosurveillance", prix:"À partir de 150 000 CFA", delai:"2 à 5 jours",
+    d:"Caméras de surveillance IP jour/nuit, contrôle d'accès et alarmes, avec visualisation à distance sur smartphone et enregistrement 30 jours.",
+    pts:["Caméras 2 à 5 MP haute définition","Enregistreur NVR 30 jours","Accès mobile en temps réel"] },
+  { id:"energie", ic:"ups", titre:"Énergie & continuité de service", prix:"À partir de 60 000 CFA", delai:"Sous 48 h",
+    d:"Dimensionnement et installation d'onduleurs et de solutions de continuité électrique pour protéger vos équipements lors des coupures.",
+    pts:["Audit de charge électrique","Onduleurs et batteries neufs garantis","Remplacement et maintenance des batteries"] },
+  { id:"donnees", ic:"disk", titre:"Récupération & sauvegarde de données", prix:"À partir de 20 000 CFA", delai:"24 à 72 h",
+    d:"Sauvegarde automatisée, clonage de disques et récupération de données après panne, suppression accidentelle ou attaque de logiciel rançongiciel.",
+    pts:["Diagnostic sans frais","Confidentialité garantie par écrit","Sauvegarde locale, NAS ou cloud"] }
+];
+
+/* ---- formations SED ONG ---- */
+const FORMATIONS = [
+  { id:"f1", titre:"Bureautique & Internet", niveau:"Débutant", duree:"10 jours (30 h)", tarif:"25 000 CFA", next:"Lundi 14 décembre 2026",
+    d:"Maîtriser l'ordinateur au quotidien : Windows, Word, Excel, PowerPoint, courriel et recherche sur Internet.",
+    prog:["Prise en main de Windows et fichiers","Traitement de texte : Word complet","Tableurs : Excel (formules, tableaux)","Courriel, Internet et sécurité en ligne"] },
+  { id:"f2", titre:"Excel avancé & gestion", niveau:"Intermédiaire", duree:"2 semaines (24 h)", tarif:"30 000 CFA", next:"Lundi 11 janvier 2027",
+    d:"Exploiter Excel pour la gestion réelle d'une PME ou d'un projet : tableaux croisés, factures, suivi de stock et tableaux de bord.",
+    prog:["Fonctions de recherche et logiques","Tableaux croisés dynamiques","Facture, stock et paie simplifiée","Tableau de bord avec graphiques"] },
+  { id:"f3", titre:"Maintenance & dépannage PC", niveau:"Intermédiaire", duree:"1 mois (48 h)", tarif:"45 000 CFA", next:"Lundi 11 janvier 2027",
+    d:"Apprendre un métier : diagnostic matériel, installation de systèmes, dépannage Windows, réseaux simples et détection de logiciels malveillants.",
+    prog:["Architecture du PC et diagnostic","Installation Windows et pilotes","Dépannage et optimisation","Réseaux locaux et Wi-Fi de base"] },
+  { id:"f4", titre:"Réseaux & sécurité informatique", niveau:"Avancé", duree:"1 mois (48 h)", tarif:"50 000 CFA", next:"Lundi 25 janvier 2027",
+    d:"Concevoir et sécuriser un réseau d'entreprise : adressage, routage Wi-Fi, partage, sauvegardes et protection contre les menaces courantes.",
+    prog:["Câblage et adressage IP","Routeurs, Wi-Fi pro et VLAN","Partage de fichiers et impression","Sauvegardes et bonnes pratiques de sécurité"] },
+  { id:"f5", titre:"Infographie & Canva", niveau:"Débutant", duree:"3 semaines (36 h)", tarif:"35 000 CFA", next:"Lundi 14 décembre 2026",
+    d:"Créer des affiches, flyers, cartes de visite et visuels pour réseaux sociaux avec Canva et les bases du design graphique.",
+    prog:["Bases du design et des couleurs","Affiches et flyers professionnels","Visuels réseaux sociaux","Impression : formats, résolution, budgets"] }
+];
+
 const CONFIG = {
   brand: "Boutique SED ONG",
   tagline: "Solidarité · Équipements · Développement",

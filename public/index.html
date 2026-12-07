@@ -470,6 +470,62 @@ svg.wlon{fill:var(--primary);stroke:var(--primary)}
   .rv,.slide.on .s-txt>*{opacity:1!important;transform:none!important;animation:none!important}
   .marquee-track{animation:none!important}
 }
+
+/* ============ IMAGES & NOUVELLES PAGES ============ */
+.slide{position:relative;overflow:hidden}
+.slide .s-txt{position:relative;z-index:2}
+.sbg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease;z-index:0}
+.slide.on .sbg{opacity:1;animation:kenburns 18s ease-out forwards}
+@keyframes kenburns{from{transform:scale(1.07)}to{transform:scale(1)}}
+.thumb,.thumb-mini,.gmain{position:relative;overflow:hidden}
+.thumb svg,.thumb-mini svg,.gmain svg{position:relative;z-index:0}
+.timg,.gimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.gallery .gmain .gimg{transition:transform .45s ease}
+.gallery .gmain:hover .gimg{transform:scale(1.6)}
+.gallery .gmain .zoom-hint{z-index:2}
+.cat-tile .cimg{display:block;position:relative;height:104px;border-radius:12px;overflow:hidden;margin-bottom:10px;background:var(--primary-soft)}
+.cat-tile .cimg svg{position:absolute;inset:0;margin:auto;width:32px;height:32px;color:var(--primary);z-index:0}
+.cat-tile .cimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .35s ease}
+.cat-tile:hover .cimg img{transform:scale(1.07)}
+.bimg{position:relative;overflow:hidden}
+.bimg .bimg-in{position:absolute;inset:0;background-size:cover;background-position:center;z-index:1}
+.imgband{position:relative;border-radius:var(--radius);overflow:hidden;color:#fff;padding:clamp(26px,4vw,44px);background-size:cover;background-position:center;margin:14px 0 26px}
+.imgband h2{font-size:clamp(20px,3vw,28px);margin:12px 0 8px}
+.imgband .chip{margin-bottom:2px}
+.chip{background:var(--primary-soft);color:var(--primary);font-size:12px;font-weight:800;padding:4px 12px;border-radius:999px;display:inline-block}
+.chip.g{background:rgba(31,157,111,.16);color:var(--green)}
+.svc-grid,.fm-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.svcard,.fmcard{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .25s cubic-bezier(.22,.61,.36,1),box-shadow .25s ease,border-color .25s ease}
+.svcard:hover,.fmcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:var(--primary)}
+.svimg,.fmimg{height:150px;background-size:cover;background-position:center;position:relative}
+.svimg::after,.fmimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(8,14,28,.4))}
+.svb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.svtitle{display:flex;align-items:center;gap:9px;font-size:15.5px}
+.svtitle svg{color:var(--primary);flex-shrink:0}
+.svpts{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--muted)}
+.svpts svg{color:var(--green);width:14px;height:14px;flex-shrink:0;margin-top:1px}
+.svpts span{display:inline-flex;align-items:flex-start;gap:7px}
+.svchips{display:flex;gap:8px;flex-wrap:wrap}
+.svbtns{display:flex;gap:8px;margin-top:auto;align-items:center;flex-wrap:wrap}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 14px;text-align:center;box-shadow:var(--shadow)}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--primary);color:#fff;font-weight:800;display:grid;place-items:center;margin:0 auto 10px;font-size:14px}
+.step svg{width:26px;height:26px;color:var(--primary);margin-bottom:8px}
+.step b{display:block;margin-bottom:4px;font-size:14px}
+.home-svc{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:stretch}
+.hsvc{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card);margin-top:10px;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.hsvc:hover{border-color:var(--primary);transform:translateX(4px);box-shadow:var(--shadow)}
+.hsvc .hsvc-ic{width:38px;height:38px;border-radius:10px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;flex-shrink:0}
+.hsvc>svg:last-child{margin-left:auto;color:var(--primary);width:16px;height:16px;flex-shrink:0}
+.fm-teaser{position:relative;border-radius:var(--radius);padding:26px;color:#fff;display:flex;flex-direction:column;gap:10px;background-size:cover;background-position:center;overflow:hidden;justify-content:flex-end;min-height:320px;transition:transform .25s ease,box-shadow .25s ease}
+.fm-teaser:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.fm-teaser h3{font-size:clamp(19px,2.4vw,24px)}
+.fm-teaser p{opacity:.94;font-size:14px;max-width:420px}
+.fm-teaser .btn{align-self:flex-start;margin-top:6px}
+.fchip{position:absolute;top:14px;left:14px;background:rgba(255,255,255,.94);color:var(--primary);font-size:12px;font-weight:800;padding:5px 13px;border-radius:999px}
+.cart-table.fm-tbl td{vertical-align:middle}
+@media (max-width:980px){ .svc-grid,.fm-grid{grid-template-columns:repeat(2,1fr)} .home-svc{grid-template-columns:1fr} .fm-teaser{min-height:240px} }
+@media (max-width:640px){ .svc-grid,.fm-grid{grid-template-columns:1fr} .steps{grid-template-columns:repeat(2,1fr)} }
 </style>
 </head>
 <body>
@@ -552,6 +608,163 @@ svg.wlon{fill:var(--primary);stroke:var(--primary)}
 /* =====================================================
    DONNEES — Boutique SED ONG (catalogue d'exemple, facilement modifiable)
    ===================================================== */
+/* ---- images professionnelles (recherche web, hébergées OSS) ---- */
+const IMG = {
+  hero: { s1: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/781e7d755015.jpg", s2: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b0613ceb56f6.jpg", s3: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/559898c7a511.jpg" },
+  cat: {
+    "ordinateurs-portables": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5aec5fecbbc1.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/43d6d7bdac83.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/db084200e62c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b55cdb753720.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/118359ad5e56.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d60c5554bef9.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7e91c579bd1c.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0bebcba7ffd8.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/866024074182.webp" ],
+    "ordinateurs-bureau": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/100aa302d708.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b2ac4d63689c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ccf8b683c424.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ab607e582b32.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bb6c4757f16b.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b3d9e4f137ec.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/61147e7f2dee.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7491db25c54d.jpg" ],
+    "ecrans-moniteurs": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7d1e6dfd1757.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/879ce4a61076.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d54db96660c9.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d9c0720e586b.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/598689be5d22.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f57f185a18ab.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3ffde92fabe4.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4b2ccc3ed0f2.png" ],
+    "imprimantes": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b0613ceb56f6.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/4b2b38070f2a.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dddae13d3d22.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3b74e923a152.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/306d776556ad.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0c3a288ac613.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/fe9d9fbf6b71.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/325755b0b62d.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f171bc9b5fd1.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c51919c7f471.jpg" ],
+    "scanners": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3e2dfd09bdbb.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/aed3f2448c12.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0b2f460d8bbe.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7f28b29841c1.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/97b8243b1b10.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b046d64bb3aa.jpg" ],
+    "consommables": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/876cca0e1843.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/981d6a57714f.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b4ffafb30993.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/77f7c38648b0.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2c5f62817480.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8e2a8221c759.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e0d55f74cf94.webp",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9db43587f128.jpg" ],
+    "equipements-reseau": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/200c7b129b1a.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/bfb1b9c426ff.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/c6cea9e50c73.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6ea84de1139f.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7bf09a3c1edd.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ede88e33f09f.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8f374c990c67.jpg" ],
+    "onduleurs": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9372b94181b6.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/548232957b4c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/2005611b64d9.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ba94c1b6282b.webp",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a6defab35130.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f14010fa91f5.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f0c960282a00.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/eddd3ca10a63.jpeg" ],
+    "video-projecteurs": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d0289a24058e.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8cbf5126c8ef.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/934277befe9d.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b6e0f616e4c7.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ead98250e312.webp",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8fb9b15332e9.jpg" ],
+    "stockage": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/66133b436a98.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3edc4195f27b.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/020625f2851c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/96f9e416d771.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/139a1bc1d85f.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7123a0656d60.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/73a54a749978.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6e0f2924106a.jpg" ],
+    "logiciels-accessoires": [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3d8211b3321e.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/68f79002d292.png",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b421ec759147.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f4cc70c91132.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9554193c92e3.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0d9163b96000.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0b0127daba4b.jpeg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/abd2ecf5823a.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6886dd1ca1a5.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b5a4638f2385.jpg" ]
+  },
+  svc: ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/cfb57ee24c2c.jpg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/608a2f61efc8.jpeg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/51bf406eda23.jpg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/863494323e0a.jpg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/9372b94181b6.png", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/66133b436a98.jpg"],
+  formations: [
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e31db8d7c4cb.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/7067c6b7cf9c.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/10ddddca4bbd.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/06dbaa3ea5b9.jpg",
+    "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d3a0401595e1.jpg" ],
+  about: ["https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/466c605bb5cf.png", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/855a0e6a80e9.jpg", "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3c8c925e9530.jpg"],
+  pro: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1696aa5c27b2.png",
+  blog: { b1: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dddae13d3d22.jpg", b2: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/43d6d7bdac83.jpg", b3: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/559898c7a511.jpg", b4: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/548232957b4c.jpg", b5: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/3ac6546cb21e.jpg", b6: "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a435104846cd.jpg" }
+};
+
+/* ---- services & ingénieries SED ---- */
+const SERVICES = [
+  { id:"installation", ic:"wrench", titre:"Installation & mise en service", prix:"À partir de 25 000 CFA", delai:"Sous 48 h",
+    d:"Installation de postes de travail, imprimantes et logiciels, configuration complète et mise en service sur site, à Parakou comme sur l'ensemble du Borgou.",
+    pts:["Configuration matérielle et logicielle","Migration et récupération de données","Tests complets + formation express des utilisateurs"] },
+  { id:"maintenance", ic:"gear", titre:"Maintenance & contrat SAV", prix:"À partir de 15 000 CFA / mois", delai:"Contrat annuel",
+    d:"Contrats de maintenance préventive et curative pour écoles, ONG, PME et administrations : visites périodiques, assistance prioritaire, pièces en stock local.",
+    pts:["Visites mensuelles planifiées","Hotline technique dédiée","Pièces de rechange disponibles à Parakou"] },
+  { id:"reseaux", ic:"router", titre:"Réseaux & WiFi d'entreprise", prix:"Devis après visite technique", delai:"3 à 10 jours",
+    d:"Câblage structuré, baies de brassage, WiFi professionnel multi-zones, partage Internet sécurisé et supervision pour bureaux, écoles et hôtels.",
+    pts:["Étude technique et plan d'exécution","Câblage Cat6 certifié","Sécurisation, VLAN et supervision"] },
+  { id:"securite", ic:"shield", titre:"Sécurité & vidéosurveillance", prix:"À partir de 150 000 CFA", delai:"2 à 5 jours",
+    d:"Caméras de surveillance IP jour/nuit, contrôle d'accès et alarmes, avec visualisation à distance sur smartphone et enregistrement 30 jours.",
+    pts:["Caméras 2 à 5 MP haute définition","Enregistreur NVR 30 jours","Accès mobile en temps réel"] },
+  { id:"energie", ic:"ups", titre:"Énergie & continuité de service", prix:"À partir de 60 000 CFA", delai:"Sous 48 h",
+    d:"Dimensionnement et installation d'onduleurs et de solutions de continuité électrique pour protéger vos équipements lors des coupures.",
+    pts:["Audit de charge électrique","Onduleurs et batteries neufs garantis","Remplacement et maintenance des batteries"] },
+  { id:"donnees", ic:"disk", titre:"Récupération & sauvegarde de données", prix:"À partir de 20 000 CFA", delai:"24 à 72 h",
+    d:"Sauvegarde automatisée, clonage de disques et récupération de données après panne, suppression accidentelle ou attaque de logiciel rançongiciel.",
+    pts:["Diagnostic sans frais","Confidentialité garantie par écrit","Sauvegarde locale, NAS ou cloud"] }
+];
+
+/* ---- formations SED ONG ---- */
+const FORMATIONS = [
+  { id:"f1", titre:"Bureautique & Internet", niveau:"Débutant", duree:"10 jours (30 h)", tarif:"25 000 CFA", next:"Lundi 14 décembre 2026",
+    d:"Maîtriser l'ordinateur au quotidien : Windows, Word, Excel, PowerPoint, courriel et recherche sur Internet.",
+    prog:["Prise en main de Windows et fichiers","Traitement de texte : Word complet","Tableurs : Excel (formules, tableaux)","Courriel, Internet et sécurité en ligne"] },
+  { id:"f2", titre:"Excel avancé & gestion", niveau:"Intermédiaire", duree:"2 semaines (24 h)", tarif:"30 000 CFA", next:"Lundi 11 janvier 2027",
+    d:"Exploiter Excel pour la gestion réelle d'une PME ou d'un projet : tableaux croisés, factures, suivi de stock et tableaux de bord.",
+    prog:["Fonctions de recherche et logiques","Tableaux croisés dynamiques","Facture, stock et paie simplifiée","Tableau de bord avec graphiques"] },
+  { id:"f3", titre:"Maintenance & dépannage PC", niveau:"Intermédiaire", duree:"1 mois (48 h)", tarif:"45 000 CFA", next:"Lundi 11 janvier 2027",
+    d:"Apprendre un métier : diagnostic matériel, installation de systèmes, dépannage Windows, réseaux simples et détection de logiciels malveillants.",
+    prog:["Architecture du PC et diagnostic","Installation Windows et pilotes","Dépannage et optimisation","Réseaux locaux et Wi-Fi de base"] },
+  { id:"f4", titre:"Réseaux & sécurité informatique", niveau:"Avancé", duree:"1 mois (48 h)", tarif:"50 000 CFA", next:"Lundi 25 janvier 2027",
+    d:"Concevoir et sécuriser un réseau d'entreprise : adressage, routage Wi-Fi, partage, sauvegardes et protection contre les menaces courantes.",
+    prog:["Câblage et adressage IP","Routeurs, Wi-Fi pro et VLAN","Partage de fichiers et impression","Sauvegardes et bonnes pratiques de sécurité"] },
+  { id:"f5", titre:"Infographie & Canva", niveau:"Débutant", duree:"3 semaines (36 h)", tarif:"35 000 CFA", next:"Lundi 14 décembre 2026",
+    d:"Créer des affiches, flyers, cartes de visite et visuels pour réseaux sociaux avec Canva et les bases du design graphique.",
+    prog:["Bases du design et des couleurs","Affiches et flyers professionnels","Visuels réseaux sociaux","Impression : formats, résolution, budgets"] }
+];
+
 const CONFIG = {
   brand: "Boutique SED ONG",
   tagline: "Solidarité · Équipements · Développement",
@@ -1046,8 +1259,9 @@ const GRAD = {
   "logiciels-accessoires":["#0f2a3f","#2a7a8c"]
 };
 const gradOf = slug => { const g = GRAD[slug] || ["#1e4d86","#2f79c4"]; return "background:linear-gradient(135deg," + g[0] + "," + g[1] + ")"; };
-const thumbHtml = (p, cls) => '<div class="' + (cls || "thumb") + '" style="' + gradOf(p.cat) + ';color:#fff">' + (ICONS[p.icon] || ICONS.accessory) + "</div>";
-const thumbMini = (p, size) => '<span class="thumb-mini" style="' + gradOf(p.cat) + ';color:#fff;width:' + (size||52) + 'px;height:' + (size||52) + 'px;display:inline-grid;place-items:center">' + (ICONS[p.icon] || ICONS.accessory) + "</span>";
+const imgFor = p => { const pool = (IMG.cat && IMG.cat[p.cat]) || []; return pool.length ? pool[(p.id.charCodeAt(p.id.length - 1) + p.id.length * 7) % pool.length] : ""; };
+const thumbHtml = (p, cls) => '<div class="' + (cls || "thumb") + '" style="' + gradOf(p.cat) + ';color:#fff">' + (imgFor(p) ? '<img class="timg" src="' + imgFor(p) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">' : "") + (ICONS[p.icon] || ICONS.accessory) + "</div>";
+const thumbMini = (p, size) => '<span class="thumb-mini" style="position:relative;overflow:hidden;' + gradOf(p.cat) + ';color:#fff;width:' + (size||52) + 'px;height:' + (size||52) + 'px;display:inline-grid;place-items:center">' + (imgFor(p) ? '<img class="timg" src="' + imgFor(p) + '" alt="" loading="lazy" onerror="this.remove()">' : "") + (ICONS[p.icon] || ICONS.accessory) + "</span>";
 
 /* ---------- état panier / favoris ---------- */
 const cartCount = () => cart.reduce((a, l) => a + l.qty, 0);
@@ -1140,6 +1354,13 @@ function renderNav(){
   h += '<div class="nav-item"><a class="nav-link" href="#/boutique?filtre=promo" style="color:#ffb3ad">' + ICONS.flame + " En promo</a></div>";
   h += '<div class="nav-item"><a class="nav-link" href="#/espace-pro">' + ICONS.briefcase + " Espace Pro</a></div>";
   h += '<div class="nav-item"><a class="nav-link" href="#/blog">' + ICONS.news + " Blog</a></div>";
+  h += '<div class="nav-item"><a class="nav-link" href="#/services">' + ICONS.wrench + " Services" + ICONS.chevdown + '</a>';
+  h += '<div class="mega"><div class="mhead">Services & accompagnement</div>';
+  h += '<a href="#/services">Atelier & services</a><a href="#/formations">Formations</a><a href="#/espace-pro">Devis entreprise</a><a href="#/suivi">Suivi de commande</a>';
+  h += '<div class="mega-promo">' + ICONS.bulb + " <b>Intervention à Parakou</b> Devis gratuit au " + esc(CONFIG.phone) + ".</div></div></div>";
+  h += '<div class="nav-item"><a class="nav-link" href="#/page/faq">' + ICONS.info + " Informations" + ICONS.chevdown + '</a>';
+  h += '<div class="mega"><div class="mhead">Aide & informations</div>';
+  h += '<a href="#/page/faq">FAQ</a><a href="#/page/livraison">Livraison & retours</a><a href="#/page/cgv">CGV</a><a href="#/page/confidentialite">Confidentialité</a><a href="#/contact">Contact & localisation</a></div></div>';
   h += "</div>";
   document.getElementById("mainNav").innerHTML = h;
 }
@@ -1154,6 +1375,8 @@ function renderDrawer(){
   });
   h += '<a class="dlink" href="#/boutique?filtre=promo">' + ICONS.flame + " En promo</a>";
   h += '<a class="dlink" href="#/espace-pro">' + ICONS.briefcase + " Espace Pro</a>";
+  h += '<a class="dlink" href="#/services">' + ICONS.wrench + " Services & Atelier</a>";
+  h += '<a class="dlink" href="#/formations">' + ICONS.formation + " Formations</a>";
   h += '<a class="dlink" href="#/suivi">' + ICONS.package + " Suivre ma commande</a>";
   h += '<a class="dlink" href="#/compte">' + ICONS.user + " Mon compte</a>";
   h += '<a class="dlink" href="#/a-propos">' + ICONS.info + " À propos de SED ONG</a>";
@@ -1172,7 +1395,7 @@ function renderFooter(){
     + '<div><h4>Accès rapide</h4><ul>' + catsCol + "</ul></div>"
     + '<div><h4>Plus d’accès</h4><ul>'
     + '<li><a href="#/compte">Mon Compte</a></li><li><a href="#/suivi">Suivre ma Commande</a></li>'
-    + '<li><a href="#/espace-pro">Espace Professionnel</a></li><li><a href="#/blog">Blog / Actualités</a></li>'
+    + '<li><a href="#/espace-pro">Espace Professionnel</a></li><li><a href="#/services">Services & Atelier</a></li><li><a href="#/formations">Formations</a></li><li><a href="#/blog">Blog / Actualités</a></li><li><a href="#/a-propos">À propos de SED ONG</a></li>'
     + '<li><a href="#/favoris">Mes favoris</a></li><li><a href="#/page/faq">FAQ</a></li></ul></div>'
     + '<div><h4>Service client</h4><ul class="f-contact">'
     + '<li><span class="ic">' + ICONS.phone + '</span><span>24/7 — ' + esc(CONFIG.phone) + "<br>" + esc(CONFIG.phone2) + "</span></li>"
@@ -1260,6 +1483,87 @@ function productCard(p, list){
     + '<button class="addbtn" onclick="addToCart(\'' + p.id + '\')" title="Ajouter au panier">' + ICONS.cart + "</button></div></div>";
 }
 const linkProd = p => '<a href="#/produit/' + p.slug + '">' + esc(p.name) + "</a>";
+/* ================= SERVICES & INGÉNIERIES ================= */
+function bookingModal(kind, titre, extra){
+  openModal('<h3 style="margin:0 0 4px;font-size:18px">' + esc(titre) + '</h3><p class="small muted">Réponse garantie sous 24 h ouvrées — Parakou et Borgou.</p>'
+    + '<form id="bkForm" style="display:flex;flex-direction:column;gap:10px;margin-top:12px">'
+    + '<label class="small"><b>Nom complet</b><input id="bkNom" required style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)"></label>'
+    + '<label class="small"><b>Téléphone / WhatsApp</b><input id="bkTel" type="tel" required placeholder="+229 01 ..." style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)"></label>'
+    + (extra || "")
+    + '<label class="small"><b>Décrire le besoin</b><textarea id="bkTxt" rows="3" required style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg);resize:vertical"></textarea></label>'
+    + '<button class="btn btn-primary" type="submit">Envoyer la demande</button></form>');
+  document.getElementById("bkForm").addEventListener("submit", e => {
+    e.preventDefault(); closeModal();
+    toast('<i data-icon=checkcircle></i> Demande enregistrée ! ' + (kind === "svc" ? "Un technicien" : "L'équipe formations") + ' SED vous rappelle sous 24 h.');
+  });
+}
+function svcBook(id){
+  const s = SERVICES.find(x => x.id === id); if(!s) return;
+  bookingModal("svc", s.titre, '<label class="small"><b>Quartier / localisation</b><input id="bkLieu" required placeholder="Ex : Banikanni, derrière le marché" style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)"></label>');
+}
+function fmBook(id){
+  const f = FORMATIONS.find(x => x.id === id); if(!f) return;
+  const ses = FORMATIONS.map(x => '<option value="' + x.id + '"' + (x.id === id ? " selected" : "") + ">" + esc(x.titre) + " — " + esc(x.next) + "</option>").join("");
+  bookingModal("fm", "Inscription : " + f.titre, '<label class="small"><b>Session souhaitée</b><select id="bkSes" style="width:100%;margin-top:4px;padding:10px;border:1px solid var(--border);border-radius:10px;font:inherit;background:var(--bg)">' + ses + "</select></label>");
+}
+function renderServices(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const band = '<div class="imgband" style="background-image:linear-gradient(100deg,rgba(10,22,44,.88) 30%,rgba(10,22,44,.5)),url(' + IMG.svc[2] + ')">'
+    + '<span class="chip g">Techniciens certifiés — Parakou</span><h2>Vos équipements installés, maintenus et sécurisés</h2>'
+    + '<p style="max-width:560px;opacity:.92">De la prise en main à l\'infrastructure complète : nos équipes interviennent sur site pour les écoles, ONG, PME et administrations du Borgou.</p>'
+    + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><a class="btn btn-primary" href="#/espace-pro">Demander un devis ' + ICONS.arrowright + '</a>'
+    + '<a class="btn btn-ghost" href="tel:' + CONFIG.phone.replace(/\s/g, "") + '">' + ICONS.phone + " " + esc(CONFIG.phone) + '</a></div></div>';
+  const cards = SERVICES.map((s, i) => '<div class="svcard"><div class="svimg" style="background-image:url(' + IMG.svc[i % IMG.svc.length] + ')"></div>'
+    + '<div class="svb"><div class="svtitle">' + ICONS[s.ic] + "<b>" + esc(s.titre) + "</b></div>"
+    + '<p class="small muted">' + esc(s.d) + "</p>"
+    + '<div class="svpts">' + s.pts.map(pt => ICONS.check + "<span>" + esc(pt) + "</span>").join("") + "</div>"
+    + '<div class="svchips"><span class="chip">' + esc(s.prix) + '</span><span class="chip g">' + esc(s.delai) + "</span></div>"
+    + '<div class="svbtns"><button class="btn btn-sm btn-primary" onclick="svcBook(\'' + s.id + '\')">Réserver</button>'
+    + '<a class="btn btn-sm btn-ghost" href="#/espace-pro">Devis</a></div></div></div>').join("");
+  const steps = [["phone", "Vous appelez ou écrivez", "Diagnostic initial sans frais"], ["file", "Devis clair et fixe", "Vous validez avant toute intervention"], ["wrench", "Intervention sur site", "Nos techniciens viennent avec le matériel requis"], ["checkcircle", "Garantie & suivi", "Chaque intervention est garantie et documentée"]]
+    .map((st, i) => '<div class="step"><span class="n">' + (i + 1) + "</span>" + ICONS[st[0]] + "<b>" + st[1] + '</b><span class="small muted">' + st[2] + "</span></div>").join("");
+  const h = pageband("Services & Ingénieries", crumbHtml([{t: "Accueil", href: "#/"}, {t: "Services", href: ""}]))
+    + '<div class="container">' + band
+    + '<h2 class="section-title">Nos interventions</h2><div class="svc-grid">' + cards + "</div>"
+    + '<h2 class="section-title" style="margin-top:34px">Comment ça se passe</h2><div class="steps">' + steps + "</div>"
+    + '<div class="panel" style="margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 6px">Un besoin spécifique ? Parlons-en.</h3><p class="small muted">Audit gratuit pour les écoles, ONG et PME du Borgou — engagement sans surprise, paiement après service.</p></div>'
+    + '<a class="btn btn-primary" href="#/contact">Nous contacter</a><a class="btn btn-green" href="https://wa.me/' + CONFIG.whatsapp + '" target="_blank" rel="noopener">' + ICONS.whatsapp + " WhatsApp</a></div></div>";
+  document.getElementById("app").innerHTML = h;
+}
+function renderFormations(){
+  clearInterval(flashTimer); clearInterval(slideTimer);
+  const band = '<div class="imgband" style="background-image:linear-gradient(100deg,rgba(8,24,20,.9) 30%,rgba(8,24,20,.5)),url(' + IMG.formations[0] + ')">'
+    + '<span class="chip g">Effectifs réduits — attestation délivrée</span><h2>Formez-vous avec les techniciens SED</h2>'
+    + '<p style="max-width:560px;opacity:.92">Bureautique, gestion, maintenance, réseaux ou infographie : des parcours courts et pratiques, pensés pour les étudiants, professionnels et jeunes du Borgou.</p>'
+    + '<div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="btn btn-primary" onclick="document.getElementById(\'fm-planning\').scrollIntoView({behavior:\'smooth\'})">Voir le planning</button>'
+    + '<a class="btn btn-ghost" href="#/contact">Nous écrire</a></div></div>';
+  const cards = FORMATIONS.map((f, i) => '<div class="fmcard"><div class="fmimg" style="background-image:url(' + IMG.formations[i % IMG.formations.length] + ')"></div>'
+    + '<div class="svb"><div class="svtitle">' + ICONS.formation + "<b>" + esc(f.titre) + "</b></div>"
+    + '<div class="svchips"><span class="chip">' + esc(f.niveau) + '</span><span class="chip">' + esc(f.duree) + '</span><span class="chip g">' + esc(f.tarif) + "</span></div>"
+    + '<p class="small muted">' + esc(f.d) + "</p>"
+    + '<div class="svpts">' + f.prog.map(pt => ICONS.check + "<span>" + esc(pt) + "</span>").join("") + "</div>"
+    + '<div class="svbtns"><button class="btn btn-sm btn-primary" onclick="fmBook(\'' + f.id + '\')">S\'inscrire</button><span class="small muted" style="align-self:center">Session : ' + esc(f.next) + "</span></div></div></div>").join("");
+  const rows = FORMATIONS.map(f => "<tr><td><b>" + esc(f.titre) + "</b><br><span class='small muted'>" + esc(f.niveau) + "</span></td><td>" + esc(f.next) + "</td><td>Centre SED ONG, Parakou</td><td><span class='chip g'>12 places</span></td></tr>").join("");
+  const h = pageband("Formations SED ONG", crumbHtml([{t: "Accueil", href: "#/"}, {t: "Formations", href: ""}]))
+    + '<div class="container">' + band
+    + '<h2 class="section-title">Nos parcours de formation</h2><div class="fm-grid">' + cards + "</div>"
+    + '<h2 class="section-title" id="fm-planning" style="margin-top:34px">Prochaines sessions</h2><div class="table-wrap"><table class="cart-table"><thead><tr><th>Formation</th><th>Début</th><th>Lieu</th><th>Places</th></tr></thead><tbody>' + rows + "</tbody></table></div>"
+    + '<div class="panel" style="margin-top:30px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0 0 6px">Formations pour écoles, ONG et entreprises</h3><p class="small muted">Sessions dédiées sur mesure, sur votre site ou dans notre centre de Parakou : programme, effectif et horaires adaptés à votre équipe.</p></div>'
+    + '<a class="btn btn-primary" href="#/espace-pro">Demander une session dédiée</a></div></div>';
+  document.getElementById("app").innerHTML = h;
+}
+function homeServicesBand(){
+  const pick = [SERVICES[0], SERVICES[2], SERVICES[3]];
+  return '<div class="container" style="margin-top:36px"><div class="home-svc">'
+    + '<div><h2 class="section-title">Services & ingénieries</h2>'
+    + '<p class="muted" style="max-width:520px">Installation, maintenance, réseaux et sécurité : nos techniciens interviennent à Parakou et dans tout le Borgou, avec devis clair et garantie.</p>'
+    + pick.map(s => '<a class="hsvc" href="#/services"><span class="hsvc-ic">' + ICONS[s.ic] + '</span><span style="flex:1;min-width:0"><b>' + esc(s.titre) + '</b><br><span class="small muted">' + esc(s.prix) + '</span></span>' + ICONS.arrowright + '</a>').join("")
+    + '<a class="btn btn-ghost" style="margin-top:14px" href="#/services">Tous les services ' + ICONS.arrowright + '</a></div>'
+    + '<a class="fm-teaser" href="#/formations" style="background-image:linear-gradient(160deg,rgba(8,20,38,.82),rgba(8,20,38,.38)),url(' + IMG.formations[0] + ')">'
+    + '<span class="fchip">Prochaine session : ' + esc(FORMATIONS[0].next) + '</span>'
+    + '<h3>Formations SED ONG</h3><p>Bureautique, Excel, maintenance, réseaux, infographie — effectifs réduits, attestation délivrée.</p>'
+    + '<span class="btn btn-primary">Voir le programme ' + ICONS.arrowright + '</span></a></div></div>';
+}
 
 function sortProducts(arr, tri){
   const a = arr.slice();
@@ -1310,9 +1614,9 @@ function newsletterBand(){
 /* ================= ACCUEIL ================= */
 function renderHome(){
   const slides = [
-    {cls:"s1", t:"Équipez-vous avec la Boutique SED ONG", p:"Ordinateurs, imprimantes, réseau et consommables — matériel neuf certifié, prix CFA honnêtes, service après-vente local à Parakou.", cta:'<a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/espace-pro">Espace Pro</a>'},
-    {cls:"s2", t:"Promotions de décembre : imprimantes EcoTank", p:"Le coût par page le plus bas du marché. Encres offertes pour tout achat d’imprimante + pack de bouteilles, jusqu’à la fin du mois.", cta:'<a class="btn btn-primary" href="#/categorie/imprimantes">Voir les imprimantes</a><a class="btn btn-ghost" href="#/blog/b1">En savoir plus</a>'},
-    {cls:"s3", t:"Formations SED ONG : bureautique & maintenance", p:"Devenez autonome sur ordinateur en 10 jours, ou apprenez un métier en 1 mois. Effectifs réduits, attestation délivrée.", cta:'<a class="btn btn-green" href="#/categorie/logiciels-accessoires?sous=formations">Voir les formations</a><a class="btn btn-ghost" href="#/blog/b3">Le programme</a>'}
+    {cls:"s1", bg:IMG.hero.s1, t:"Équipez-vous avec la Boutique SED ONG", p:"Ordinateurs, imprimantes, réseau et consommables — matériel neuf certifié, prix CFA honnêtes, service après-vente local à Parakou.", cta:'<a class="btn btn-primary" href="#/boutique">Découvrir la boutique</a><a class="btn btn-ghost" href="#/espace-pro">Espace Pro</a>'},
+    {cls:"s2", bg:IMG.hero.s2, t:"Promotions de décembre : imprimantes EcoTank", p:"Le coût par page le plus bas du marché. Encres offertes pour tout achat d’imprimante + pack de bouteilles, jusqu’à la fin du mois.", cta:'<a class="btn btn-primary" href="#/categorie/imprimantes">Voir les imprimantes</a><a class="btn btn-ghost" href="#/blog/b1">En savoir plus</a>'},
+    {cls:"s3", bg:IMG.hero.s3, t:"Formations SED ONG : bureautique & maintenance", p:"Devenez autonome sur ordinateur en 10 jours, ou apprenez un métier en 1 mois. Effectifs réduits, attestation délivrée.", cta:'<a class="btn btn-green" href="#/categorie/logiciels-accessoires?sous=formations">Voir les formations</a><a class="btn btn-ghost" href="#/blog/b3">Le programme</a>'}
   ];
   const flash = PRODUCTS.filter(p => p.old).sort((a, b) => discPct(b) - discPct(a)).slice(0, 8);
   const news = PRODUCTS.filter(p => p.isNew).slice(0, 8);
@@ -1321,7 +1625,7 @@ function renderHome(){
   const deals = sortProducts(PRODUCTS, "promo").slice(0, 8);
   let h = '<div class="container">'
     + '<section class="hero"><div class="slides" id="slides">'
-    + slides.map((s, i) => '<div class="slide ' + s.cls + (i === 0 ? " on" : "") + '"><div class="s-txt"><h2>' + s.t + "</h2><p>" + s.p + "</p><div>" + s.cta + "</div></div></div>").join("")
+    + slides.map((s, i) => '<div class="slide ' + s.cls + (i === 0 ? " on" : "") + '">' + (s.bg ? '<span class="sbg" style="background-image:url(' + s.bg + ')"></span>' : "") + '<div class="s-txt"><h2>' + s.t + "</h2><p>" + s.p + "</p><div>" + s.cta + "</div></div></div>").join("")
     + '</div><div class="hero-arrows"><button class="prev" onclick="slideGo(-1)" aria-label="Diapositive précédente">‹</button><button class="next" onclick="slideGo(1)" aria-label="Diapositive suivante">›</button></div>'
     + '<div class="hero-dots">' + slides.map((_, i) => '<button onclick="slideSet(' + i + ')" class="' + (i === 0 ? "on" : "") + '" aria-label="Diapositive ' + (i + 1) + '"></button>').join("") + "</div></section>"
     + '<div class="services">'
@@ -1330,7 +1634,7 @@ function renderHome(){
     + '<div class="svc"><span class="ic"><i data-icon=card></i></span><div><b>Paiement flexible</b><span>MTN MoMo · Moov Money · Celtiis Cash · à la livraison</span></div></div>'
     + '<div class="svc"><span class="ic"><i data-icon=headset></i></span><div><b>Support 24/7</b><span>' + esc(CONFIG.phone) + " · WhatsApp</span></div></div></div>"
     + '<h2 class="section-title">Nos catégories phares</h2>'
-    + '<div class="cat-grid">' + CATS.slice(0, 10).map(c => '<a class="cat-tile" href="#/categorie/' + c.slug + '"><span class="ci">' + (ICONS[c.icon] || ICONS.accessory) + "</span><b>" + esc(c.name) + "</b><span>" + PRODUCTS.filter(p => p.cat === c.slug).length + " articles</span></a>").join("") + "</div>"
+    + '<div class="cat-grid">' + CATS.slice(0, 10).map(c => '<a class="cat-tile" href="#/categorie/' + c.slug + '"><span class="cimg">' + (ICONS[c.icon] || ICONS.accessory) + '<img src="' + ((IMG.cat[c.slug] || [])[0] || "") + '" alt="" loading="lazy" onerror="this.remove()">' + "</span><b>" + esc(c.name) + "</b><span>" + PRODUCTS.filter(p => p.cat === c.slug).length + " articles</span></a>").join("") + "</div>"
     + '</div>'
     + carousel("carFlash", "En promo actuellement", flash)
     + '<div class="container" style="margin-top:10px"><h2 class="section-title">Ventes flash de la journée</h2>'
@@ -1346,6 +1650,7 @@ function renderHome(){
     + '<div class="container" style="margin-top:30px"><h2 class="section-title">Actualités de la boutique</h2><div class="blog-grid">'
     + BLOG.slice(0, 3).map(b => blogCard(b)).join("")
     + '</div><div style="text-align:center;margin-top:18px"><a class="btn btn-ghost" href="#/blog">Tous les articles <i data-icon=arrowright></i></a></div></div>'
+    + homeServicesBand()
     + newsletterBand();
   document.getElementById("app").innerHTML = h;
   bindNews2();
@@ -1371,7 +1676,7 @@ function tickFlash(){
   el.innerHTML = '<div class="cfw"><b>' + String(hh).padStart(2, "0") + "</b><span>heures</span></div><div class=\"cfw\"><b>" + String(mm).padStart(2, "0") + "</b><span>min</span></div><div class=\"cfw\"><b>" + String(ss).padStart(2, "0") + "</b><span>sec</span></div>";
 }
 function blogCard(b){
-  return '<article class="bcard"><div class="bimg" style="' + gradOf("logiciels-accessoires") + '">' + ICONS[b.icon] + "</div><div class=\"bin\">"
+  return '<article class="bcard"><div class="bimg" style="' + gradOf("logiciels-accessoires") + '">' + ICONS[b.icon] + '<span class="bimg-in" style="background-image:url(' + (IMG.blog[b.id] || "") + ')"></span>' + "</div><div class=\"bin\">"
     + '<div class="bmeta"><span>' + esc(b.cat) + "</span><span>" + dateFr(b.date) + "</span></div>"
     + '<h3><a href="#/blog/' + b.id + '">' + esc(b.title) + "</a></h3><p>" + esc(b.excerpt) + "</p>"
     + '<a href="#/blog/' + b.id + '" class="btn btn-sm btn-ghost" style="margin-top:10px">Lire l’article <i data-icon=arrowright></i></a></div></article>';
@@ -1526,7 +1831,7 @@ function renderProduit(ref){
     + '<div class="side-box" style="margin-top:14px"><h4>Articles remisés</h4><div class="in">' + PRODUCTS.filter(x => x.old && x.id !== p.id).slice(0, 4).map(x => '<a href="#/produit/' + x.slug + '" style="display:flex;gap:9px;align-items:center">' + thumbMini(x, 40)
       + '<span style="flex:1;min-width:0;font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + esc(x.name) + "</span><b style=\"color:var(--primary);font-size:12px\">" + fmt(x.price) + "</b></a>").join("") + "</div></div></div>"
     + '<div><div class="prod-main">'
-    + '<div class="gallery"><div class="gmain" id="gmain" style="' + grads[0] + ';color:#fff">' + ICONS[p.icon] + '<span class="zoom-hint"><i data-icon=search></i> survolez pour zoomer</span></div>'
+    + '<div class="gallery"><div class="gmain" id="gmain" style="' + grads[0] + ';color:#fff">' + (imgFor(p) ? '<img class="gimg" src="' + imgFor(p) + '" alt="' + esc(p.name) + '" loading="lazy" onerror="this.remove()">' : "") + ICONS[p.icon] + '<span class="zoom-hint"><i data-icon=search></i> survolez pour zoomer</span></div>'
     + '<div class="gthumbs">' + grads.map((g, i) => '<button class="gt' + (i === 0 ? " on" : "") + '" style="' + g + ';color:#fff" onclick="gSelect(this)" aria-label="Vue ' + (i + 1) + '">' + ICONS[p.icon] + "</button>").join("") + "</div></div>"
     + '<div><div class="p-cats"><a href="#/categorie/' + p.cat + '">' + esc(cat.name) + "</a>" + (sub ? " › " + esc(sub) : "") + " · Marque : <a href=\"#/boutique?brand=" + encodeURIComponent(p.brand) + '">' + esc(p.brand) + "</a></div>"
     + '<h1 class="p-title">' + esc(p.name) + "</h1>"
@@ -1917,7 +2222,7 @@ function renderArticle(id){
   if(!b){ render404(); return; }
   const others = BLOG.filter(x => x.id !== id).slice(0, 3);
   const h = '<div class="container" style="max-width:860px;margin-top:20px"><div class="crumb">' + crumbHtml([{t:"Accueil", href:"#/"}, {t:"Blog", href:"#/blog"}, {t:b.title.slice(0, 40) + "…", href:""}]) + "</div>"
-    + '<article class="panel"><div class="bimg" style="' + gradOf("logiciels-accessoires") + ';height:170px;border-radius:var(--radius-sm);font-size:64px">' + ICONS[b.icon] + "</div>"
+    + '<article class="panel"><div class="bimg" style="' + gradOf("logiciels-accessoires") + ';height:170px;border-radius:var(--radius-sm);font-size:64px">' + ICONS[b.icon] + '<span class="bimg-in" style="background-image:url(' + (IMG.blog[b.id] || "") + ')"></span>' + "</div>"
     + '<div class="bmeta" style="margin:14px 0 6px"><span class="badge new">' + esc(b.cat) + '</span><span class="muted">' + dateFr(b.date) + "</span></div>"
     + '<h1 style="font-size:clamp(20px,3vw,30px);margin-bottom:14px">' + esc(b.title) + "</h1>"
     + b.body.map(p => '<p style="margin-bottom:12px">' + esc(p) + "</p>").join("")
@@ -1981,6 +2286,8 @@ function route(){
   else if(parts[0] === "espace-pro"){ renderPro(); }
   else if(parts[0] === "contact"){ renderContact(); }
   else if(parts[0] === "a-propos"){ renderAbout(); }
+  else if(parts[0] === "services"){ renderServices(); }
+  else if(parts[0] === "formations"){ renderFormations(); }
   else if(parts[0] === "blog" && parts[1]){ renderArticle(parts[1]); }
   else if(parts[0] === "blog"){ renderBlog(); }
   else if(parts[0] === "page" && parts[1]){ renderPage(parts[1]); }
