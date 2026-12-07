@@ -1,0 +1,9 @@
+# Ce qui n'est pas utile au déploiement statique (seul public/ est servi)
+scripts/
+scrape/
+download/
+upload/
+skills/
+README.md
+.env
+.git
